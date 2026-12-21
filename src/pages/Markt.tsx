@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { euro, formatDate } from '../lib/data'
-import { getMarkt, type Offer, type Release } from '../lib/markt'
+import { getMarkt, type Product, type Release } from '../lib/markt'
 import { useAsync } from '../lib/useAsync'
 
 const today = () => new Date().toISOString().slice(0, 10)
@@ -42,13 +42,68 @@ function ReleaseRow({ r }: { r: Release }) {
   )
 }
 
-function Trend({ o }: { o: Offer }) {
-  if (o.prev == null || o.prev === o.price) return null
-  const down = o.price < o.prev
+function bestOf(p: Product) {
+  return p.offers.find((o) => o.ship === 'inkl') ?? p.offers[0]
+}
+
+function Trend({ p }: { p: Product }) {
+  const best = bestOf(p)
+  if (!best || p.prev_best == null || p.prev_best === best.price) return null
+  const down = best.price < p.prev_best
   return (
-    <span className={down ? 'trend down' : 'trend up'} title={`vorher ${euro(o.prev)}`}>
-      {down ? '▼' : '▲'} {euro(Math.abs(o.price - o.prev))}
+    <span className={down ? 'trend down' : 'trend up'} title={`vorher ${euro(p.prev_best)}`}>
+      {down ? '▼' : '▲'} {euro(Math.abs(best.price - p.prev_best))}
     </span>
+  )
+}
+
+function ProductCard({ p }: { p: Product }) {
+  const [open, setOpen] = useState(false)
+  const best = bestOf(p)
+  const shown = open ? p.offers : p.offers.slice(0, 3)
+  return (
+    <li className="product">
+      <div className="product-head">
+        <div className="offer-body">
+          <strong>{p.product}</strong>
+          <span className="muted small">
+            {p.offers.length} {p.offers.length === 1 ? 'Shop' : 'Shops'} mit Lagerbestand
+            {p.uvp ? ` · Pokémon Center ${euro(p.uvp)}` : ''}
+          </span>
+        </div>
+        <div className="offer-price">
+          <span className="muted small">ab</span>
+          <strong>{best ? euro(best.price) : '–'}</strong>
+          <Trend p={p} />
+        </div>
+      </div>
+      <ul className="shop-list">
+        {shown.map((o) => (
+          <li key={o.shop}>
+            <a href={o.url} target="_blank" rel="noreferrer">
+              <span>{o.shop}</span>
+              <span className="shop-price">
+                {euro(o.price)}
+                <span className="muted small">{o.ship === 'inkl' ? ' inkl. Versand' : ' zzgl. Versand'}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="product-foot">
+        {p.offers.length > 3 && (
+          <button className="linkish small" onClick={() => setOpen(!open)}>
+            {open ? 'Weniger anzeigen' : `Alle ${p.offers.length} Shops`}
+          </button>
+        )}
+        {p.uvp_src && <span className="muted small">Offizieller Preis: {p.uvp_src}</span>}
+        {p.page && (
+          <a className="muted small" href={p.page} target="_blank" rel="noreferrer">
+            Preisvergleich
+          </a>
+        )}
+      </div>
+    </li>
   )
 }
 
@@ -65,12 +120,9 @@ export function Markt() {
       .sort((a, b) => a.date.localeCompare(b.date))
   }, [data])
 
-  const kinds = useMemo(() => ['Alle', ...new Set((data?.offers ?? []).map((o) => o.kind))], [data])
-  const offers = useMemo(
-    () =>
-      (data?.offers ?? [])
-        .filter((o) => kind === 'Alle' || o.kind === kind)
-        .sort((a, b) => a.kind.localeCompare(b.kind) || a.price - b.price),
+  const kinds = useMemo(() => ['Alle', ...new Set((data?.products ?? []).map((p) => p.kind))], [data])
+  const products = useMemo(
+    () => (data?.products ?? []).filter((p) => p.offers.length > 0 && (kind === 'Alle' || p.kind === kind)),
     [data, kind],
   )
 
@@ -125,33 +177,30 @@ export function Markt() {
               <h2>Bestpreise, deutsch</h2>
               <span className="muted small">Stand {formatDate(data.offers_upd)} · täglich neu</span>
             </div>
-            {offers.length === 0 ? (
+            {products.length === 0 ? (
               <p className="muted">Noch keine Angebote erfasst.</p>
             ) : (
-              <ul className="offer-list">
-                {offers.map((o) => (
-                  <li key={o.product + o.shop} className="offer">
-                    <div className="offer-body">
-                      <strong>{o.product}</strong>
-                      <span className="muted small">
-                        {o.kind} · {o.shop}
-                        {o.source && o.source !== o.shop ? ` · gefunden über ${o.source}` : ''}
-                      </span>
-                    </div>
-                    <div className="offer-price">
-                      <strong>{euro(o.price)}</strong>
-                      <Trend o={o} />
-                      {o.uvp ? <span className="muted small">UVP {euro(o.uvp)}</span> : null}
-                    </div>
-                    <a className="btn small" href={o.url} target="_blank" rel="noreferrer">
-                      Zum Angebot
-                    </a>
-                  </li>
+              <ul className="product-list">
+                {products.map((p) => (
+                  <ProductCard key={p.product} p={p} />
                 ))}
               </ul>
             )}
+            {data.offer_sources && (
+              <p className="muted small">
+                Quellen:{' '}
+                {data.offer_sources.map((q, i) => (
+                  <span key={q.name}>
+                    {i > 0 && ' · '}
+                    <a href={q.url} target="_blank" rel="noreferrer" title={q.note}>
+                      {q.name}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
             <p className="muted small">
-              Preise inkl. Versand, soweit der Shop ihn angibt. Prüf den Preis vor dem Kauf im Shop, er kann sich seit dem
+              Nur Shops mit Lagerbestand. Prüf den Preis vor dem Kauf im Shop, er kann sich seit dem
               letzten Abruf geändert haben.
             </p>
           </section>

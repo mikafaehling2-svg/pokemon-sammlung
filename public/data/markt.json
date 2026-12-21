@@ -1,6 +1,6 @@
 {
  "releases_upd": "2026-12-21",
- "offers_upd": "2026-12-20",
+ "offers_upd": "2026-12-21",
  "releases": [
   {
    "date": "2027-01-01",
@@ -73,146 +73,416 @@
    "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
   }
  ],
- "offers": [
+ "products": [
   {
-   "product": "Delta-Herrschaft Display",
+   "product": "Delta-Herrschaft Display (36 Booster)",
    "kind": "Display",
-   "price": 181.98,
-   "prev": null,
-   "shop": "Trader-Online",
-   "url": "https://boostercharts.com/pokemon-delta-herrschaft-display",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-delta-herrschaft-display",
+   "offers": [
+    {
+     "shop": "Trader-Online",
+     "price": 181.98,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/trader-online-pokemon-delta-herrschaft-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "House of Cards and Games",
+     "price": 185.48,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-delta-herrschaft-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Gate to the Games",
+     "price": 186.39,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-delta-herrschaft-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Comic Planet",
+     "price": 184.99,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/comic-planet-pokemon-delta-herrschaft-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Geo.Store",
+     "price": 219.99,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/geo-store-pokemon-delta-herrschaft-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null,
+   "uvp": 165.99,
+   "uvp_src": "Pokémon Center (offizieller Shop, oft ausverkauft, zzgl. Versand)"
   },
   {
-   "product": "Wachsendes Chaos Display",
+   "product": "Wachsendes Chaos Display (36 Booster)",
    "kind": "Display",
-   "price": 185.48,
-   "prev": null,
-   "shop": "House of Cards and Games",
-   "url": "https://boostercharts.com/pokemon-wachsendes-chaos-display",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-wachsendes-chaos-display",
+   "offers": [
+    {
+     "shop": "House of Cards and Games",
+     "price": 185.48,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-wachsendes-chaos-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Gate to the Games",
+     "price": 196.39,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-wachsendes-chaos-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Balucards",
+     "price": 204.9,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/balucards-pokemon-wachsendes-chaos-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Drachenheld",
+     "price": 249.99,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/drachenheld-pokemon-wachsendes-chaos-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Comic Planet",
+     "price": 195.75,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/comic-planet-pokemon-wachsendes-chaos-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
-   "product": "Dunkelnacht Display",
+   "product": "Dunkelnacht Display (36 Booster)",
    "kind": "Display",
-   "price": 196.39,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-dunkelnacht-display",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-dunkelnacht-display",
+   "offers": [
+    {
+     "shop": "Gate to the Games",
+     "price": 196.39,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-dunkelnacht-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Balucards",
+     "price": 204.95,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/balucards-pokemon-dunkelnacht-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Drachenheld",
+     "price": 249.99,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/drachenheld-pokemon-dunkelnacht-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Comic Planet",
+     "price": 199.75,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/comic-planet-pokemon-dunkelnacht-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null,
+   "uvp": 165.99,
+   "uvp_src": "Pokémon Center (offizieller Shop, oft ausverkauft, zzgl. Versand)"
   },
   {
-   "product": "Reisegefährten Display",
+   "product": "Mega-Entwicklung Display (36 Booster)",
    "kind": "Display",
-   "price": 206.39,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-reisegefaehrten-display",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-mega-entwicklung-display",
+   "offers": [
+    {
+     "shop": "Trader-Online",
+     "price": 206.98,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/trader-online-pokemon-mega-entwicklung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Gate to the Games",
+     "price": 226.39,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-mega-entwicklung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Balucards",
+     "price": 259.95,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/balucards-pokemon-mega-entwicklung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Comic Planet",
+     "price": 199.75,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/comic-planet-pokemon-mega-entwicklung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Geo.Store",
+     "price": 249.99,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/geo-store-pokemon-mega-entwicklung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
-   "product": "Mega-Entwicklung Display",
+   "product": "Optimale Ordnung Display (36 Booster)",
    "kind": "Display",
-   "price": 206.98,
-   "prev": null,
-   "shop": "Trader-Online",
-   "url": "https://boostercharts.com/pokemon-mega-entwicklung-display",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
-  },
-  {
-   "product": "Optimale Ordnung Display",
-   "kind": "Display",
-   "price": 226.39,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-optimale-ordnung-display",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
-  },
-  {
-   "product": "Optimale Ordnung Top-Trainer-Box",
-   "kind": "Top-Trainer-Box",
-   "price": 77.48,
-   "prev": null,
-   "shop": "Drachenheld",
-   "url": "https://boostercharts.com/pokemon-optimale-ordnung-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-optimale-ordnung-display",
+   "offers": [
+    {
+     "shop": "Gate to the Games",
+     "price": 226.39,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-optimale-ordnung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Drachenheld",
+     "price": 284.99,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/drachenheld-pokemon-optimale-ordnung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Comic Planet",
+     "price": 184.75,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/comic-planet-pokemon-optimale-ordnung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Geo.Store",
+     "price": 219.99,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/geo-store-pokemon-optimale-ordnung-display",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
    "product": "Delta-Herrschaft Top-Trainer-Box",
    "kind": "Top-Trainer-Box",
-   "price": 86.39,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-delta-herrschaft-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-delta-herrschaft-top-trainer-box",
+   "offers": [
+    {
+     "shop": "Gate to the Games",
+     "price": 86.39,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-delta-herrschaft-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Trader-Online",
+     "price": 86.98,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/trader-online-pokemon-delta-herrschaft-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null,
+   "uvp": 61.99,
+   "uvp_src": "Pokémon Center (Sonderedition mit 11 Boostern, zzgl. Versand)"
+  },
+  {
+   "product": "Optimale Ordnung Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "page": "https://boostercharts.com/pokemon-optimale-ordnung-top-trainer-box",
+   "offers": [
+    {
+     "shop": "Drachenheld",
+     "price": 77.48,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/drachenheld-pokemon-optimale-ordnung-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Gate to the Games",
+     "price": 93.69,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-optimale-ordnung-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Comic Planet",
+     "price": 84.99,
+     "ship": "zzgl",
+     "url": "https://boostercharts.com/go/comic-planet-pokemon-optimale-ordnung-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
    "product": "Wachsendes Chaos Top-Trainer-Box",
    "kind": "Top-Trainer-Box",
-   "price": 93.69,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-wachsendes-chaos-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
-  },
-  {
-   "product": "Nebel der Sagen Top-Trainer-Box",
-   "kind": "Top-Trainer-Box",
-   "price": 96.48,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-nebel-der-sagen-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-wachsendes-chaos-top-trainer-box",
+   "offers": [
+    {
+     "shop": "Gate to the Games",
+     "price": 93.69,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-wachsendes-chaos-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
    "product": "Dunkelnacht Top-Trainer-Box",
    "kind": "Top-Trainer-Box",
-   "price": 107.48,
-   "prev": null,
-   "shop": "Drachenheld",
-   "url": "https://boostercharts.com/pokemon-dunkelnacht-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "page": "https://boostercharts.com/pokemon-dunkelnacht-top-trainer-box",
+   "offers": [
+    {
+     "shop": "Drachenheld",
+     "price": 107.48,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/drachenheld-pokemon-dunkelnacht-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
-   "product": "Reisegefährten Top-Trainer-Box",
-   "kind": "Top-Trainer-Box",
-   "price": 119.95,
-   "prev": null,
-   "shop": "Drachenheld",
-   "url": "https://boostercharts.com/pokemon-reisegefaehrten-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "product": "Wachsendes Chaos Booster-Bundle (6 Booster)",
+   "kind": "Booster-Bundle",
+   "page": "https://boostercharts.com/pokemon-wachsendes-chaos-booster-bundle",
+   "offers": [
+    {
+     "shop": "House of Cards and Games",
+     "price": 45.48,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-wachsendes-chaos-booster-bundle",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Gate to the Games",
+     "price": 51.69,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-wachsendes-chaos-booster-bundle",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
-   "product": "Fatale Flammen Top-Trainer-Box",
-   "kind": "Top-Trainer-Box",
-   "price": 143.69,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-fatale-flammen-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "product": "Dunkelnacht Booster-Bundle (6 Booster)",
+   "kind": "Booster-Bundle",
+   "page": "https://boostercharts.com/pokemon-dunkelnacht-booster-bundle",
+   "offers": [
+    {
+     "shop": "House of Cards and Games",
+     "price": 45.48,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-dunkelnacht-booster-bundle",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    },
+    {
+     "shop": "Gate to the Games",
+     "price": 63.69,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-dunkelnacht-booster-bundle",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
   },
   {
-   "product": "30 Jahre Top-Trainer-Box",
-   "kind": "Top-Trainer-Box",
-   "price": 146.48,
-   "prev": null,
-   "shop": "Gate to the Games",
-   "url": "https://boostercharts.com/pokemon-30-jahre-top-trainer-box",
-   "source": "Booster Charts",
-   "checked": "2026-12-20"
+   "product": "Optimale Ordnung Booster-Bundle (6 Booster)",
+   "kind": "Booster-Bundle",
+   "page": "https://boostercharts.com/pokemon-optimale-ordnung-booster-bundle",
+   "offers": [
+    {
+     "shop": "House of Cards and Games",
+     "price": 45.98,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-optimale-ordnung-booster-bundle",
+     "source": "Booster Charts",
+     "checked": "2026-12-16"
+    }
+   ],
+   "prev_best": null
+  },
+  {
+   "product": "Delta-Herrschaft Booster (einzeln)",
+   "kind": "Booster",
+   "page": "https://boostercharts.com/pokemon-delta-herrschaft-booster",
+   "offers": [
+    {
+     "shop": "Trader-Online",
+     "price": 10.98,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/trader-online-pokemon-delta-herrschaft-booster",
+     "source": "Booster Charts",
+     "checked": "2026-12-21"
+    }
+   ],
+   "prev_best": null
+  }
+ ],
+ "offer_sources": [
+  {
+   "name": "Booster Charts",
+   "url": "https://boostercharts.com/",
+   "note": "Preisvergleich für 16 Händler, prüft mehrmals täglich"
+  },
+  {
+   "name": "Pokémon Center",
+   "url": "https://www.pokemoncenter.com/de-de",
+   "note": "Offizielle Preise als Vergleich"
   }
  ]
 }

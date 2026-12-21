@@ -9,28 +9,38 @@ export type Release = {
   source?: string
 }
 
-export type Offer = {
-  product: string
-  /** Display, Top-Trainer-Box, Booster-Bundle, Kollektion, Tin, Blister … */
-  kind: string
-  /** Bestpreis in Euro inkl. Versand, soweit angegeben */
-  price: number
-  /** Preis vom letzten Lauf, für den Pfeil hoch/runter */
-  prev?: number | null
+export type ShopOffer = {
   shop: string
+  /** Preis in Euro; bei ship "inkl" mit Versand */
+  price: number
+  ship: 'inkl' | 'zzgl'
   url: string
   /** Wo der Preis gefunden wurde, z. B. ein Preisvergleich */
   source?: string
   checked: string
-  /** Unverbindliche Preisempfehlung, falls bekannt */
+}
+
+export type Product = {
+  product: string
+  /** Display, Top-Trainer-Box, Booster-Bundle, Kollektion, Tin, Blister … */
+  kind: string
+  /** Vergleichsseite mit allen Shops */
+  page?: string
+  /** Offizieller Preis (Pokémon Center), falls bekannt */
   uvp?: number | null
+  uvp_src?: string
+  /** Bestpreis vom letzten Lauf, für den Pfeil hoch/runter */
+  prev_best?: number | null
+  /** Lieferbare Angebote, günstigstes zuerst */
+  offers: ShopOffer[]
 }
 
 export type Markt = {
   releases_upd: string
   offers_upd: string
   releases: Release[]
-  offers: Offer[]
+  products: Product[]
+  offer_sources?: { name: string; url: string; note?: string }[]
 }
 
 export async function getMarkt(): Promise<Markt> {
