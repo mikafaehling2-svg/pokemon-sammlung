@@ -104,11 +104,15 @@ function SearchResults({ cards, setById }: { cards: Card[]; setById: Map<string,
     )
     return map
   }, [setIds.join(',')])
-  const withImg = cards.map((c) => ({ ...c, img: imgs?.get(c.id) }))
+  // Erst zeigen, wenn die Bildpfade zu genau diesen Treffern geladen sind (sonst fehlen Bilder beim Tippen).
+  const ready = imgs && cards.every((c) => imgs.has(c.id))
+  if (!ready) {
+    return <div className="card-grid">{cards.slice(0, 12).map((c) => <div key={c.id} className="card-tile skeleton" />)}</div>
+  }
+  const withImg = cards.map((c) => ({ ...c, img: imgs.get(c.id) }))
   return (
     <CardGrid
-      key={imgs ? 'mit-bild' : 'ohne'}
-      cards={imgs ? withImg : []}
+      cards={withImg}
       setLabel={(c) => {
         const s = setById.get(c.id.slice(0, c.id.lastIndexOf('-')))
         return s ? s.abbr || s.name : undefined
