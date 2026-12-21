@@ -11,11 +11,14 @@ import { Account } from './pages/Account'
 import { Friends } from './pages/Friends'
 import { FriendPage } from './pages/FriendPage'
 import { Markt } from './pages/Markt'
+import { Messages } from './pages/Messages'
+import { ChatThread } from './pages/ChatThread'
+import { unreadCount, useChat, useChatSync } from './lib/chat'
 import { UsernameGate } from './components/UsernameGate'
 import { useSocialSync } from './lib/social'
 import { AuthProvider, useAuth } from './lib/auth'
 import { useCollectionSync } from './lib/collection'
-import { IconBooks, IconCards, IconHeart, IconSearch, IconShop, IconUser, IconUsers } from './components/Icons'
+import { IconBooks, IconCards, IconHeart, IconChat, IconSearch, IconShop, IconUser, IconUsers } from './components/Icons'
 
 const NAV = [
   { to: '/', label: 'Katalog', icon: <IconBooks />, end: true },
@@ -24,6 +27,7 @@ const NAV = [
   { to: '/wunschliste', label: 'Wunschliste', icon: <IconHeart /> },
   { to: '/markt', label: 'Markt', icon: <IconShop /> },
   { to: '/freunde', label: 'Freunde', icon: <IconUsers /> },
+  { to: '/nachrichten', label: 'Chat', icon: <IconChat />, badge: true },
   { to: '/konto', label: 'Konto', icon: <IconUser />, desktopOnly: true },
 ]
 
@@ -31,7 +35,13 @@ function Sync() {
   const { session } = useAuth()
   useCollectionSync(session?.user.id ?? null)
   useSocialSync(session?.user.id ?? null)
+  useChatSync(session?.user.id ?? null)
   return <UsernameGate />
+}
+
+function UnreadBadge() {
+  const n = unreadCount(useChat())
+  return n > 0 ? <span className="badge nav-badge">{n > 99 ? '99+' : n}</span> : null
 }
 
 function ScrollTop() {
@@ -59,6 +69,7 @@ export default function App() {
               <NavLink key={n.to} to={n.to} end={n.end} className="nav-item">
                 {n.icon}
                 <span>{n.label}</span>
+                {n.badge && <UnreadBadge />}
               </NavLink>
             ))}
           </nav>
@@ -77,6 +88,8 @@ export default function App() {
             <Route path="/wunschliste" element={<Wishlist />} />
             <Route path="/konto" element={<Account />} />
             <Route path="/markt" element={<Markt />} />
+            <Route path="/nachrichten" element={<Messages />} />
+            <Route path="/nachrichten/:username" element={<ChatThread />} />
             <Route path="/freunde" element={<Friends />} />
             <Route path="/freunde/:username" element={<FriendPage />} />
             <Route path="*" element={<ComingSoon title="Seite nicht gefunden" text="Diese Seite gibt es nicht." />} />
@@ -87,6 +100,7 @@ export default function App() {
             <NavLink key={n.to} to={n.to} end={n.end} className="nav-item">
               {n.icon}
               <span>{n.label}</span>
+              {n.badge && <UnreadBadge />}
             </NavLink>
           ))}
         </nav>

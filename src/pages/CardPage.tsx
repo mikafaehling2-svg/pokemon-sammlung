@@ -12,9 +12,11 @@ import {
 } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { useAuth } from '../lib/auth'
-import { addWish, gradeLabel, removeWish, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Variant } from '../lib/collection'
+import { addWish, gradeLabel, removeWish, updateItem, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Variant } from '../lib/collection'
 import { ItemDialog } from '../components/ItemDialog'
 import { PriceChart } from '../components/PriceChart'
+import { GradingPanel } from '../components/GradingPanel'
+import { CardOwners } from '../components/CardOwners'
 import { LoginPanel } from '../components/LoginPanel'
 import { CardImage } from '../components/CardImage'
 import { IconBack, IconClose, IconExternal, IconNext } from '../components/Icons'
@@ -76,6 +78,14 @@ export function CardPage() {
 
   const cm = detail?.pricing?.cardmarket ?? undefined
   const full = cardImageFull(card?.img)
+  // Für den Grading-Rechner: erste Karte in der Sammlung (gegradete zuletzt)
+  const gradingItem = mine.find((i) => i.status !== 'sold' && i.grade_kind !== 'graded') ?? mine.find((i) => i.status !== 'sold')
+  const raw =
+    gradingItem?.nm_price ??
+    (gradingItem?.variant === 'reverse' ? cm?.['trend-holo'] : null) ??
+    cm?.trend ??
+    cm?.avg ??
+    null
 
   return (
     <div className="page card-page">
@@ -190,6 +200,17 @@ export function CardPage() {
               „Ab“ ist das billigste Angebot in jedem Zustand. Den echten NM-Preis siehst du über den Knopf und kannst ihn in deinem Sammlungseintrag als „Eigener NM-Preis“ speichern.
             </p>
           </section>
+
+          <CardOwners cardId={cardId} />
+
+          <GradingPanel
+            key={(gradingItem?.id ?? 'x') + cardId}
+            raw={raw}
+            cm={cm}
+            releaseDate={set?.date}
+            item={gradingItem}
+            onSavePrices={gradingItem ? async (p) => void (await updateItem(gradingItem.id, { grade_prices: p as Record<string, number> })) : undefined}
+          />
 
           <section className="panel">
             <div className="panel-head">

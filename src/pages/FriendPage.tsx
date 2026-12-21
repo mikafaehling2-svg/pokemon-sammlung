@@ -53,6 +53,9 @@ export function FriendPage() {
           <h1>@{p.username}</h1>
           <p className="muted">{p.display_name}</p>
         </div>
+        <Link className="btn small primary" to={`/nachrichten/${encodeURIComponent(p.username ?? '')}`}>
+          Nachricht schreiben
+        </Link>
         {rel && (
           <button className="btn small danger" onClick={() => void removeFriendship(rel.id)}>
             Freundschaft beenden

@@ -23,6 +23,8 @@ export type CollectionItem = {
   note: string | null
   is_public: boolean
   hidden_from_friends: boolean
+  /** Eigene Verkaufspreise je Note, z. B. {"10": 250} */
+  grade_prices?: Record<string, number> | null
   created_at: string
   updated_at: string
 }
