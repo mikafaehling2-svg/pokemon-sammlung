@@ -22,7 +22,15 @@ def r2(v):
 
 
 def one(job):
+    """Preis in der Set-Sprache; fehlt er dort (z. B. neue Promos nur auf Englisch bei TCGdex), englisch versuchen."""
     cid, lang = job
+    got = fetch(cid, lang)
+    if got[1] is None and lang != "en":
+        got = fetch(cid, "en")
+    return got
+
+
+def fetch(cid, lang):
     for i in range(3):
         try:
             with urllib.request.urlopen(API.format(lang, urllib.request.quote(cid)), timeout=30) as r:

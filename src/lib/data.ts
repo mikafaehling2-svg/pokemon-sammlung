@@ -147,7 +147,7 @@ export type CardDetail = {
   pricing?: { cardmarket?: CardmarketPrice | null }
 }
 
-export async function getCardDetail(cardId: string, lang: 'de' | 'en'): Promise<CardDetail | null> {
+async function fetchDetail(cardId: string, lang: 'de' | 'en'): Promise<CardDetail | null> {
   try {
     const r = await fetch(`https://api.tcgdex.net/v2/${lang}/cards/${encodeURIComponent(cardId)}`)
     if (!r.ok) return null
@@ -155,6 +155,16 @@ export async function getCardDetail(cardId: string, lang: 'de' | 'en'): Promise<
   } catch {
     return null
   }
+}
+
+/** Kartendetails; fehlen deutsche Preise (z. B. neue Promos), die englischen Cardmarket-Preise nehmen – gleiche Cardmarket-Seite. */
+export async function getCardDetail(cardId: string, lang: 'de' | 'en'): Promise<CardDetail | null> {
+  const d = await fetchDetail(cardId, lang)
+  if (lang === 'de' && !d?.pricing?.cardmarket) {
+    const en = await fetchDetail(cardId, 'en')
+    if (en?.pricing?.cardmarket) return d ? { ...d, pricing: { ...d.pricing, cardmarket: en.pricing.cardmarket } } : en
+  }
+  return d
 }
 
 /** Link zur Karte bei Cardmarket, gefiltert auf Near Mint (minCondition=2). */

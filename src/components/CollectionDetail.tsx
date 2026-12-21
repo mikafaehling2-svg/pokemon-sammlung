@@ -1,11 +1,12 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { gradeLabel, STATUS_LABEL, updateItem, VARIANT_LABEL, type CollectionItem } from '../lib/collection'
-import { euro, type Card, type PriceRow, type SetInfo } from '../lib/data'
+import { deleteItem, gradeLabel, STATUS_LABEL, updateItem, VARIANT_LABEL, type CollectionItem } from '../lib/collection'
+import { cardmarketLink, euro, type Card, type PriceRow, type SetInfo } from '../lib/data'
 import { itemValue, rawPrice, rowToCm } from '../lib/grading'
 import { CardImage } from './CardImage'
 import { GradingPanel } from './GradingPanel'
-import { IconClose } from './Icons'
-import { photoUrl } from '../lib/photos'
+import { IconClose, IconExternal } from './Icons'
+import { deletePhoto, photoUrl } from '../lib/photos'
 
 type Props = { item: CollectionItem; card: Card; set?: SetInfo; row?: PriceRow; onEdit: () => void; onClose: () => void }
 
@@ -15,6 +16,20 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Prop
   const raw = rawPrice(item, cm)
   const value = itemValue(item, raw)
   const g = gradeLabel(item)
+  const [confirm, setConfirm] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const remove = async () => {
+    setBusy(true)
+    try {
+      await deleteItem(item.id)
+      if (item.photo_path) void deletePhoto(item.photo_path)
+      onClose()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+      setBusy(false)
+    }
+  }
   return (
     <div className="dialog-backdrop" onClick={onClose}>
       <div className="dialog wide" role="dialog" aria-modal="true" aria-label={card.name} onClick={(e) => e.stopPropagation()}>
@@ -47,7 +62,25 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Prop
               <Link className="btn small" to={`/karte/${encodeURIComponent(card.id)}`}>
                 Zur Karte
               </Link>
+              <a className="btn small" href={cardmarketLink(row?.[6] ?? undefined, card.en ?? card.name)} target="_blank" rel="noreferrer">
+                Cardmarket <IconExternal />
+              </a>
+              {!confirm ? (
+                <button className="btn small danger" onClick={() => setConfirm(true)}>
+                  Löschen
+                </button>
+              ) : (
+                <>
+                  <button className="btn small danger" onClick={() => void remove()} disabled={busy}>
+                    Wirklich löschen
+                  </button>
+                  <button className="btn small" onClick={() => setConfirm(false)} disabled={busy}>
+                    Abbrechen
+                  </button>
+                </>
+              )}
             </div>
+            {error && <p className="error small">{error}</p>}
           </div>
         </div>
         <GradingPanel
