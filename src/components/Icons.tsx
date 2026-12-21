@@ -1,0 +1,24 @@
+import type { ReactNode } from 'react'
+
+// Schlichte Linien-Icons (24x24, currentColor).
+type P = { size?: number }
+const svg = (size: number, d: ReactNode) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+)
+
+export const IconBooks = ({ size = 22 }: P) =>
+  svg(size, <><rect x="3" y="4" width="7" height="16" rx="1.5" /><rect x="14" y="4" width="7" height="16" rx="1.5" transform="rotate(8 17.5 12)" /></>)
+export const IconSearch = ({ size = 22 }: P) => svg(size, <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>)
+export const IconCards = ({ size = 22 }: P) =>
+  svg(size, <><rect x="7" y="3" width="13" height="17" rx="2" /><path d="M4 7v12a2 2 0 0 0 2 2h10" /></>)
+export const IconHeart = ({ size = 22 }: P) =>
+  svg(size, <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />)
+export const IconBack = ({ size = 22 }: P) => svg(size, <path d="M15 5l-7 7 7 7" />)
+export const IconNext = ({ size = 22 }: P) => svg(size, <path d="M9 5l7 7-7 7" />)
+export const IconExternal = ({ size = 18 }: P) =>
+  svg(size, <><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></>)
+export const IconClose = ({ size = 22 }: P) => svg(size, <path d="M6 6l12 12M18 6 6 18" />)
+export const IconCamera = ({ size = 22 }: P) =>
+  svg(size, <><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></>)

@@ -1,0 +1,157 @@
+// Zugriff auf den Kartenkatalog (public/data) und auf TCGdex-Details.
+
+export type SetInfo = {
+  id: string
+  name: string
+  enName: string
+  abbr: string
+  serie: string
+  serieName: string
+  date: string
+  official: number
+  total: number
+  lang: 'de' | 'en'
+  logo?: string
+  symbol?: string
+}
+
+export type Card = {
+  id: string
+  /** Nummer auf der Karte (localId) */
+  n: string
+  name: string
+  /** englischer Name, wenn er vom deutschen abweicht */
+  en?: string
+  /** Bildquelle: "t:<tcgdex-pfad>" oder "u:<volle url>" */
+  img?: string
+}
+
+/** Eintrag im Suchindex: [id, name, nummer, englischer name?] */
+export type SearchEntry = [string, string, string, string?]
+
+const BASE = import.meta.env.BASE_URL + 'data/'
+const cache = new Map<string, Promise<unknown>>()
+
+function load<T>(path: string): Promise<T> {
+  let p = cache.get(path)
+  if (!p) {
+    p = fetch(BASE + path).then((r) => {
+      if (!r.ok) throw new Error(`${path}: ${r.status}`)
+      return r.json()
+    })
+    p.catch(() => cache.delete(path))
+    cache.set(path, p)
+  }
+  return p as Promise<T>
+}
+
+export const getSets = () => load<SetInfo[]>('sets.json')
+export const getSetCards = (setId: string) => load<Card[]>(`cards/${encodeURIComponent(setId)}.json`)
+export const getSearchIndex = () => load<SearchEntry[]>('search.json')
+
+export async function getSet(setId: string) {
+  return (await getSets()).find((s) => s.id === setId)
+}
+
+export function setIdOf(cardId: string) {
+  return cardId.slice(0, cardId.lastIndexOf('-'))
+}
+
+export async function getCard(cardId: string) {
+  const cards = await getSetCards(setIdOf(cardId))
+  return cards.find((c) => c.id === cardId)
+}
+
+export type ImgSize = 'small' | 'large'
+
+/** Bild-URL in der passenden Größe; small für Raster, large für Detail. */
+export function cardImage(img: string | undefined, size: ImgSize): string | undefined {
+  if (!img) return undefined
+  if (img.startsWith('t:')) return `https://assets.tcgdex.net/${img.slice(2)}/${size === 'small' ? 'low' : 'high'}.webp`
+  if (img.startsWith('u:')) {
+    const url = img.slice(2)
+    return size === 'small' ? url.replace('_hires.png', '.png') : url
+  }
+  return undefined
+}
+
+/** Volle Auflösung zum Zoomen (PNG bei TCGdex). */
+export function cardImageFull(img: string | undefined): string | undefined {
+  if (img?.startsWith('t:')) return `https://assets.tcgdex.net/${img.slice(2)}/high.png`
+  return cardImage(img, 'large')
+}
+
+export function setLogo(s: SetInfo) {
+  return s.logo ? `https://assets.tcgdex.net/${s.logo}.webp` : undefined
+}
+
+export function setSymbol(s: SetInfo) {
+  return s.symbol ? `https://assets.tcgdex.net/${s.symbol}.webp` : undefined
+}
+
+// ---------- Kartendetails live von TCGdex ----------
+
+export type CardmarketPrice = {
+  updated?: string
+  idProduct?: number
+  avg?: number | null
+  low?: number | null
+  trend?: number | null
+  avg1?: number | null
+  avg7?: number | null
+  avg30?: number | null
+  'avg-holo'?: number | null
+  'low-holo'?: number | null
+  'trend-holo'?: number | null
+  'avg30-holo'?: number | null
+}
+
+export type CardDetail = {
+  id: string
+  name: string
+  localId: string
+  rarity?: string
+  illustrator?: string
+  category?: string
+  hp?: number
+  types?: string[]
+  stage?: string
+  regulationMark?: string
+  variants?: Record<string, boolean>
+  set?: { cardCount?: { official?: number; total?: number } }
+  pricing?: { cardmarket?: CardmarketPrice | null }
+}
+
+export async function getCardDetail(cardId: string, lang: 'de' | 'en'): Promise<CardDetail | null> {
+  try {
+    const r = await fetch(`https://api.tcgdex.net/v2/${lang}/cards/${encodeURIComponent(cardId)}`)
+    if (!r.ok) return null
+    return await r.json()
+  } catch {
+    return null
+  }
+}
+
+/** Link zur Karte bei Cardmarket, gefiltert auf Near Mint (minCondition=2). */
+export function cardmarketLink(idProduct: number | undefined, name: string) {
+  if (idProduct) return `https://www.cardmarket.com/de/Pokemon/Products?idProduct=${idProduct}&minCondition=2`
+  return `https://www.cardmarket.com/de/Pokemon/Products/Search?searchString=${encodeURIComponent(name)}`
+}
+
+export const euro = (v: number | null | undefined) =>
+  v == null || v === 0 ? '–' : v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })
+
+export function formatDate(iso: string) {
+  if (!iso) return ''
+  const [y, m, d] = iso.split('-')
+  return d ? `${d}.${m}.${y}` : iso
+}
+
+/** Suchbegriff normalisieren: klein, ohne Akzente und Sonderzeichen. */
+export function norm(s: string) {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '')
+}

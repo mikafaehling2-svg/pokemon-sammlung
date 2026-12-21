@@ -1,0 +1,174 @@
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import {
+  cardImageFull,
+  cardmarketLink,
+  euro,
+  getCardDetail,
+  getSet,
+  getSetCards,
+  setIdOf,
+  type CardmarketPrice,
+} from '../lib/data'
+import { useAsync } from '../lib/useAsync'
+import { CardImage } from '../components/CardImage'
+import { IconBack, IconClose, IconExternal, IconNext } from '../components/Icons'
+
+export function CardPage() {
+  const { cardId = '' } = useParams()
+  const navigate = useNavigate()
+  const setId = setIdOf(cardId)
+  const { data } = useAsync(async () => {
+    const [set, cards] = await Promise.all([getSet(setId), getSetCards(setId)])
+    return { set, cards }
+  }, [setId])
+  const set = data?.set
+  const cards = data?.cards ?? []
+  const idx = cards.findIndex((c) => c.id === cardId)
+  const card = cards[idx]
+  const prev = idx > 0 ? cards[idx - 1] : undefined
+  const next = idx >= 0 && idx < cards.length - 1 ? cards[idx + 1] : undefined
+
+  const { data: detail, loading: detailLoading } = useAsync(
+    () => (set ? getCardDetail(cardId, set.lang) : Promise.resolve(null)),
+    [cardId, set?.lang],
+  )
+  const [zoom, setZoom] = useState(false)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return
+      if (e.key === 'ArrowLeft' && prev) navigate(`/karte/${encodeURIComponent(prev.id)}`, { replace: true })
+      if (e.key === 'ArrowRight' && next) navigate(`/karte/${encodeURIComponent(next.id)}`, { replace: true })
+      if (e.key === 'Escape') setZoom(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [prev, next, navigate])
+
+  if (data && !card) {
+    return (
+      <div className="page">
+        <p className="error">Diese Karte gibt es im Katalog nicht.</p>
+        <Link to="/">Zum Katalog</Link>
+      </div>
+    )
+  }
+
+  const cm = detail?.pricing?.cardmarket ?? undefined
+  const full = cardImageFull(card?.img)
+
+  return (
+    <div className="page card-page">
+      <Link to={`/set/${encodeURIComponent(setId)}`} className="back">
+        <IconBack size={18} /> {set?.name ?? 'Set'}
+      </Link>
+
+      <div className="card-layout">
+        <div className="card-visual">
+          {card && (
+            <button className="zoom-btn" onClick={() => card.img && setZoom(true)} aria-label="Bild vergrößern">
+              <CardImage key={card.id} card={card} size="large" className="big" eager />
+            </button>
+          )}
+          <div className="card-nav">
+            <button disabled={!prev} onClick={() => prev && navigate(`/karte/${encodeURIComponent(prev.id)}`, { replace: true })}>
+              <IconBack size={18} /> Vorherige
+            </button>
+            <span className="muted small">
+              {idx + 1} / {cards.length}
+            </span>
+            <button disabled={!next} onClick={() => next && navigate(`/karte/${encodeURIComponent(next.id)}`, { replace: true })}>
+              Nächste <IconNext size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div className="card-info">
+          <h1>{card?.name ?? '…'}</h1>
+          {card?.en && <p className="muted">Englisch: {card.en}</p>}
+          <div className="facts">
+            <Fact label="Nummer" value={card ? `${set?.abbr ? set.abbr + ' ' : ''}${card.n}${set?.official ? ' / ' + set.official : ''}` : ''} />
+            <Fact label="Set" value={set?.name} />
+            <Fact label="Seltenheit" value={detail?.rarity} />
+            <Fact label="Kategorie" value={detail?.category} />
+            {detail?.hp ? <Fact label="KP" value={String(detail.hp)} /> : null}
+            {detail?.types?.length ? <Fact label="Typ" value={detail.types.join(', ')} /> : null}
+            <Fact label="Illustration" value={detail?.illustrator} />
+            {detail?.regulationMark ? <Fact label="Regulierung" value={detail.regulationMark} /> : null}
+          </div>
+
+          <section className="panel">
+            <div className="panel-head">
+              <h2>Preis bei Cardmarket</h2>
+              {cm?.updated && <span className="muted small">Stand {new Date(cm.updated).toLocaleDateString('de-DE')}</span>}
+            </div>
+            {detailLoading && !detail ? (
+              <p className="muted">Lade Preise …</p>
+            ) : cm ? (
+              <PriceTable cm={cm} />
+            ) : (
+              <p className="muted">Für diese Karte gibt es keine Cardmarket-Preise.</p>
+            )}
+            {card && (
+              <a className="btn primary" href={cardmarketLink(cm?.idProduct, card.en ?? card.name)} target="_blank" rel="noreferrer">
+                Bei Cardmarket ansehen (Near Mint) <IconExternal />
+              </a>
+            )}
+            <p className="muted small">
+              „Ab“ ist das billigste Angebot in jedem Zustand. Den echten NM-Preis siehst du über den Knopf; in Schritt 3 kannst du ihn hier eintragen.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      {zoom && full && (
+        <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-label="Karte in voller Größe">
+          <button className="lightbox-close" aria-label="Schließen">
+            <IconClose />
+          </button>
+          <img src={full} alt={card?.name} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Fact({ label, value }: { label: string; value?: string }) {
+  if (!value) return null
+  return (
+    <div className="fact">
+      <span className="muted small">{label}</span>
+      <span>{value}</span>
+    </div>
+  )
+}
+
+function PriceTable({ cm }: { cm: CardmarketPrice }) {
+  const rows = [
+    { label: 'Normal', trend: cm.trend, low: cm.low, avg30: cm.avg30 },
+    { label: 'Reverse Holo', trend: cm['trend-holo'], low: cm['low-holo'], avg30: cm['avg30-holo'] },
+  ].filter((r) => r.trend || r.low || r.avg30)
+  return (
+    <table className="price-table">
+      <thead>
+        <tr>
+          <th />
+          <th>Trend</th>
+          <th>Ab</th>
+          <th>Ø 30 Tage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.label}>
+            <td>{r.label}</td>
+            <td className="strong">{euro(r.trend)}</td>
+            <td>{euro(r.low)}</td>
+            <td>{euro(r.avg30)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}

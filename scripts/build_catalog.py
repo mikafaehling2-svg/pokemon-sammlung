@@ -1,0 +1,188 @@
+"""Kartenkatalog für die App bauen.
+
+Aufruf: python3 -I scripts/build_catalog.py public/data
+
+Quellen:
+  - TCGdex (api.tcgdex.net): alle Sets und Karten, deutsch wo vorhanden, sonst englisch.
+  - Pokémon TCG Data (github.com/PokemonTCG/pokemon-tcg-data): Hi-Res-Bilder als
+    Lückenfüller für Karten, die bei TCGdex in keiner Sprache ein Bild haben.
+
+Bildreihenfolge je Karte: TCGdex deutsch -> TCGdex englisch -> pokemontcg.io.
+Ausgabe:
+  sets.json            Liste aller Sets, neueste zuerst
+  cards/<set>.json     Karten eines Sets
+  search.json          kompakter Suchindex über alle Karten
+  report.json          Zahlen zur Bildabdeckung
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+TCGDEX = "https://api.tcgdex.net/v2/"
+PTCG = "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/master/"
+
+
+# TCGdex-Set -> pokemontcg.io-Sets, wo Datum und Name nicht passen
+MANUAL = {
+    "2016xy": ["mcd16"], "2017sm": ["mcd17"], "2018sm": ["mcd18"], "2019sm": ["mcd19"],
+    "2021swsh": ["mcd21"], "2022swsh": ["mcd22"], "hgssp": ["hsp"], "bwp": ["bwp"],
+    "cel25cc": ["cel25c"], "exu": ["ex10"], "tk-ex-latia": ["tk1a"], "tk-ex-latio": ["tk1b"],
+    "tk-ex-p": ["tk2a"], "tk-ex-m": ["tk2b"],
+}
+
+
+def get(url):
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            time.sleep(2 + i * 2)
+        except Exception:
+            time.sleep(2 + i * 2)
+    return None
+
+
+def tset(job):
+    lang, sid = job
+    return lang, sid, get(f"{TCGDEX}{lang}/sets/{sid}")
+
+
+def norm_num(s):
+    s = str(s).strip().upper()
+    m = re.match(r"^([A-Z\-]*?)0*(\d+)([A-Z]*)$", s)
+    return f"{m.group(1)}{m.group(2)}{m.group(3)}" if m else s
+
+
+def norm_name(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def main(out):
+    os.makedirs(os.path.join(out, "cards"), exist_ok=True)
+
+    de_ids = {s["id"] for s in get(TCGDEX + "de/sets") or []}
+    en_ids = [s["id"] for s in get(TCGDEX + "en/sets") or []]
+    all_ids = sorted(set(en_ids) | de_ids)
+    jobs = [(l, s) for s in all_ids for l in ("de", "en")]
+    with ThreadPoolExecutor(10) as ex:
+        res = list(ex.map(tset, jobs))
+    data = {}
+    for lang, sid, d in res:
+        if d and d.get("cards"):
+            data.setdefault(sid, {})[lang] = d
+
+    # Pokémon TCG Data als Bild-Lückenfüller
+    psets = get(PTCG + "sets/en.json") or []
+    by_date = {}
+    for p in psets:
+        by_date.setdefault(p.get("releaseDate", "").replace("/", "-"), []).append(p)
+    pcards_cache = {}
+
+    def pcards(pid):
+        if pid not in pcards_cache:
+            pcards_cache[pid] = {norm_num(c["number"]): c for c in (get(f"{PTCG}cards/en/{pid}.json") or [])}
+        return pcards_cache[pid]
+
+    pby_id = {p["id"]: p for p in psets}
+
+    def match_psets(sid, en_set):
+        """Passende pokemontcg.io-Sets: feste Zuordnung, sonst gleiches Datum oder gleicher Name."""
+        if sid in MANUAL:
+            return [pby_id[i] for i in MANUAL[sid] if i in pby_id]
+        date = en_set.get("releaseDate", "")
+        name = norm_name(en_set.get("name"))
+        cands = by_date.get(date, [])
+        good = [p for p in cands if norm_name(p["name"]) == name or name in norm_name(p["name"]) or norm_name(p["name"]) in name]
+        return good or cands or [p for p in psets if norm_name(p["name"]) == name]
+
+    sets, search = [], []
+    stats = {"karten": 0, "de": 0, "en": 0, "ptcg": 0, "ohne": 0}
+    missing = []
+    for sid, langs in data.items():
+        base = langs.get("de") or langs["en"]
+        en = langs.get("en")
+        ser = (base.get("serie") or {})
+        if ser.get("id") == "tcgp":
+            continue
+        en_cards = {c["localId"]: c for c in (en or {}).get("cards", [])}
+        de_cards = {c["localId"]: c for c in (langs.get("de") or {}).get("cards", [])}
+        order = list(de_cards) + [k for k in en_cards if k not in de_cards]
+        pc = None
+        cards = []
+        for lid in order:
+            d, e = de_cards.get(lid), en_cards.get(lid)
+            name = (d or e)["name"]
+            img = None
+            if d and d.get("image"):
+                img = "t:" + d["image"].split("assets.tcgdex.net/", 1)[1]
+                stats["de"] += 1
+            elif e and e.get("image"):
+                img = "t:" + e["image"].split("assets.tcgdex.net/", 1)[1]
+                stats["en"] += 1
+            else:
+                if pc is None:
+                    pc = {}
+                    pnames = {}
+                    for p in match_psets(sid, en or base):
+                        for k, v in pcards(p["id"]).items():
+                            pc.setdefault(k, v)
+                            pnames.setdefault(norm_name(v["name"]), []).append(v)
+                ename = norm_name((e or d)["name"])
+                hit = pc.get(norm_num(urllib.parse.unquote(lid)))
+                if hit and norm_name(hit["name"]) != ename and len(pnames.get(ename, [])) == 1:
+                    hit = pnames[ename][0]
+                if not hit and len(pnames.get(ename, [])) == 1:
+                    hit = pnames[ename][0]
+                if hit and hit.get("images", {}).get("large"):
+                    img = "u:" + hit["images"]["large"]
+                    stats["ptcg"] += 1
+                else:
+                    stats["ohne"] += 1
+                    missing.append(f"{sid}-{lid} {name}")
+            card = {"id": f"{sid}-{lid}", "n": lid, "name": name}
+            if d and e and e["name"] != d["name"]:
+                card["en"] = e["name"]
+            if img:
+                card["img"] = img
+            cards.append(card)
+            search.append([card["id"], name, lid] + ([card["en"]] if "en" in card else []))
+        stats["karten"] += len(cards)
+        cc = base.get("cardCount") or {}
+        sets.append({
+            "id": sid,
+            "name": base["name"],
+            "enName": (en or {}).get("name", base["name"]),
+            "abbr": (base.get("abbreviation") or {}).get("official", ""),
+            "serie": ser.get("id", ""),
+            "serieName": ser.get("name", ""),
+            "date": base.get("releaseDate", ""),
+            "official": cc.get("official", 0),
+            "total": len(cards),
+            "lang": "de" if "de" in langs else "en",
+            **({"logo": base["logo"].split("assets.tcgdex.net/", 1)[1]} if base.get("logo") else {}),
+            **({"symbol": base["symbol"].split("assets.tcgdex.net/", 1)[1]} if base.get("symbol") else {}),
+        })
+        with open(os.path.join(out, "cards", sid + ".json"), "w", encoding="utf-8") as f:
+            json.dump(cards, f, ensure_ascii=False, separators=(",", ":"))
+
+    sets.sort(key=lambda s: (s["date"], s["id"]), reverse=True)
+    with open(os.path.join(out, "sets.json"), "w", encoding="utf-8") as f:
+        json.dump(sets, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
+        json.dump(search, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "report.json"), "w", encoding="utf-8") as f:
+        json.dump({"stand": time.strftime("%Y-%m-%d"), "sets": len(sets), **stats, "fehlend": missing}, f, ensure_ascii=False, indent=1)
+    print(len(sets), "Sets", stats)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
