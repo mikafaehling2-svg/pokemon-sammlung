@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import { getSearchIndex, getSetCards, getSets, norm, type Card, type SearchEntry, type SetInfo } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardGrid } from '../components/CardGrid'
-import { IconSearch } from '../components/Icons'
+import { IconCamera, IconSearch } from '../components/Icons'
+import { Scanner } from '../components/Scanner'
 
 const MAX = 150
 
@@ -50,6 +51,7 @@ export function search(q: string, index: SearchEntry[], sets: SetInfo[]) {
 export function Search() {
   const [params, setParams] = useSearchParams()
   const [q, setQ] = useState(params.get('q') ?? '')
+  const [scan, setScan] = useState(params.get('scan') === '1')
   const { data } = useAsync(async () => {
     const [index, sets] = await Promise.all([getSearchIndex(), getSets()])
     return { index, sets, setById: new Map(sets.map((s) => [s.id, s])) }
@@ -79,7 +81,11 @@ export function Search() {
             }}
             placeholder="Name oder Code, z. B. „Glurak“, „MEG 107“, „107/132“"
           />
+          <button type="button" className="scan-btn" onClick={() => setScan(true)} aria-label="Karte mit der Kamera scannen" title="Karte scannen">
+            <IconCamera />
+          </button>
         </form>
+        {scan && <Scanner onClose={() => setScan(false)} />}
       </header>
       {!data && <p className="muted">Lade Suchindex …</p>}
       {data && q.trim() && (

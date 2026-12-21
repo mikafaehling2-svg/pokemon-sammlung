@@ -26,6 +26,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globIgnores: ['tesseract/**'],
         navigateFallbackDenylist: [/\/data\//, /datenschutz\.html$/],
         runtimeCaching: [
           {
