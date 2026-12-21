@@ -1,6 +1,7 @@
 """Kartenkatalog für die App bauen.
 
-Aufruf: python3 -I scripts/build_catalog.py public/data
+Aufruf: python3 -I scripts/build_catalog.py public/data && python3 -I scripts/verify_images.py public/data
+(vorher bei Bedarf: python3 -I scripts/fetch_scrydex.py für Promos, Trainer-Kits usw.)
 
 Quellen:
   - TCGdex (api.tcgdex.net): alle Sets und Karten, deutsch wo vorhanden, sonst englisch.
@@ -35,8 +36,15 @@ MANUAL = {
     "cel25cc": ["cel25c"], "exu": ["ex10"], "tk-ex-latia": ["tk1a"], "tk-ex-latio": ["tk1b"],
     "tk-ex-p": ["tk2a"], "tk-ex-m": ["tk2b"],
     "svp": ["svp"], "sve": ["sve"], "30th-c": ["me55c"],
-    # Kein passendes Set bei pokemontcg.io (gleiches Datum, aber andere Karten):
-    "mep": [], "xya": [], "tk-dp-m": [], "tk-dp-l": [],
+    # Sets aus scripts/ptcg_extra (von scrydex.com, siehe fetch_scrydex.py):
+    "mep": ["mep"], "mee": ["mee"], "2023sv": ["mcd23"], "2024sv": ["mcd24"], "ex5.5": ["wb1"],
+    "swshp": ["swshp"], "tk-dp-m": ["tk3a"], "tk-dp-l": ["tk3b"],
+    "tk-hs-r": ["tk4a"], "tk-hs-g": ["tk4b"], "tk-bw-z": ["tk5a"], "tk-bw-e": ["tk5b"],
+    "tk-xy-sy": ["tk6a"], "tk-xy-n": ["tk6b"], "tk-xy-w": ["tk7a"], "tk-xy-b": ["tk7b"],
+    "tk-xy-latio": ["tk8a"], "tk-xy-latia": ["tk8b"], "tk-xy-su": ["tk9a"], "tk-xy-p": ["tk9b"],
+    "tk-sm-l": ["tk10a"], "tk-sm-r": ["tk10b"], "miscp": ["miscp"],
+    # Kein passendes Set (gleiches Datum, aber andere Karten):
+    "xya": [],
 }
 
 
@@ -131,6 +139,7 @@ def main(out):
     for p in psets:
         by_date.setdefault(p.get("releaseDate", "").replace("/", "-"), []).append(p)
     pcards_cache = {}
+    plists = {}
 
     def pcards(pid):
         if pid not in pcards_cache:
@@ -140,6 +149,7 @@ def main(out):
             if os.path.exists(extra):
                 cards = cards + json.load(open(extra))
             pcards_cache[pid] = {}
+            plists[pid] = list({c.get("id") or c["number"]: c for c in cards}.values())
             for c in cards:
                 pcards_cache[pid].setdefault(norm_num(c["number"]), c)
         return pcards_cache[pid]
@@ -149,7 +159,7 @@ def main(out):
     def match_psets(sid, en_set):
         """Passende pokemontcg.io-Sets: feste Zuordnung, sonst gleiches Datum oder gleicher Name."""
         if sid in MANUAL:
-            return [pby_id[i] for i in MANUAL[sid] if i in pby_id]
+            return [pby_id.get(i, {"id": i}) for i in MANUAL[sid]]
         date = en_set.get("releaseDate", "")
         name = norm_name(en_set.get("name"))
         cands = by_date.get(date, [])
@@ -168,6 +178,9 @@ def main(out):
             else:
                 for p in match_psets(sid, en or base)[:1]:
                     url = (p.get("images") or {}).get(key)
+                    if key == "logo":
+                        # eigenes Logo des Sets (auch für Galerien, Promos, Trainer-Kits)
+                        url = f"https://images.scrydex.com/pokemon/{p['id']}-logo/logo"
                     if url:
                         out[key] = url
         # Zweite Quelle, falls die TCGdex-Datei fehlt (z. B. xy3, hgss3, basep)
@@ -176,9 +189,6 @@ def main(out):
                 url = (p.get("images") or {}).get("logo")
                 if url:
                     out["logoAlt"] = url
-        # Energie-Set ohne eigenes Logo: Logo des Hauptsets zeigen
-        if sid == "mee" and not out.get("logo"):
-            out["logo"] = "de/me/me01/logo"
         return out
 
     sets, search = [], []
@@ -212,6 +222,7 @@ def main(out):
                     for p in match_psets(sid, en or base):
                         for k, v in pcards(p["id"]).items():
                             pc.setdefault(k, v)
+                        for v in plists.get(p["id"], []):
                             pnames.setdefault(norm_name(v["name"]), []).append(v)
                 ename = norm_name((e or d)["name"])
                 hit = pc.get(norm_num(urllib.parse.unquote(lid)))
@@ -220,6 +231,18 @@ def main(out):
                     hit = pnames[ename][0] if len(pnames.get(ename, [])) == 1 else None
                 if not hit and len(pnames.get(ename, [])) == 1:
                     hit = pnames[ename][0]
+                if not hit and len(pnames.get(ename, [])) > 1:
+                    # Gleicher Name mehrfach (z. B. LEGENDE-Hälften): in Nummernreihenfolge zuordnen,
+                    # aber nur, wenn das Set genauso viele Karten mit diesem Namen hat.
+                    same = [k for k in order if norm_name(((en_cards.get(k) or de_cards.get(k)) or {}).get("name")) == ename]
+                    cands = sorted(pnames[ename], key=lambda v: (len(v["number"]), v["number"]))
+                    if len(same) == len(cands):
+                        hit = cands[same.index(lid)]
+                if not hit and ename:
+                    # z. B. "Palkia" -> "Palkia LV.X": nur wenn genau eine Karte passt
+                    near = [v for k, vs in pnames.items() if k.startswith(ename) for v in vs]
+                    if len(near) == 1:
+                        hit = near[0]
                 if hit and hit.get("images", {}).get("large"):
                     img = "u:" + hit["images"]["large"]
                     stats["ptcg"] += 1
