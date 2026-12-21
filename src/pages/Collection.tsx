@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
 import { euro, getCardsByIds, getPrices, norm } from '../lib/data'
@@ -24,6 +24,17 @@ export function Collection() {
   const [sort, setSort] = useState<'neu' | 'wert' | 'name'>('neu')
   const { data: prices } = useAsync(getPrices, [])
   const [detail, setDetail] = useState<CollectionItem | null>(null)
+  // gerade hinzugefügte Karte direkt öffnen (#/sammlung?neu=<id>)
+  const [params, setParams] = useSearchParams()
+  const neu = params.get('neu')
+  useEffect(() => {
+    if (!neu) return
+    const it = items.find((x) => x.id === neu)
+    if (it && cards?.get(it.card_id)) {
+      setDetail(it)
+      setParams({}, { replace: true })
+    }
+  }, [neu, items, cards, setParams])
   const settings = useMemo(loadSettings, [detail])
   const raw = (i: CollectionItem) => rawPrice(i, rowToCm(prices?.p[i.card_id]))
   const value = (i: CollectionItem) => itemValue(i, raw(i))

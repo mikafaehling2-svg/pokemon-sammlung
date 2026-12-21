@@ -218,7 +218,7 @@ export function CardPage() {
       </div>
 
       {dialog && card && (
-        <ItemDialog card={card} setName={set?.name} variants={variants} item={dialog.item} onClose={() => setDialog(null)} />
+        <ItemDialog card={card} setName={set?.name} variants={variants} item={dialog.item} onClose={() => setDialog(null)} onAdded={(i) => navigate(`/sammlung?neu=${i.id}`)} />
       )}
 
       {zoom && full && (

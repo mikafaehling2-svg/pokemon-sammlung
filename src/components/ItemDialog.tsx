@@ -28,11 +28,13 @@ type Props = {
   /** vorhandener Eintrag zum Bearbeiten; ohne: neuer Eintrag */
   item?: CollectionItem
   onClose: () => void
+  /** nach dem Hinzufügen eines neuen Eintrags */
+  onAdded?: (item: CollectionItem) => void
 }
 
 const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
 
-export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
+export function ItemDialog({ card, setName, variants, item, onClose, onAdded }: Props) {
   const variantOptions: Variant[] = variants?.length ? variants : (Object.keys(VARIANT_LABEL) as Variant[])
   const [status, setStatus] = useState<Status>(item?.status ?? 'own')
   const [variant, setVariant] = useState<Variant>(item?.variant ?? variantOptions[0])
@@ -105,13 +107,15 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
     setBusy(true)
     setError(null)
     try {
+      let added: CollectionItem | null = null
       if (item) await updateItem(item.id, data)
-      else await addItem(data)
+      else added = await addItem(data)
       // nicht mehr benutzte Fotos aufräumen
       const old = item?.photo_path
       if (old && old !== photo) void deletePhoto(old)
       fresh.filter((p) => p !== photo).forEach((p) => void deletePhoto(p))
       onClose()
+      if (added) onAdded?.(added)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setBusy(false)
