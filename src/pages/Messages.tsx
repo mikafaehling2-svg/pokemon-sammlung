@@ -61,7 +61,7 @@ export function Messages() {
                     {c.last.body}
                   </span>
                 </span>
-                {c.unread > 0 && <span className="badge">{c.unread}</span>}
+                {c.unread > 0 && <span className="unread-badge">{c.unread}</span>}
               </Link>
             </li>
           )

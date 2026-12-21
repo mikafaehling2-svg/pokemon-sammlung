@@ -4,8 +4,8 @@
  "karten": 21439,
  "de": 14290,
  "en": 5602,
- "ptcg": 1506,
- "ohne": 41,
+ "ptcg": 1512,
+ "ohne": 35,
  "fehlend": [
   "mfb-1 Bulbasaur",
   "mfb-2 Ivysaur",
@@ -41,12 +41,6 @@
   "mfb-32 Water Energy",
   "mfb-33 Potion",
   "mfb-34 Switch",
-  "svp-500 Terapagos & Friends",
-  "xya-24a M Manectric-EX",
-  "xya-28a Jolteon-EX",
-  "xya-54a Zygarde-EX",
-  "xya-55a M Lucario-EX",
-  "xya-92a Trainers’ Mail",
-  "xya-107a Professor Sycamore"
+  "svp-500 Terapagos & Friends"
  ]
 }

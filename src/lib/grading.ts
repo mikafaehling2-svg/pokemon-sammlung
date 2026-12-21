@@ -117,3 +117,41 @@ export function gradeAdvice(raw: number | null, own: GradePrices | undefined, di
   else [k, t] = ['r', 'Nicht graden']
   return { k, t, ev, gain, cost, tier, over, decl, cmp }
 }
+
+// ---------- Helfer für Sammlungseinträge ----------
+
+type ItemLike = {
+  nm_price: number | null
+  variant: string
+  grade: number | null
+  grade_kind: string | null
+  grade_prices?: Record<string, number> | null
+}
+
+/** Preiszeile aus prices.json [trend, ab, Ø30, trend_rev, ...] als Cardmarket-Objekt */
+export function rowToCm(row?: (number | null)[] | null): CardmarketPrice | undefined {
+  if (!row) return undefined
+  return { trend: row[0], low: row[1], avg30: row[2], 'trend-holo': row[3] }
+}
+
+/** Rohpreis (Near Mint, ungegradet): eigener NM-Preis, sonst Cardmarket-Trend der Variante */
+export function rawPrice(item: ItemLike | undefined, cm: CardmarketPrice | undefined): number | null {
+  return item?.nm_price ?? (item?.variant === 'reverse' ? cm?.['trend-holo'] : null) ?? cm?.trend ?? cm?.avg ?? null
+}
+
+/** Wert eines Eintrags: gegradete Karten mit dem Preis ihrer Note */
+export function itemValue(item: ItemLike, raw: number | null): number | null {
+  if (item.grade_kind === 'graded' && item.grade != null) {
+    return gradePrice(raw, (item.grade_prices ?? {}) as GradePrices, Math.min(10, Math.max(1, Math.round(item.grade)))).v
+  }
+  return raw
+}
+
+/** Kurzurteil für die Kachel in der Sammlung */
+export function itemHint(item: ItemLike, raw: number | null, cm: CardmarketPrice | undefined, releaseDate: string | undefined, s: GradingSettings) {
+  const graded = item.grade_kind === 'graded' && item.grade != null
+  const dist = item.grade_kind === 'estimate' && item.grade != null ? distFromEstimate(item.grade) : CONDITIONS.sehrgut.dist
+  const grade = graded ? null : gradeAdvice(raw, (item.grade_prices ?? {}) as GradePrices, dist, s)
+  const sell = sellSignal(raw, cm, releaseDate)
+  return { grade, sell }
+}

@@ -1404,7 +1404,7 @@ details summary {
 }
 
 /* Chat */
-.badge {
+.unread-badge {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
@@ -1573,4 +1573,25 @@ details summary {
   flex: 1;
   resize: vertical;
   font: inherit;
+}
+.dialog.wide {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hint {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #052e16;
+  background: #4ade80;
+}
+.hint.sell {
+  background: #facc15;
+  color: #422006;
 }

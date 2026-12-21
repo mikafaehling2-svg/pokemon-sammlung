@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bildpruefung_url.json")
 UA = {"User-Agent": "pokemon-sammlung-katalog"}
+PLACEHOLDER_SIZES = {"275368", "12781"}  # Kartenrückseite, leeres Logo
 
 
 def ok(url):
@@ -24,6 +25,9 @@ def ok(url):
         try:
             req = urllib.request.Request(url, method="HEAD", headers=UA)
             with urllib.request.urlopen(req, timeout=30) as r:
+                # scrydex liefert für unbekannte Karten eine Kartenrückseite (immer gleich groß)
+                if "scrydex" in url and r.headers.get("Content-Length") in PLACEHOLDER_SIZES:
+                    return False
                 return r.status == 200
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -72,6 +76,19 @@ def main(out):
                 changed = True
         if changed:
             json.dump(cs, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
+    # Set-Logos mit voller URL prüfen
+    sp = os.path.join(out, "sets.json")
+    sets = json.load(open(sp))
+    logos = [x["logo"] for x in sets if x.get("logo", "").startswith("http")] + [x["logoAlt"] for x in sets if x.get("logoAlt")]
+    check(logos)
+    bad_logos = 0
+    for x in sets:
+        for k in ("logo", "logoAlt"):
+            if x.get(k, "").startswith("http") and not cache[x[k]]:
+                del x[k]
+                bad_logos += 1
+    json.dump(sets, open(sp, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(logos)} Logos geprüft, {bad_logos} entfernt")
     print(f"{len(urls)} Ersatzbilder geprüft: {fixed} repariert, {removed} entfernt")
 
 

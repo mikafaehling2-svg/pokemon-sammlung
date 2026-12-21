@@ -29,6 +29,18 @@ TCGDEX = "https://api.tcgdex.net/v2/"
 PTCG = "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/master/"
 
 
+# Einzelne Karten, die in keiner Liste stehen: Bild direkt angeben (geprüft am 21.12.2026)
+EXTRA_IMAGES = {
+    # Yellow A Alternate: Turnier-Alternativen mit gelbem „A“ aus verschiedenen XY-Sets
+    "xya-24a": "https://images.scrydex.com/pokemon/xy4-24a/large",
+    "xya-28a": "https://images.scrydex.com/pokemon/g1-28a/large",
+    "xya-54a": "https://images.scrydex.com/pokemon/xy10-54a/large",
+    "xya-55a": "https://images.scrydex.com/pokemon/xy3-55a/large",
+    "xya-92a": "https://images.scrydex.com/pokemon/xy6-92a/large",
+    "xya-107a": "https://images.scrydex.com/pokemon/xy9-107a/large",
+}
+
+
 # TCGdex-Set -> pokemontcg.io-Sets, wo Datum und Name nicht passen
 MANUAL = {
     "2016xy": ["mcd16"], "2017sm": ["mcd17"], "2018sm": ["mcd18"], "2019sm": ["mcd19"],
@@ -189,8 +201,17 @@ def main(out):
                 url = (p.get("images") or {}).get("logo")
                 if url:
                     out["logoAlt"] = url
+        if not out.get("logo"):
+            # Kein eigenes Logo: Logo der Serie (z. B. XY für Yellow A Alternate)
+            ser_id = ((base or {}).get("serie") or {}).get("id")
+            if ser_id:
+                if ser_id not in serie_logos:
+                    serie_logos[ser_id] = (get(f"{TCGDEX}en/series/{ser_id}") or {}).get("logo")
+                if serie_logos[ser_id]:
+                    out["logo"] = serie_logos[ser_id].split("assets.tcgdex.net/", 1)[1]
         return out
 
+    serie_logos = {}
     sets, search = [], []
     stats = {"karten": 0, "de": 0, "en": 0, "ptcg": 0, "ohne": 0}
     missing = []
@@ -215,6 +236,9 @@ def main(out):
             elif has_img(e):
                 img = "t:" + e["image"].split("assets.tcgdex.net/", 1)[1]
                 stats["en"] += 1
+            elif f"{sid}-{lid}" in EXTRA_IMAGES:
+                img = "u:" + EXTRA_IMAGES[f"{sid}-{lid}"]
+                stats["ptcg"] += 1
             else:
                 if pc is None:
                     pc = {}

@@ -16,6 +16,7 @@ import { addWish, gradeLabel, removeWish, updateItem, STATUS_LABEL, useCollectio
 import { ItemDialog } from '../components/ItemDialog'
 import { PriceChart } from '../components/PriceChart'
 import { GradingPanel } from '../components/GradingPanel'
+import { rawPrice } from '../lib/grading'
 import { CardOwners } from '../components/CardOwners'
 import { LoginPanel } from '../components/LoginPanel'
 import { CardImage } from '../components/CardImage'
@@ -80,12 +81,7 @@ export function CardPage() {
   const full = cardImageFull(card?.img)
   // Für den Grading-Rechner: erste Karte in der Sammlung (gegradete zuletzt)
   const gradingItem = mine.find((i) => i.status !== 'sold' && i.grade_kind !== 'graded') ?? mine.find((i) => i.status !== 'sold')
-  const raw =
-    gradingItem?.nm_price ??
-    (gradingItem?.variant === 'reverse' ? cm?.['trend-holo'] : null) ??
-    cm?.trend ??
-    cm?.avg ??
-    null
+  const raw = rawPrice(gradingItem, cm)
 
   return (
     <div className="page card-page">

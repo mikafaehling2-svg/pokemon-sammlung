@@ -41,7 +41,7 @@ function Sync() {
 
 function UnreadBadge() {
   const n = unreadCount(useChat())
-  return n > 0 ? <span className="badge nav-badge">{n > 99 ? '99+' : n}</span> : null
+  return n > 0 ? <span className="unread-badge nav-badge">{n > 99 ? '99+' : n}</span> : null
 }
 
 function ScrollTop() {

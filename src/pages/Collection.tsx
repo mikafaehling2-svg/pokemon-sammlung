@@ -2,13 +2,15 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
-import { euro, getCardsByIds, getPrices, marketPrice, norm } from '../lib/data'
+import { euro, getCardsByIds, getPrices, norm } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardImage } from '../components/CardImage'
 import { ItemDialog } from '../components/ItemDialog'
+import { CollectionDetail } from '../components/CollectionDetail'
+import { itemHint, itemValue, loadSettings, rawPrice, rowToCm } from '../lib/grading'
 import { LoginPanel } from '../components/LoginPanel'
 
-type Filter = 'alle' | Status | 'graded' | 'estimate'
+type Filter = 'alle' | Status | 'graded' | 'estimate' | 'lohnt'
 
 export function Collection() {
   const { session, ready } = useAuth()
@@ -20,7 +22,12 @@ export function Collection() {
   const [edit, setEdit] = useState<CollectionItem | null>(null)
   const [sort, setSort] = useState<'neu' | 'wert' | 'name'>('neu')
   const { data: prices } = useAsync(getPrices, [])
-  const value = (i: CollectionItem) => i.nm_price ?? marketPrice(prices?.p[i.card_id], i.variant)
+  const [detail, setDetail] = useState<CollectionItem | null>(null)
+  const settings = useMemo(loadSettings, [detail])
+  const raw = (i: CollectionItem) => rawPrice(i, rowToCm(prices?.p[i.card_id]))
+  const value = (i: CollectionItem) => itemValue(i, raw(i))
+  const hint = (i: CollectionItem) =>
+    i.status === 'sold' ? null : itemHint(i, raw(i), rowToCm(prices?.p[i.card_id]), cards?.get(i.card_id)?.set?.date, settings)
 
   if (!ready) return <div className="page" />
   if (!session) {
@@ -34,7 +41,9 @@ export function Collection() {
 
   const nq = norm(q)
   const shown = items.filter((i) => {
-    if (filter === 'graded' || filter === 'estimate') {
+    if (filter === 'lohnt') {
+      if (hint(i)?.grade?.k !== 'g') return false
+    } else if (filter === 'graded' || filter === 'estimate') {
       if (i.grade_kind !== filter) return false
     } else if (filter !== 'alle' && i.status !== filter) return false
     if (!nq) return true
@@ -61,6 +70,7 @@ export function Collection() {
     ['sold', STATUS_LABEL.sold],
     ['graded', 'Gegradet'],
     ['estimate', 'Grading geschätzt'],
+    ['lohnt', 'Graden lohnt'],
   ]
 
   return (
@@ -110,13 +120,19 @@ export function Collection() {
           const c = cards?.get(i.card_id)
           const card = c?.card ?? { id: i.card_id, n: i.card_id.split('-').pop() ?? '', name: i.card_id }
           const g = gradeLabel(i)
+          const h = hint(i)
           return (
-            <button key={i.id} className="card-tile as-button" onClick={() => c && setEdit(i)}>
+            <button key={i.id} className="card-tile as-button" onClick={() => c && setDetail(i)}>
               <div className="tile-wrap">
                 <CardImage card={card} />
                 {i.quantity > 1 && <span className="badge qty">×{i.quantity}</span>}
                 {g && <span className={`badge grade ${i.grade_kind}`}>{g}</span>}
                 {i.status !== 'own' && <span className={`badge status ${i.status}`}>{STATUS_LABEL[i.status]}</span>}
+                {h?.grade?.k === 'g' ? (
+                  <span className="hint">Graden lohnt</span>
+                ) : h?.sell.k === 'g' && h.sell.t === 'Gutes Verkaufsfenster' ? (
+                  <span className="hint sell">Verkaufsfenster</span>
+                ) : null}
               </div>
               <div className="card-tile-info">
                 <span className="card-tile-name">{card.name}</span>
@@ -130,6 +146,20 @@ export function Collection() {
           )
         })}
       </div>
+
+      {detail && cards?.get(detail.card_id) && (
+        <CollectionDetail
+          item={items.find((x) => x.id === detail.id) ?? detail}
+          card={cards.get(detail.card_id)!.card}
+          set={cards.get(detail.card_id)!.set}
+          row={prices?.p[detail.card_id]}
+          onEdit={() => {
+            setEdit(detail)
+            setDetail(null)
+          }}
+          onClose={() => setDetail(null)}
+        />
+      )}
 
       {edit && cards?.get(edit.card_id) && (
         <ItemDialog card={cards.get(edit.card_id)!.card} setName={cards.get(edit.card_id)!.set?.name} item={edit} onClose={() => setEdit(null)} />
