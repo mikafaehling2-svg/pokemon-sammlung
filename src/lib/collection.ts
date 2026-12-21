@@ -22,6 +22,7 @@ export type CollectionItem = {
   sold_price: number | null
   note: string | null
   is_public: boolean
+  hidden_from_friends: boolean
   created_at: string
   updated_at: string
 }
@@ -95,15 +96,30 @@ function fail(msg: string): never {
   throw new Error(msg)
 }
 
+// Solange 003_freunde.sql noch nicht ausgeführt ist, fehlt die Spalte:
+// dann ohne sie speichern statt einen Fehler zu zeigen.
+function withoutFriendsFlag<T extends object>(row: T): T {
+  const copy = { ...row } as Record<string, unknown>
+  delete copy.hidden_from_friends
+  return copy as T
+}
+const missingFlag = (msg?: string) => !!msg && msg.includes('hidden_from_friends')
+
 export async function addItem(item: NewCollectionItem) {
-  const { data, error } = await supabase.from('collection_items').insert(item).select().single()
+  let { data, error } = await supabase.from('collection_items').insert(item).select().single()
+  if (error && missingFlag(error.message)) {
+    ;({ data, error } = await supabase.from('collection_items').insert(withoutFriendsFlag(item)).select().single())
+  }
   if (error) fail(error.message)
   set({ items: [data as CollectionItem, ...state.items] })
   return data as CollectionItem
 }
 
 export async function updateItem(id: string, patch: Partial<NewCollectionItem>) {
-  const { data, error } = await supabase.from('collection_items').update(patch).eq('id', id).select().single()
+  let { data, error } = await supabase.from('collection_items').update(patch).eq('id', id).select().single()
+  if (error && missingFlag(error.message)) {
+    ;({ data, error } = await supabase.from('collection_items').update(withoutFriendsFlag(patch)).eq('id', id).select().single())
+  }
   if (error) fail(error.message)
   set({ items: state.items.map((i) => (i.id === id ? (data as CollectionItem) : i)) })
 }

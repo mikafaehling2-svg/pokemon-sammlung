@@ -45,6 +45,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
   const [soldPrice, setSoldPrice] = useState(item?.sold_price != null ? String(item.sold_price) : '')
   const [note, setNote] = useState(item?.note ?? '')
   const [isPublic, setIsPublic] = useState(item?.is_public ?? false)
+  const [hidden, setHidden] = useState(item?.hidden_from_friends ?? false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -71,6 +72,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
       sold_price: status === 'sold' ? num(soldPrice) : null,
       note: note.trim() || null,
       is_public: isPublic,
+      hidden_from_friends: hidden,
     }
     setBusy(true)
     setError(null)
@@ -214,10 +216,16 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
             <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} placeholder="z. B. aus Display gezogen, leichte Kante" />
           </label>
 
-          <label className="check">
-            <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
-            Im öffentlichen Profil zeigen
-          </label>
+          <div className="checks">
+            <label className="check">
+              <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
+              Vor Freunden verbergen
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
+              Im öffentlichen Profil zeigen
+            </label>
+          </div>
 
           {error && <p className="error">{error}</p>}
 

@@ -8,22 +8,28 @@ import { ComingSoon } from './pages/ComingSoon'
 import { Collection } from './pages/Collection'
 import { Wishlist } from './pages/Wishlist'
 import { Account } from './pages/Account'
+import { Friends } from './pages/Friends'
+import { FriendPage } from './pages/FriendPage'
+import { UsernameGate } from './components/UsernameGate'
+import { useSocialSync } from './lib/social'
 import { AuthProvider, useAuth } from './lib/auth'
 import { useCollectionSync } from './lib/collection'
-import { IconBooks, IconCards, IconHeart, IconSearch, IconUser } from './components/Icons'
+import { IconBooks, IconCards, IconHeart, IconSearch, IconUser, IconUsers } from './components/Icons'
 
 const NAV = [
   { to: '/', label: 'Katalog', icon: <IconBooks />, end: true },
   { to: '/suche', label: 'Suche', icon: <IconSearch /> },
   { to: '/sammlung', label: 'Sammlung', icon: <IconCards /> },
   { to: '/wunschliste', label: 'Wunschliste', icon: <IconHeart /> },
-  { to: '/konto', label: 'Konto', icon: <IconUser /> },
+  { to: '/freunde', label: 'Freunde', icon: <IconUsers /> },
+  { to: '/konto', label: 'Konto', icon: <IconUser />, desktopOnly: true },
 ]
 
 function Sync() {
   const { session } = useAuth()
   useCollectionSync(session?.user.id ?? null)
-  return null
+  useSocialSync(session?.user.id ?? null)
+  return <UsernameGate />
 }
 
 function ScrollTop() {
@@ -68,11 +74,13 @@ export default function App() {
             <Route path="/sammlung" element={<Collection />} />
             <Route path="/wunschliste" element={<Wishlist />} />
             <Route path="/konto" element={<Account />} />
+            <Route path="/freunde" element={<Friends />} />
+            <Route path="/freunde/:username" element={<FriendPage />} />
             <Route path="*" element={<ComingSoon title="Seite nicht gefunden" text="Diese Seite gibt es nicht." />} />
           </Routes>
         </main>
         <nav className="bottom-nav">
-          {NAV.map((n) => (
+          {NAV.filter((n) => !n.desktopOnly).map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="nav-item">
               {n.icon}
               <span>{n.label}</span>
