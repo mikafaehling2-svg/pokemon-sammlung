@@ -104,6 +104,21 @@ def main(out):
         good = [p for p in cands if norm_name(p["name"]) == name or name in norm_name(p["name"]) or norm_name(p["name"]) in name]
         return good or cands or [p for p in psets if norm_name(p["name"]) == name]
 
+    def set_images(sid, base, en):
+        """Logo und Symbol: TCGdex deutsch -> TCGdex englisch -> pokemontcg.io (volle URL)."""
+        out = {}
+        for key in ("logo", "symbol"):
+            for src in (base, en):
+                if src and src.get(key):
+                    out[key] = src[key].split("assets.tcgdex.net/", 1)[1]
+                    break
+            else:
+                for p in match_psets(sid, en or base)[:1]:
+                    url = (p.get("images") or {}).get(key)
+                    if url:
+                        out[key] = url
+        return out
+
     sets, search = [], []
     stats = {"karten": 0, "de": 0, "en": 0, "ptcg": 0, "ohne": 0}
     missing = []
@@ -168,8 +183,7 @@ def main(out):
             "official": cc.get("official", 0),
             "total": len(cards),
             "lang": "de" if "de" in langs else "en",
-            **({"logo": base["logo"].split("assets.tcgdex.net/", 1)[1]} if base.get("logo") else {}),
-            **({"symbol": base["symbol"].split("assets.tcgdex.net/", 1)[1]} if base.get("symbol") else {}),
+            **set_images(sid, base, en),
         })
         with open(os.path.join(out, "cards", sid + ".json"), "w", encoding="utf-8") as f:
             json.dump(cards, f, ensure_ascii=False, separators=(",", ":"))

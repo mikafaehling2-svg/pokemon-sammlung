@@ -24,7 +24,7 @@ export function SetPage() {
         <IconBack size={18} /> Katalog
       </Link>
       <header className="set-header">
-        {logo && <img src={logo} alt="" className="set-header-logo" />}
+        {logo && <img src={logo} alt="" className="set-header-logo" onError={(e) => (e.currentTarget.style.display = 'none')} />}
         <div>
           <h1>{set?.name ?? '…'}</h1>
           {set && (

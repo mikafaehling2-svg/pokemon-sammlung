@@ -61,12 +61,13 @@ export function Catalog() {
 }
 
 function SetTile({ s }: { s: SetInfo }) {
-  const logo = setLogo(s)
+  const [logoFailed, setLogoFailed] = useState(false)
+  const logo = logoFailed ? undefined : setLogo(s)
   const symbol = setSymbol(s)
   return (
     <Link to={`/set/${encodeURIComponent(s.id)}`} className="set-tile">
       <div className="set-logo">
-        {logo ? <img src={logo} alt="" loading="lazy" /> : <span className="set-logo-text">{s.abbr || s.name.slice(0, 3)}</span>}
+        {logo ? <img src={logo} alt="" loading="lazy" onError={() => setLogoFailed(true)} /> : <span className="set-logo-text">{s.abbr || s.name.slice(0, 3)}</span>}
       </div>
       <div className="set-meta">
         <span className="set-name">

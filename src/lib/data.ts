@@ -92,13 +92,9 @@ export function cardImageFull(img: string | undefined): string | undefined {
   return cardImage(img, 'large')
 }
 
-export function setLogo(s: SetInfo) {
-  return s.logo ? `https://assets.tcgdex.net/${s.logo}.webp` : undefined
-}
-
-export function setSymbol(s: SetInfo) {
-  return s.symbol ? `https://assets.tcgdex.net/${s.symbol}.webp` : undefined
-}
+const setImg = (v?: string) => (!v ? undefined : v.startsWith('http') ? v : `https://assets.tcgdex.net/${v}.webp`)
+export const setLogo = (s: SetInfo) => setImg(s.logo)
+export const setSymbol = (s: SetInfo) => setImg(s.symbol)
 
 // ---------- Kartendetails live von TCGdex ----------
 
