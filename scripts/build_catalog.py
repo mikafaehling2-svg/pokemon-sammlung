@@ -54,6 +54,40 @@ def get(url):
     return None
 
 
+CHECK_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bildpruefung.json")
+
+
+def head_ok(path):
+    """Gibt es die Bilddatei wirklich? TCGdex nennt manchmal Bilder, die fehlen."""
+    url = f"https://assets.tcgdex.net/{path}/low.webp"
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, method="HEAD")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status == 200
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return False
+            time.sleep(1 + i)
+        except Exception:
+            time.sleep(1 + i)
+    return True  # im Zweifel behalten
+
+
+def check_images(paths):
+    """Prüft alle TCGdex-Bildpfade. Vorhandene merkt sich der Cache, fehlende werden jedes Mal neu geprüft."""
+    cache = {}
+    if os.path.exists(CHECK_CACHE):
+        cache = json.load(open(CHECK_CACHE))
+    todo = [p for p in paths if not cache.get(p)]
+    with ThreadPoolExecutor(16) as ex:
+        for p, ok in zip(todo, ex.map(head_ok, todo)):
+            cache[p] = ok
+    json.dump(cache, open(CHECK_CACHE, "w"), separators=(",", ":"), sort_keys=True)
+    print(f"Bilder geprüft: {len(todo)} neu, {sum(1 for p in paths if not cache[p])} fehlen bei TCGdex")
+    return cache
+
+
 def tset(job):
     lang, sid = job
     return lang, sid, get(f"{TCGDEX}{lang}/sets/{sid}")
@@ -83,6 +117,14 @@ def main(out):
         if d and d.get("cards"):
             data.setdefault(sid, {})[lang] = d
 
+    paths = sorted({c["image"].split("assets.tcgdex.net/", 1)[1]
+                    for langs in data.values() for d in langs.values()
+                    for c in d["cards"] if c.get("image")})
+    exists = check_images(paths)
+
+    def has_img(c):
+        return bool(c and c.get("image") and exists.get(c["image"].split("assets.tcgdex.net/", 1)[1], True))
+
     # Pokémon TCG Data als Bild-Lückenfüller
     psets = get(PTCG + "sets/en.json") or []
     by_date = {}
@@ -92,7 +134,14 @@ def main(out):
 
     def pcards(pid):
         if pid not in pcards_cache:
-            pcards_cache[pid] = {norm_num(c["number"]): c for c in (get(f"{PTCG}cards/en/{pid}.json") or [])}
+            cards = get(f"{PTCG}cards/en/{pid}.json") or []
+            # Ergänzung aus der pokemontcg.io-API (dort teils mehr Karten als im Daten-Repo)
+            extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ptcg_extra", f"{pid}.json")
+            if os.path.exists(extra):
+                cards = cards + json.load(open(extra))
+            pcards_cache[pid] = {}
+            for c in cards:
+                pcards_cache[pid].setdefault(norm_num(c["number"]), c)
         return pcards_cache[pid]
 
     pby_id = {p["id"]: p for p in psets}
@@ -150,10 +199,10 @@ def main(out):
             d, e = de_cards.get(lid), en_cards.get(lid)
             name = (d or e)["name"]
             img = None
-            if d and d.get("image"):
+            if has_img(d):
                 img = "t:" + d["image"].split("assets.tcgdex.net/", 1)[1]
                 stats["de"] += 1
-            elif e and e.get("image"):
+            elif has_img(e):
                 img = "t:" + e["image"].split("assets.tcgdex.net/", 1)[1]
                 stats["en"] += 1
             else:
