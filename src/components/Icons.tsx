@@ -23,5 +23,7 @@ export const IconClose = ({ size = 22 }: P) => svg(size, <path d="M6 6l12 12M18 
 export const IconCamera = ({ size = 22 }: P) =>
   svg(size, <><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></>)
 export const IconUser = ({ size = 22 }: P) => svg(size, <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>)
+export const IconShop = ({ size = 22 }: P) =>
+  svg(size, <><path d="M3 9.5 4.5 4h15L21 9.5" /><path d="M3 9.5c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3" /><path d="M4.5 12.3V20h15v-7.7" /><path d="M10 20v-5h4v5" /></>)
 export const IconUsers = ({ size = 22 }: P) =>
   svg(size, <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5" /><circle cx="17" cy="9" r="2.8" /><path d="M16.5 14.2c2.6.2 4.3 1.8 5 4.8" /></>)

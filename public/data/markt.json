@@ -1,0 +1,218 @@
+{
+ "releases_upd": "2026-12-21",
+ "offers_upd": "2026-12-20",
+ "releases": [
+  {
+   "date": "2027-01-01",
+   "name": "Preispack Serie 10",
+   "type": "Preispack",
+   "note": "Nur bei Turnieren und Events, nicht im Handel.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-01-15",
+   "name": "Pokémon-Kollektion: Valentinstag",
+   "type": "Kollektion",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-01-29",
+   "name": "Pokémon Day 2027 Kollektion",
+   "type": "Kollektion",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-01-29",
+   "name": "Mini-Tin-Box: Wonderful Waters",
+   "type": "Mini-Tin",
+   "note": "5 Motive. Deutscher Name und Termin noch nicht sicher.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-02-06",
+   "name": "Flinke Fäuste",
+   "type": "Erweiterung",
+   "note": "Neue Erweiterung der Mega-Serie: Displays, Top-Trainer-Boxen, Booster.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-02-12",
+   "name": "Tin-Box: Heroischer Ansturm",
+   "type": "Tin",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-02-12",
+   "name": "Premium-Turnierkollektion: Mega-Rayquaza-ex",
+   "type": "Kollektion",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-03-06",
+   "name": "Premium-Kollektion: Mega-Lucario Z-ex",
+   "type": "Kollektion",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-03-06",
+   "name": "Stapel-Tin-Box 2027",
+   "type": "Tin",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-03-06",
+   "name": "2-Pack-Blister mit Grandiras",
+   "type": "Blister",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  },
+  {
+   "date": "2027-05-21",
+   "name": "Neue Serie „Pokémon ex Star“",
+   "type": "Serie",
+   "note": "Start einer neuen Serie, Produkte noch nicht bekannt.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+  }
+ ],
+ "offers": [
+  {
+   "product": "Delta-Herrschaft Display",
+   "kind": "Display",
+   "price": 181.98,
+   "prev": null,
+   "shop": "Trader-Online",
+   "url": "https://boostercharts.com/pokemon-delta-herrschaft-display",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Wachsendes Chaos Display",
+   "kind": "Display",
+   "price": 185.48,
+   "prev": null,
+   "shop": "House of Cards and Games",
+   "url": "https://boostercharts.com/pokemon-wachsendes-chaos-display",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Dunkelnacht Display",
+   "kind": "Display",
+   "price": 196.39,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-dunkelnacht-display",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Reisegefährten Display",
+   "kind": "Display",
+   "price": 206.39,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-reisegefaehrten-display",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Mega-Entwicklung Display",
+   "kind": "Display",
+   "price": 206.98,
+   "prev": null,
+   "shop": "Trader-Online",
+   "url": "https://boostercharts.com/pokemon-mega-entwicklung-display",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Optimale Ordnung Display",
+   "kind": "Display",
+   "price": 226.39,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-optimale-ordnung-display",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Optimale Ordnung Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 77.48,
+   "prev": null,
+   "shop": "Drachenheld",
+   "url": "https://boostercharts.com/pokemon-optimale-ordnung-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Delta-Herrschaft Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 86.39,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-delta-herrschaft-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Wachsendes Chaos Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 93.69,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-wachsendes-chaos-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Nebel der Sagen Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 96.48,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-nebel-der-sagen-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Dunkelnacht Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 107.48,
+   "prev": null,
+   "shop": "Drachenheld",
+   "url": "https://boostercharts.com/pokemon-dunkelnacht-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Reisegefährten Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 119.95,
+   "prev": null,
+   "shop": "Drachenheld",
+   "url": "https://boostercharts.com/pokemon-reisegefaehrten-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "Fatale Flammen Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 143.69,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-fatale-flammen-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  },
+  {
+   "product": "30 Jahre Top-Trainer-Box",
+   "kind": "Top-Trainer-Box",
+   "price": 146.48,
+   "prev": null,
+   "shop": "Gate to the Games",
+   "url": "https://boostercharts.com/pokemon-30-jahre-top-trainer-box",
+   "source": "Booster Charts",
+   "checked": "2026-12-20"
+  }
+ ]
+}

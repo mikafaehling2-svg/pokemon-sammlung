@@ -10,17 +10,19 @@ import { Wishlist } from './pages/Wishlist'
 import { Account } from './pages/Account'
 import { Friends } from './pages/Friends'
 import { FriendPage } from './pages/FriendPage'
+import { Markt } from './pages/Markt'
 import { UsernameGate } from './components/UsernameGate'
 import { useSocialSync } from './lib/social'
 import { AuthProvider, useAuth } from './lib/auth'
 import { useCollectionSync } from './lib/collection'
-import { IconBooks, IconCards, IconHeart, IconSearch, IconUser, IconUsers } from './components/Icons'
+import { IconBooks, IconCards, IconHeart, IconSearch, IconShop, IconUser, IconUsers } from './components/Icons'
 
 const NAV = [
   { to: '/', label: 'Katalog', icon: <IconBooks />, end: true },
   { to: '/suche', label: 'Suche', icon: <IconSearch /> },
   { to: '/sammlung', label: 'Sammlung', icon: <IconCards /> },
   { to: '/wunschliste', label: 'Wunschliste', icon: <IconHeart /> },
+  { to: '/markt', label: 'Markt', icon: <IconShop /> },
   { to: '/freunde', label: 'Freunde', icon: <IconUsers /> },
   { to: '/konto', label: 'Konto', icon: <IconUser />, desktopOnly: true },
 ]
@@ -74,6 +76,7 @@ export default function App() {
             <Route path="/sammlung" element={<Collection />} />
             <Route path="/wunschliste" element={<Wishlist />} />
             <Route path="/konto" element={<Account />} />
+            <Route path="/markt" element={<Markt />} />
             <Route path="/freunde" element={<Friends />} />
             <Route path="/freunde/:username" element={<FriendPage />} />
             <Route path="*" element={<ComingSoon title="Seite nicht gefunden" text="Diese Seite gibt es nicht." />} />
