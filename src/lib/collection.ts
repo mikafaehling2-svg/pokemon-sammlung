@@ -144,6 +144,15 @@ export async function deleteItem(id: string) {
   set({ items: state.items.filter((i) => i.id !== id) })
 }
 
+/** Mehrere Einträge auf einmal löschen (Fotos gibt der Aufrufer frei) */
+export async function deleteItems(ids: string[]) {
+  if (!ids.length) return
+  const { error } = await supabase.from('collection_items').delete().in('id', ids)
+  if (error) fail(error.message)
+  const gone = new Set(ids)
+  set({ items: state.items.filter((i) => !gone.has(i.id)) })
+}
+
 export async function addWish(card_id: string, target_price: number | null) {
   const { data, error } = await supabase
     .from('wishlist_items')

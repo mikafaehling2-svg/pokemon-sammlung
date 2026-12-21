@@ -1673,3 +1673,47 @@ details summary {
   flex: 1;
   min-width: 0;
 }
+
+/* Mehrfachauswahl in der Sammlung */
+.pick-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.card-tile.picking .card-img {
+  transition: opacity 0.15s, transform 0.15s;
+}
+.card-tile.picking:not(.picked) .card-img {
+  opacity: 0.55;
+}
+.card-tile.picked .card-img {
+  outline: 3px solid var(--accent, #8b5cf6);
+  outline-offset: 2px;
+}
+.pick-mark {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid #fff;
+}
+.card-tile.picked .pick-mark {
+  background: var(--accent, #8b5cf6);
+}

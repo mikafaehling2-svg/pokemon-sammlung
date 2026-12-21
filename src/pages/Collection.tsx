@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
-import { gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
+import { deleteItems, gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
 import { euro, getCardsByIds, getPrices, norm } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardImage } from '../components/CardImage'
@@ -9,7 +9,7 @@ import { ItemDialog } from '../components/ItemDialog'
 import { CollectionDetail } from '../components/CollectionDetail'
 import { itemHint, itemValue, loadSettings, rawPrice, rowToCm } from '../lib/grading'
 import { LoginPanel } from '../components/LoginPanel'
-import { photoUrl } from '../lib/photos'
+import { deletePhoto, photoUrl } from '../lib/photos'
 
 type Filter = 'alle' | Status | 'graded' | 'estimate' | 'lohnt'
 
@@ -24,6 +24,39 @@ export function Collection() {
   const [sort, setSort] = useState<'neu' | 'wert' | 'name'>('neu')
   const { data: prices } = useAsync(getPrices, [])
   const [detail, setDetail] = useState<CollectionItem | null>(null)
+  // Markieren: mehrere Einträge auswählen und löschen
+  const [picking, setPicking] = useState(false)
+  const [picked, setPicked] = useState<Set<string>>(new Set())
+  const [confirmDel, setConfirmDel] = useState(false)
+  const [delBusy, setDelBusy] = useState(false)
+  const [delError, setDelError] = useState<string | null>(null)
+  const togglePick = (id: string) =>
+    setPicked((p) => {
+      const n = new Set(p)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      return n
+    })
+  const endPicking = () => {
+    setPicking(false)
+    setPicked(new Set())
+    setConfirmDel(false)
+    setDelError(null)
+  }
+  const removePicked = async () => {
+    setDelBusy(true)
+    setDelError(null)
+    try {
+      const gone = items.filter((i) => picked.has(i.id))
+      await deleteItems(gone.map((i) => i.id))
+      gone.forEach((i) => i.photo_path && void deletePhoto(i.photo_path))
+      endPicking()
+    } catch (e) {
+      setDelError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setDelBusy(false)
+    }
+  }
   // gerade hinzugefügte Karte direkt öffnen (#/sammlung?neu=<id>)
   const [params, setParams] = useSearchParams()
   const neu = params.get('neu')
@@ -114,7 +147,40 @@ export function Collection() {
           <option value="name">Name A–Z</option>
         </select>
         <span className="muted small">{shown.length} Einträge</span>
+        {items.length > 0 &&
+          (picking ? (
+            <button className="btn small" onClick={endPicking}>
+              Fertig
+            </button>
+          ) : (
+            <button className="btn small" onClick={() => setPicking(true)}>
+              Auswählen
+            </button>
+          ))}
       </div>
+      {picking && (
+        <div className="pick-bar">
+          <span className="small">{picked.size} ausgewählt</span>
+          <button className="btn small" onClick={() => setPicked(picked.size === shown.length ? new Set() : new Set(shown.map((i) => i.id)))}>
+            {picked.size === shown.length && shown.length > 0 ? 'Keine auswählen' : 'Alle auswählen'}
+          </button>
+          {!confirmDel ? (
+            <button className="btn small danger" disabled={!picked.size} onClick={() => setConfirmDel(true)}>
+              {picked.size === 1 ? '1 Karte löschen' : `${picked.size} Karten löschen`}
+            </button>
+          ) : (
+            <>
+              <button className="btn small danger" disabled={delBusy} onClick={() => void removePicked()}>
+                Wirklich {picked.size} löschen
+              </button>
+              <button className="btn small" disabled={delBusy} onClick={() => setConfirmDel(false)}>
+                Abbrechen
+              </button>
+            </>
+          )}
+          {delError && <span className="error small">{delError}</span>}
+        </div>
+      )}
 
       {error && <p className="error">Fehler beim Laden: {error}</p>}
       {loading && <p className="muted">Lade Sammlung …</p>}
@@ -134,8 +200,14 @@ export function Collection() {
           const g = gradeLabel(i)
           const h = hint(i)
           return (
-            <button key={i.id} className="card-tile as-button" onClick={() => c && setDetail(i)}>
+            <button
+              key={i.id}
+              className={`card-tile as-button ${picking ? 'picking' : ''} ${picked.has(i.id) ? 'picked' : ''}`}
+              onClick={() => (picking ? togglePick(i.id) : c && setDetail(i))}
+              aria-pressed={picking ? picked.has(i.id) : undefined}
+            >
               <div className="tile-wrap">
+                {picking && <span className="pick-mark">{picked.has(i.id) ? '✓' : ''}</span>}
                 <CardImage card={card} photo={photoUrl(i.photo_path)} key={i.photo_path ?? 'k'} />
                 {i.quantity > 1 && <span className="badge qty">×{i.quantity}</span>}
                 {g && <span className={`badge grade ${i.grade_kind}`}>{g}</span>}
