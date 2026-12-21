@@ -1623,24 +1623,25 @@ details summary {
   object-fit: cover;
   display: block;
 }
-/* ruhiger Rahmen: nur vier Ecken, keine Abdunklung, keine Bewegung */
-.scan-box {
+/* ruhiger Rahmen in Kartenform: nur vier Ecken, keine Abdunklung, keine Bewegung */
+.scan-card {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 34%;
-  height: 32%;
+  left: 50%;
+  top: 50%;
+  height: 86%;
+  aspect-ratio: 63 / 88;
+  transform: translate(-50%, -50%);
 }
-.scan-box .c {
+.scan-card .c {
   position: absolute;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border: 3px solid rgba(255, 255, 255, 0.9);
 }
-.scan-box .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
-.scan-box .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
-.scan-box .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
-.scan-box .br { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+.scan-card .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
+.scan-card .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; }
+.scan-card .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; }
+.scan-card .br { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; }
 .scan-status {
   margin: 4px 0 8px;
 }
