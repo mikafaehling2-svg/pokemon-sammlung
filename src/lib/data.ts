@@ -75,6 +75,17 @@ export function cardImage(img: string | undefined, size: ImgSize): string | unde
   return undefined
 }
 
+/** Ersatz-URLs, falls die erste nicht lädt (andere Größe bzw. Format). */
+export function cardImageFallbacks(img: string | undefined, size: ImgSize): string[] {
+  if (!img) return []
+  if (img.startsWith('t:')) {
+    const b = `https://assets.tcgdex.net/${img.slice(2)}`
+    return size === 'small' ? [`${b}/low.png`, `${b}/high.webp`] : [`${b}/high.png`, `${b}/low.webp`]
+  }
+  if (img.startsWith('u:')) return [img.slice(2)]
+  return []
+}
+
 /** Volle Auflösung zum Zoomen (PNG bei TCGdex). */
 export function cardImageFull(img: string | undefined): string | undefined {
   if (img?.startsWith('t:')) return `https://assets.tcgdex.net/${img.slice(2)}/high.png`

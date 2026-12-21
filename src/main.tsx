@@ -8,3 +8,6 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// Alte Bild-Zwischenspeicher früherer Versionen entfernen (Bilder lädt jetzt der Browser selbst).
+if ('caches' in window) void caches.delete('kartenbilder')

@@ -1,23 +1,29 @@
 import { useState } from 'react'
-import { cardImage, type Card, type ImgSize } from '../lib/data'
+import { cardImage, cardImageFallbacks, type Card, type ImgSize } from '../lib/data'
 
 type Props = { card: Pick<Card, 'img' | 'name' | 'n'>; size?: ImgSize; className?: string; eager?: boolean }
 
-/** Kartenbild mit Lade-Schimmer und Platzhalter, wenn es kein Bild gibt. */
+/** Kartenbild mit Lade-Schimmer, Ersatzquellen und Platzhalter, wenn es kein Bild gibt. */
 export function CardImage({ card, size = 'small', className = '', eager }: Props) {
-  const src = cardImage(card.img, size)
-  const [state, setState] = useState<'loading' | 'ok' | 'error'>(src ? 'loading' : 'error')
+  const first = cardImage(card.img, size)
+  const sources = first ? [first, ...cardImageFallbacks(card.img, size).filter((u) => u !== first)] : []
+  const [attempt, setAttempt] = useState(0)
+  const [loaded, setLoaded] = useState(false)
+  const src = sources[attempt]
+  const state = !src ? 'error' : loaded ? 'ok' : 'loading'
 
   return (
     <div className={`card-img ${state} ${className}`}>
-      {src && state !== 'error' && (
+      {src && (
         <img
+          key={src}
           src={src}
           alt={card.name}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          onLoad={() => setState('ok')}
-          onError={() => setState('error')}
+          referrerPolicy="no-referrer"
+          onLoad={() => setLoaded(true)}
+          onError={() => setAttempt((a) => a + 1)}
         />
       )}
       {state === 'error' && (

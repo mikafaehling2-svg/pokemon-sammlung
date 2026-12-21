@@ -34,15 +34,6 @@ export default defineConfig({
             options: { cacheName: 'katalog' },
           },
           {
-            urlPattern: ({ url }) => url.hostname === 'assets.tcgdex.net' || url.hostname === 'images.pokemontcg.io',
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'kartenbilder',
-              expiration: { maxEntries: 3000, maxAgeSeconds: 60 * 60 * 24 * 60 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
             urlPattern: ({ url }) => url.hostname === 'api.tcgdex.net',
             handler: 'NetworkFirst',
             options: { cacheName: 'kartendetails', expiration: { maxEntries: 500 } },
