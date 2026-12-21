@@ -1567,12 +1567,20 @@ details summary {
   display: flex;
   gap: 8px;
   margin-top: 10px;
-  align-items: flex-end;
+  align-items: stretch;
 }
 .chat-form textarea {
   flex: 1;
-  resize: vertical;
+  resize: none;
   font: inherit;
+  min-height: 48px;
+  margin: 0;
+  line-height: 1.4;
+}
+.chat-form .btn {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
 }
 .dialog.wide {
   width: min(760px, 100%);
