@@ -1611,8 +1611,8 @@ details summary {
 .scan-view {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 60vh;
+  aspect-ratio: 4 / 3;
+  max-height: 55vh;
   background: #000;
   border-radius: 14px;
   overflow: hidden;
@@ -1621,27 +1621,28 @@ details summary {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
-.scan-frame {
+/* ruhiger Rahmen: nur vier Ecken, keine Abdunklung, keine Bewegung */
+.scan-box {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  height: 88%;
-  aspect-ratio: 63 / 88;
-  max-width: 92%;
-  transform: translate(-50%, -50%);
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  border-radius: 12px;
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+  left: 8%;
+  right: 8%;
+  top: 34%;
+  height: 32%;
 }
-.scan-strip {
+.scan-box .c {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 14%;
-  background: rgba(250, 204, 21, 0.18);
-  border-top: 2px dashed #facc15;
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+}
+.scan-box .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.scan-box .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.scan-box .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.scan-box .br { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+.scan-status {
+  margin: 4px 0 8px;
 }
 
 /* eigenes Foto statt Katalogbild */

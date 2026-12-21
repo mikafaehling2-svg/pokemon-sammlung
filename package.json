@@ -8,19 +8,19 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "prebuild": "node scripts/copy_tesseract.mjs",
-    "predev": "node scripts/copy_tesseract.mjs"
+    "prebuild": "node scripts/copy_ocr.mjs",
+    "predev": "node scripts/copy_ocr.mjs"
   },
   "dependencies": {
+    "@gutenye/ocr-browser": "^1.4.9",
     "@supabase/supabase-js": "^2.120.1",
+    "onnxruntime-web": "^1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
-    "tesseract.js": "^7.0.0",
     "vite-plugin-pwa": "^2.0.0"
   },
   "devDependencies": {
-    "@tesseract.js-data/eng": "^1.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

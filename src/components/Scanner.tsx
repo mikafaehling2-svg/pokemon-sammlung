@@ -5,172 +5,229 @@ import { matchScored, parseCode, type ScanGuess } from '../lib/scan'
 import { CardGrid } from './CardGrid'
 import { IconClose } from './Icons'
 
-type Worker = { recognize: (img: HTMLCanvasElement) => Promise<{ data: { text: string } }>; terminate: () => Promise<unknown> }
-let workerPromise: Promise<Worker> | null = null
-function getWorker() {
-  if (!workerPromise) {
-    workerPromise = import('tesseract.js').then(async (T) => {
-      const base = import.meta.env.BASE_URL + 'tesseract'
-      const w = await T.createWorker('eng', 1, { workerPath: base + '/worker.min.js', corePath: base, langPath: base, gzip: true })
-      await w.setParameters({ tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/. ' })
-      return w as unknown as Worker
-    })
-    workerPromise.catch(() => (workerPromise = null))
+type Reader = { read: (img: HTMLCanvasElement) => Promise<string> }
+let readerPromise: Promise<Reader> | null = null
+/** Texterkennung (PaddleOCR über ONNX Runtime, läuft komplett im Browser). Wird beim ersten Scan einmal geladen. */
+function getReader() {
+  if (!readerPromise) {
+    readerPromise = (async () => {
+      const base = import.meta.env.BASE_URL + 'ocr/'
+      const ort = await import('onnxruntime-web')
+      ort.env.wasm.numThreads = 1
+      const { default: Ocr } = await import('@gutenye/ocr-browser')
+      const ocr = await Ocr.create({
+        models: {
+          detectionPath: base + 'ch_PP-OCRv4_det_infer.onnx',
+          recognitionPath: base + 'ch_PP-OCRv4_rec_infer.onnx',
+          dictionaryPath: base + 'ppocr_keys_v1.txt',
+        },
+      })
+      return {
+        read: async (c: HTMLCanvasElement) => {
+          const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height)
+          const r = await ocr.detect({ data: d.data, width: d.width, height: d.height })
+          return r.texts.map((t: { text: string }) => t.text).join('\n')
+        },
+      }
+    })()
+    readerPromise.catch(() => (readerPromise = null))
   }
-  return workerPromise
+  return readerPromise
 }
 
-/** Bildausschnitt vergrößern, grau und kontrastreich machen – hilft der Texterkennung bei der winzigen Schrift. */
+/** Bildausschnitt in eigene Leinwand kopieren; kleine Ausschnitte vergrößern, große verkleinern. */
 function prepare(src: CanvasImageSource, sx: number, sy: number, sw: number, sh: number) {
-  const scale = Math.min(4, Math.max(1, 1600 / sw))
+  const scale = Math.min(2, 1280 / Math.max(sw, sh))
   const c = document.createElement('canvas')
   c.width = Math.round(sw * scale)
   c.height = Math.round(sh * scale)
   const ctx = c.getContext('2d', { willReadFrequently: true })!
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height)
-  const img = ctx.getImageData(0, 0, c.width, c.height)
-  const d = img.data
-  let sum = 0
-  for (let i = 0; i < d.length; i += 4) {
-    const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]
-    d[i] = d[i + 1] = d[i + 2] = g
-    sum += g
-  }
-  const mean = sum / (d.length / 4)
-  for (let i = 0; i < d.length; i += 4) {
-    const v = (d[i] - mean) * 1.8 + 128
-    d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, v))
-  }
-  ctx.putImageData(img, 0, 0)
   return c
 }
 
 type Data = { index: SearchEntry[]; sets: SetInfo[]; abbr: Set<string> }
+type Hit = { id: string; name: string; n: string; en?: string; img?: string }
 
 export function Scanner({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate()
   const video = useRef<HTMLVideoElement>(null)
-  const frame = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null)
   const file = useRef<HTMLInputElement>(null)
   const [camError, setCamError] = useState<string | null>(null)
-  const [busy, setBusy] = useState<string | null>(null)
-  const [guess, setGuess] = useState<ScanGuess | null>(null)
+  const [status, setStatus] = useState('Texterkennung wird geladen …')
+  const [seen, setSeen] = useState('')
   const [code, setCode] = useState('')
   const [data, setData] = useState<Data | null>(null)
-  const [hits, setHits] = useState<{ id: string; name: string; n: string; en?: string; img?: string }[] | null>(null)
+  const [hits, setHits] = useState<Hit[] | null>(null)
+  const [paused, setPaused] = useState(false)
+  const dataRef = useRef<Data | null>(null)
+  dataRef.current = data
+  const stop = useRef(false)
+  // wie oft dieselbe (unsichere) Lesart kam
+  const weak = useRef<{ key: string; n: number }>({ key: '', n: 0 })
 
   useEffect(() => {
     void Promise.all([getSearchIndex(), getSets()]).then(([index, sets]) =>
       setData({ index, sets, abbr: new Set(sets.flatMap((s) => [s.abbr, s.id]).filter(Boolean).map((x) => norm(x as string))) }),
     )
-    void getWorker() // Texterkennung schon mal laden
+    setStatus('Texterkennung wird geladen (beim ersten Mal etwa 30 MB) …')
+    void getReader().then(() => setStatus('Suche Code …'), () => setStatus('Texterkennung konnte nicht geladen werden. Prüf die Verbindung und öffne den Scanner neu.'))
     let stream: MediaStream | null = null
     navigator.mediaDevices
       ?.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
       .then((s) => {
         stream = s
+        // Nahfokus, wo die Kamera es kann (Handy)
+        const track = s.getVideoTracks()[0]
+        const caps = (track.getCapabilities?.() ?? {}) as { focusMode?: string[] }
+        if (caps.focusMode?.includes('continuous')) void track.applyConstraints({ advanced: [{ focusMode: 'continuous' } as never] }).catch(() => {})
         if (video.current) {
           video.current.srcObject = s
           void video.current.play()
         }
       })
-      .catch(() => setCamError('Keine Kamera verfügbar oder Zugriff verweigert. Du kannst stattdessen ein Foto auswählen.'))
-    if (!navigator.mediaDevices) setCamError('Dieser Browser erlaubt hier keinen Kamerazugriff. Du kannst stattdessen ein Foto auswählen.')
-    return () => stream?.getTracks().forEach((t) => t.stop())
+      .catch(() => setCamError('Keine Kamera verfügbar oder Zugriff verweigert. Du kannst stattdessen ein Foto auswählen oder den Code eintippen.'))
+    if (!navigator.mediaDevices) setCamError('Dieser Browser erlaubt hier keinen Kamerazugriff. Du kannst stattdessen ein Foto auswählen oder den Code eintippen.')
+    return () => {
+      stop.current = true
+      stream?.getTracks().forEach((t) => t.stop())
+    }
   }, [])
 
-  const find = async (g: ScanGuess) => {
-    if (!data) return
-    const { entries, strong } = matchScored(g, data.index, data.sets)
+  const show = async (entries: SearchEntry[]) => {
     const sids = [...new Set(entries.map((e) => e[0].slice(0, e[0].lastIndexOf('-'))))]
     const imgs = new Map<string, string | undefined>()
     await Promise.all(sids.map(async (sid) => (await getSetCards(sid)).forEach((c) => imgs.set(c.id, c.img))))
-    const list = entries.map(([id, name, n, en]) => ({ id, name, n, en, img: imgs.get(id) }))
-    setHits(list)
-    // Nur direkt öffnen, wenn Set-Kürzel oder Gesamtzahl bestätigen – sonst Auswahl zeigen
-    if (list.length === 1 && strong) {
-      onClose()
-      navigate(`/karte/${encodeURIComponent(list[0].id)}`)
-    }
+    setHits(entries.map(([id, name, n, en]) => ({ id, name, n, en, img: imgs.get(id) })))
   }
 
-  const read = async (canvases: HTMLCanvasElement[]) => {
-    setBusy('Lese den Code …')
-    try {
-      const w = await getWorker()
-      let g: ScanGuess | null = null
-      let firstWithNum: ScanGuess | null = null
-      let abbr: string | undefined
-      // Alle Ausschnitte lesen, bis ein Treffer durch Kürzel oder Gesamtzahl bestätigt ist.
-      // Ein Kürzel aus einem Ausschnitt wird mit der Nummer aus einem anderen kombiniert.
-      const guesses: ScanGuess[] = []
-      for (const c of canvases) {
-        const { data: r } = await w.recognize(c)
-        const cur = parseCode(r.text, data?.abbr ?? new Set())
-        guesses.push(cur)
-        abbr = abbr ?? cur.abbr
-        let done = false
-        for (const x of guesses) {
-          const cand = { ...x, abbr: x.abbr ?? abbr }
-          if (data && (cand.num || cand.alts?.length) && matchScored(cand, data.index, data.sets).strong) {
-            g = cand
-            done = true
-            break
-          }
-        }
-        if (done) break
-        if (!firstWithNum && cur.num) firstWithNum = cur
+  const open = (id: string) => {
+    stop.current = true
+    onClose()
+    navigate(`/karte/${encodeURIComponent(id)}`)
+  }
+
+  /** Ergebnis einer Lesung auswerten. true = fertig (Karte geöffnet oder Auswahl gezeigt) */
+  const judge = async (g: ScanGuess, final: boolean) => {
+    const d = dataRef.current
+    if (!d) return false
+    if (!g.num && !g.alts?.length) return false
+    const { entries, strong } = matchScored(g, d.index, d.sets)
+    if (!entries.length) return false
+    const label = [g.abbr, g.num && g.num + (g.total ? '/' + g.total : '')].filter(Boolean).join(' ')
+    setCode(label)
+    if (strong && entries.length === 1) {
+      open(entries[0][0])
+      return true
+    }
+    if (strong) {
+      setStatus(`Code ${label} erkannt – ${entries.length} Karten passen.`)
+      await show(entries)
+      return true
+    }
+    // unsicher: erst nach zweimal gleicher Lesung (oder beim Foto) eine Auswahl zeigen
+    const key = label
+    weak.current = weak.current.key === key ? { key, n: weak.current.n + 1 } : { key, n: 1 }
+    if (final || weak.current.n >= 2) {
+      setStatus(`Gelesen: ${label}. Set nicht sicher erkannt – tipp auf die richtige Karte oder halte das Set-Kürzel mit ins Fenster.`)
+      await show(entries)
+      return !final ? false : true
+    }
+    return false
+  }
+
+  /** Mehrere Ausschnitte lesen; ein Kürzel aus einem Ausschnitt wird mit der Nummer aus einem anderen kombiniert. */
+  const readCrops = async (crops: HTMLCanvasElement[], final: boolean) => {
+    const ocr = await getReader()
+    const d = dataRef.current
+    const guesses: ScanGuess[] = []
+    let abbr: string | undefined
+    for (const c of crops) {
+      if (stop.current) return true
+      const text = await ocr.read(c)
+      // jede erkannte Zeile einzeln, dann alles zusammen (Kürzel und Nummer können getrennte Zeilen sein)
+      for (const line of [...text.split('\n'), text]) {
+        const g = parseCode(line, d?.abbr ?? new Set())
+        guesses.push(g)
+        abbr = abbr ?? g.abbr
       }
-      if (!g) g = firstWithNum ? { ...firstWithNum, abbr: firstWithNum.abbr ?? abbr } : (guesses.at(-1) ?? null)
-      if (g && data) await find(g)
-      else setHits([])
-      setGuess(g ? { ...g } : null)
-      setCode(g?.num ? [g.abbr, g.num + (g.total ? '/' + g.total : '')].filter(Boolean).join(' ') : '')
-    } catch {
-      setGuess({ text: '' })
-      setHits([])
-    } finally {
-      setBusy(null)
+      const code = text.split('\n').find((l) => /\d\s*\/\s*\d/.test(l))
+      if (text.trim()) setSeen((code ?? text.replace(/\s+/g, ' ')).trim().slice(0, 50))
     }
+    const merged = guesses.filter((g) => g.num || g.alts?.length).map((g) => ({ ...g, abbr: g.abbr ?? abbr }))
+    const d2 = dataRef.current
+    if (d2) merged.sort((a, b) => Number(matchScored({ ...b }, d2.index, d2.sets).strong) - Number(matchScored({ ...a }, d2.index, d2.sets).strong))
+    for (const g of merged) if (await judge(g, false)) return true
+    if (final) {
+      if (merged[0] && (await judge(merged[0], true))) return true
+      setStatus('Kein Code erkannt. Tipp ihn unten ein, oder versuch ein schärferes Foto vom unteren Kartenrand.')
+    }
+    return false
   }
 
-  const snap = () => {
-    const v = video.current
-    const f = frame.current
-    if (!v || !f || !v.videoWidth) return
-    const vr = v.getBoundingClientRect()
-    const fr = f.getBoundingClientRect()
-    const scale = Math.max(vr.width / v.videoWidth, vr.height / v.videoHeight)
-    const offX = (v.videoWidth * scale - vr.width) / 2
-    const offY = (v.videoHeight * scale - vr.height) / 2
-    const x = (fr.left - vr.left + offX) / scale
-    const y = (fr.top - vr.top + offY) / scale
-    const w = fr.width / scale
-    const h = fr.height / scale
-    // unterer Kartenrand: links (neuere Karten) und ganze Breite (ältere Karten mit Nummer rechts)
-    const left = prepare(v, x, y + h * 0.88, w * 0.5, h * 0.12)
-    const right = prepare(v, x + w * 0.5, y + h * 0.88, w * 0.5, h * 0.12)
-    const strip = prepare(v, x, y + h * 0.84, w, h * 0.16)
-    void read([left, right, strip])
-  }
+  // Laufend scannen, solange das Fenster offen ist
+  useEffect(() => {
+    if (camError || paused || hits) return
+    stop.current = false
+    let alive = true
+    const loop = async () => {
+      await getReader().catch(() => null)
+      let round = 0
+      while (alive && !stop.current) {
+        const v = video.current
+        const b = box.current
+        if (v && b && v.videoWidth && dataRef.current) {
+          const vr = v.getBoundingClientRect()
+          const br = b.getBoundingClientRect()
+          const scale = Math.max(vr.width / v.videoWidth, vr.height / v.videoHeight)
+          const offX = (v.videoWidth * scale - vr.width) / 2
+          const offY = (v.videoHeight * scale - vr.height) / 2
+          const x = (br.left - vr.left + offX) / scale
+          const y = (br.top - vr.top + offY) / scale
+          const w = br.width / scale
+          const h = br.height / scale
+          // Bereich um den Rahmen großzügig lesen (Karte liegt selten genau drin); jede dritte Runde das ganze Bild
+          const y0 = Math.max(0, y - h * 0.6)
+          const y1 = Math.min(v.videoHeight, y + h * 1.6)
+          const x0 = Math.max(0, x - w * 0.1)
+          const x1 = Math.min(v.videoWidth, x + w * 1.1)
+          const crop = round++ % 3 === 2 ? prepare(v, 0, 0, v.videoWidth, v.videoHeight) : prepare(v, x0, y0, x1 - x0, y1 - y0)
+          if (await readCrops([crop], false)) return
+        }
+        await new Promise((r) => setTimeout(r, 300))
+      }
+    }
+    void loop()
+    return () => {
+      alive = false
+    }
+  }, [camError, paused, hits])
 
   const fromFile = (f: File) => {
+    setPaused(true)
+    setHits(null)
+    setStatus('Lese das Foto …')
     const img = new Image()
     img.onload = () => {
       const w = img.naturalWidth
       const h = img.naturalHeight
-      // Code sitzt je nach Ära unten links (neu) oder unten rechts (alt): mehrere Ausschnitte probieren
-      const crops = [
-        prepare(img, 0, h * 0.9, w * 0.5, h * 0.1),
-        prepare(img, w * 0.5, h * 0.9, w * 0.5, h * 0.1),
-        prepare(img, 0, h * 0.84, w, h * 0.16),
-        prepare(img, 0, 0, w, h),
-      ]
+      // erst der untere Rand (dort steht der Code), dann das ganze Bild
+      const crops = [prepare(img, 0, h * 0.75, w, h * 0.25), prepare(img, 0, 0, w, h)]
       URL.revokeObjectURL(img.src)
-      void read(crops)
+      stop.current = false
+      void readCrops(crops, true)
     }
     img.src = URL.createObjectURL(f)
+  }
+
+  const again = () => {
+    weak.current = { key: '', n: 0 }
+    setHits(null)
+    setSeen('')
+    setStatus('Suche Code …')
+    setPaused(false)
   }
 
   return (
@@ -183,23 +240,32 @@ export function Scanner({ onClose }: { onClose: () => void }) {
         {!camError ? (
           <div className="scan-view">
             <video ref={video} playsInline muted />
-            <div ref={frame} className="scan-frame">
-              <div className="scan-strip" />
+            <div ref={box} className="scan-box">
+              <span className="c tl" />
+              <span className="c tr" />
+              <span className="c bl" />
+              <span className="c br" />
             </div>
           </div>
         ) : (
           <p className="muted">{camError}</p>
         )}
-        <p className="muted small">
-          Halte die Karte in den Rahmen, so dass der Code unten (z. B. „MEW 199/165“) im hellen Streifen liegt, gut beleuchtet und scharf.
+        {!camError && (
+          <p className="muted small">
+            Halte den <strong>unteren Rand der Karte</strong> mit dem Code (z. B. „SVI 081/198“) nah und gut beleuchtet in den Rahmen. Der Scan läuft von selbst.
+          </p>
+        )}
+        <p className="scan-status small">
+          {status}
+          {seen && !hits && status.startsWith('Suche') ? <span className="muted"> Gelesen: „{seen}“</span> : null}
         </p>
         <div className="btn-row">
-          {!camError && (
-            <button className="btn primary" onClick={snap} disabled={!!busy || !data}>
-              {busy ?? 'Scannen'}
+          {(hits || paused) && !camError && (
+            <button className="btn primary" onClick={again}>
+              Neu scannen
             </button>
           )}
-          <button className="btn" onClick={() => file.current?.click()} disabled={!!busy}>
+          <button className="btn" onClick={() => file.current?.click()}>
             Foto auswählen
           </button>
           <input
@@ -215,32 +281,25 @@ export function Scanner({ onClose }: { onClose: () => void }) {
             }}
           />
         </div>
-        {busy && camError && <p className="muted">{busy}</p>}
-
-        {guess && (
-          <form
-            className="email-form"
-            onSubmit={(e) => {
-              e.preventDefault()
-              const g = parseCode(code, data?.abbr ?? new Set())
-              setGuess(g)
-              void find(g)
-            }}
-          >
-            <input className="input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code, z. B. MEW 199/165" />
-            <button className="btn">Suchen</button>
-          </form>
+        <form
+          className="email-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const g = parseCode(code, data?.abbr ?? new Set())
+            setPaused(true)
+            setHits(null)
+            stop.current = false
+            void judge(g, true).then((ok) => !ok && setStatus(`Zu „${code}“ habe ich keine Karte gefunden.`))
+          }}
+        >
+          <input className="input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code eintippen, z. B. SVI 081/198" />
+          <button className="btn">Suchen</button>
+        </form>
+        {hits && hits.length > 0 && (
+          <div onClick={onClose}>
+            <CardGrid cards={hits} />
+          </div>
         )}
-        {guess && !guess.num && <p className="muted small">Kein Code erkannt{guess.text ? ` (gelesen: „${guess.text.slice(0, 60)}“)` : ''}. Versuch es näher und heller, oder tipp den Code oben ein.</p>}
-        {hits && hits.length > 1 && (
-          <>
-            <p className="muted small">{hits.length} Karten passen. Tipp auf die richtige:</p>
-            <div onClick={onClose}>
-              <CardGrid cards={hits} />
-            </div>
-          </>
-        )}
-        {hits && hits.length === 0 && guess?.num && <p className="muted small">Zu „{code}“ habe ich keine Karte gefunden. Prüf den Code und such erneut.</p>}
       </div>
     </div>
   )

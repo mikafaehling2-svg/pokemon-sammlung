@@ -42,8 +42,11 @@ export function parseCode(raw: string, knownAbbr: Set<string>): ScanGuess {
   // Nur echt großgeschriebene Kürzel (keine Wörter aus dem Kartentext wie „und“/„Und“)
   for (const tok of text.split(/[^A-Za-z0-9.]+/)) {
     if (tok !== tok.toUpperCase() || STOP.has(tok)) continue
-    if (tok.length >= 2 && tok.length <= 6 && /[A-Z]/.test(tok) && knownAbbr.has(norm(tok))) {
-      abbr = tok
+    // „SVIDE“ = SVI + Sprache DE, „GMEW“ = Regelzeichen G + MEW: auch ohne diese Zusätze prüfen
+    const variants = [tok, tok.replace(/(DE|EN|FR|IT|ES)$/, ''), tok.slice(1), tok.slice(1).replace(/(DE|EN|FR|IT|ES|.)$/, ''), tok.replace(/.$/, '')]
+    const hit = variants.find((v) => v.length >= 2 && v.length <= 6 && /[A-Z]/.test(v) && !STOP.has(v) && knownAbbr.has(norm(v)))
+    if (hit) {
+      abbr = hit
       break
     }
   }
@@ -91,6 +94,7 @@ export function matchScored(g: ScanGuess, index: SearchEntry[], sets: SetInfo[])
   }
   const best = ranked[0]?.[0] ?? 0
   // Wenn Set-Kürzel oder Gesamtzahl passen, nur diese zeigen
-  const entries = ranked.filter(([s]) => best < 5 || s >= Math.min(best, 5)).map(([, e]) => e).slice(0, 30)
+  // Passen Kürzel und/oder Gesamtzahl, nur die am besten passenden zeigen (±1 für die Sprache)
+  const entries = ranked.filter(([s]) => best < 5 || s >= best - 1).map(([, e]) => e).slice(0, 30)
   return { entries, strong: best >= 5 }
 }
