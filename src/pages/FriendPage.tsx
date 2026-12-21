@@ -9,19 +9,21 @@ import { Avatar } from '../components/Avatar'
 import { CardImage } from '../components/CardImage'
 import { IconBack } from '../components/Icons'
 import { photoUrl } from '../lib/photos'
+import { friendFolders } from '../lib/folders'
 
 export function FriendPage() {
   const { username = '' } = useParams()
   const { session } = useAuth()
   const social = useSocial()
   const mine = useCollection()
-  const [tab, setTab] = useState<'sammlung' | 'wunsch'>('sammlung')
+  const [tab, setTab] = useState<'sammlung' | 'wunsch' | 'ordner'>('sammlung')
+  const [openFolder, setOpenFolder] = useState<string | null>(null)
 
   const { data, loading } = useAsync(async () => {
     const p = await getProfileByUsername(username)
-    if (!p) return { p: null, items: [], wish: [] as string[] }
-    const [items, wish] = await Promise.all([friendCollection(p.id), friendWishlist(p.id)])
-    return { p, items, wish }
+    if (!p) return { p: null, items: [], wish: [] as string[], folders: [] as { id: string; name: string; cards: string[] }[] }
+    const [items, wish, folders] = await Promise.all([friendCollection(p.id), friendWishlist(p.id), friendFolders(p.id)])
+    return { p, items, wish, folders }
   }, [username, session?.user.id])
 
   const ids = useMemo(() => [...new Set([...(data?.items ?? []).map((i) => i.card_id), ...(data?.wish ?? [])])], [data])
@@ -75,10 +77,30 @@ export function FriendPage() {
             <button className={`chip ${tab === 'wunsch' ? 'active' : ''}`} onClick={() => setTab('wunsch')}>
               Wunschliste ({data?.wish.length ?? 0})
             </button>
+            {(data?.folders.length ?? 0) > 0 && (
+              <button
+                className={`chip ${tab === 'ordner' ? 'active' : ''}`}
+                onClick={() => {
+                  setTab('ordner')
+                  setOpenFolder(null)
+                }}
+              >
+                Ordner ({data?.folders.length})
+              </button>
+            )}
           </div>
+          {tab === 'ordner' && (
+            <div className="chips">
+              {data?.folders.map((f) => (
+                <button key={f.id} className={`chip ${openFolder === f.id ? 'active' : ''}`} onClick={() => setOpenFolder(f.id)}>
+                  {f.name} ({f.cards.length})
+                </button>
+              ))}
+            </div>
+          )}
           <div className="card-grid">
-            {tab === 'sammlung' &&
-              data?.items.map((i, k) => {
+            {(tab === 'sammlung' || (tab === 'ordner' && openFolder)) &&
+              data?.items.filter((i) => tab === 'sammlung' || data.folders.find((f) => f.id === openFolder)?.cards.includes(i.card_id)).map((i, k) => {
                 const c = cards?.get(i.card_id)
                 const card = c?.card ?? { id: i.card_id, n: '', name: i.card_id }
                 const want = i.status === 'sell' && myWish.has(i.card_id)

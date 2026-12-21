@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { deleteItems, gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
 import { euro, getCardsByIds, getPrices, norm } from '../lib/data'
@@ -10,6 +10,11 @@ import { CollectionDetail } from '../components/CollectionDetail'
 import { itemHint, itemValue, loadSettings, rawPrice, rowToCm } from '../lib/grading'
 import { LoginPanel } from '../components/LoginPanel'
 import { deletePhoto, photoUrl } from '../lib/photos'
+import { deleteFolder, forgetItems, removeFromFolder, updateFolder, useFolders } from '../lib/folders'
+import { FolderPicker } from '../components/FolderPicker'
+import { SetProgress } from '../components/SetProgress'
+import { FolderList } from '../components/FolderList'
+import { IconBack } from '../components/Icons'
 
 type Filter = 'alle' | Status | 'graded' | 'estimate' | 'lohnt'
 
@@ -49,6 +54,7 @@ export function Collection() {
     try {
       const gone = items.filter((i) => picked.has(i.id))
       await deleteItems(gone.map((i) => i.id))
+      forgetItems(gone.map((i) => i.id))
       gone.forEach((i) => i.photo_path && void deletePhoto(i.photo_path))
       endPicking()
     } catch (e) {
@@ -57,17 +63,17 @@ export function Collection() {
       setDelBusy(false)
     }
   }
-  // gerade hinzugefügte Karte direkt öffnen (#/sammlung?neu=<id>)
+  // Reiter Karten · Sets · Ordner, bzw. ein einzelner Ordner (#/sammlung/ordner/<id>)
   const [params, setParams] = useSearchParams()
-  const neu = params.get('neu')
-  useEffect(() => {
-    if (!neu) return
-    const it = items.find((x) => x.id === neu)
-    if (it && cards?.get(it.card_id)) {
-      setDetail(it)
-      setParams({}, { replace: true })
-    }
-  }, [neu, items, cards, setParams])
+  const ansicht = (params.get('ansicht') ?? 'karten') as 'karten' | 'sets' | 'ordner'
+  const { folderId } = useParams()
+  const navigate = useNavigate()
+  const { folders, links, missing: foldersMissing } = useFolders()
+  const folder = folderId ? folders.find((f) => f.id === folderId) : undefined
+  const folderItemIds = useMemo(() => new Set(links.filter((l) => l.folder_id === folderId).map((l) => l.item_id)), [links, folderId])
+  const [pickFolder, setPickFolder] = useState<string[] | null>(null)
+  const [rename, setRename] = useState<string | null>(null)
+  const [confirmFolderDel, setConfirmFolderDel] = useState(false)
   const settings = useMemo(loadSettings, [detail])
   const raw = (i: CollectionItem) => rawPrice(i, rowToCm(prices?.p[i.card_id]))
   const value = (i: CollectionItem) => itemValue(i, raw(i))
@@ -84,8 +90,9 @@ export function Collection() {
     )
   }
 
+  const base = folderId ? items.filter((i) => folderItemIds.has(i.id)) : items
   const nq = norm(q)
-  const shown = items.filter((i) => {
+  const shown = base.filter((i) => {
     if (filter === 'lohnt') {
       if (hint(i)?.grade?.k !== 'g') return false
     } else if (filter === 'graded' || filter === 'estimate') {
@@ -99,13 +106,13 @@ export function Collection() {
   if (sort === 'wert') shown.sort((a, b) => (value(b) ?? 0) - (value(a) ?? 0))
   if (sort === 'name') shown.sort((a, b) => (cards?.get(a.card_id)?.card.name ?? '').localeCompare(cards?.get(b.card_id)?.card.name ?? '', 'de'))
 
-  const owned = items.filter((i) => i.status !== 'sold')
+  const owned = base.filter((i) => i.status !== 'sold')
   const worth = owned.reduce((a, i) => a + (value(i) ?? 0) * i.quantity, 0)
   const pricedSpent = owned.reduce((a, i) => a + (i.buy_price != null && value(i) != null ? i.buy_price * i.quantity : 0), 0)
   const pricedWorth = owned.reduce((a, i) => a + (i.buy_price != null && value(i) != null ? (value(i) ?? 0) * i.quantity : 0), 0)
   const count = owned.reduce((a, i) => a + i.quantity, 0)
   const spent = owned.reduce((a, i) => a + (i.buy_price ?? 0) * i.quantity, 0)
-  const sold = items.filter((i) => i.status === 'sold')
+  const sold = base.filter((i) => i.status === 'sold')
   const profit = sold.reduce((a, i) => a + ((i.sold_price ?? 0) - (i.buy_price ?? 0)) * i.quantity, 0)
 
   const FILTERS: [Filter, string][] = [
@@ -120,8 +127,60 @@ export function Collection() {
 
   return (
     <div className="page">
+      {folderId && (
+        <Link to="/sammlung?ansicht=ordner" className="back">
+          <IconBack size={18} /> Ordner
+        </Link>
+      )}
       <header className="hero">
-        <h1>Deine Sammlung</h1>
+        {!folderId ? (
+          <h1>Deine Sammlung</h1>
+        ) : rename != null ? (
+          <form
+            className="email-form"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (!rename.trim() || !folder) return
+              void updateFolder(folder.id, { name: rename.trim() }).then(() => setRename(null))
+            }}
+          >
+            <input className="input" value={rename} onChange={(e) => setRename(e.target.value)} maxLength={40} autoFocus />
+            <button className="btn primary">Speichern</button>
+            <button type="button" className="btn" onClick={() => setRename(null)}>
+              Abbrechen
+            </button>
+          </form>
+        ) : (
+          <h1>{folder?.name ?? 'Ordner'}</h1>
+        )}
+        {folder && rename == null && (
+          <div className="btn-row">
+            <button className="btn small" onClick={() => setRename(folder.name)}>
+              Umbenennen
+            </button>
+            <label className="check small">
+              <input type="checkbox" checked={folder.visible_to_friends} onChange={(e) => void updateFolder(folder.id, { visible_to_friends: e.target.checked })} />
+              Freunde sehen den Ordner
+            </label>
+            {!confirmFolderDel ? (
+              <button className="btn small danger" onClick={() => setConfirmFolderDel(true)}>
+                Ordner löschen
+              </button>
+            ) : (
+              <>
+                <button
+                  className="btn small danger"
+                  onClick={() => void deleteFolder(folder.id).then(() => navigate('/sammlung?ansicht=ordner', { replace: true }))}
+                >
+                  Wirklich löschen (Karten bleiben in der Sammlung)
+                </button>
+                <button className="btn small" onClick={() => setConfirmFolderDel(false)}>
+                  Abbrechen
+                </button>
+              </>
+            )}
+          </div>
+        )}
         {prices?.upd && <p className="muted small">Preise: Cardmarket-Trend (bzw. dein NM-Preis), Stand {new Date(prices.upd).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</p>}
         <div className="stats">
           <Stat label="Karten" value={count.toLocaleString('de-DE')} />
@@ -132,6 +191,29 @@ export function Collection() {
         </div>
       </header>
 
+      {!folderId && (
+        <div className="view-tabs" role="tablist">
+          {(
+            [
+              ['karten', 'Karten'],
+              ['sets', 'Sets'],
+              ['ordner', `Ordner${folders.length ? ` (${folders.length})` : ''}`],
+            ] as const
+          ).map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={ansicht === k} className={ansicht === k ? 'on' : ''} onClick={() => setParams(k === 'karten' ? {} : { ansicht: k }, { replace: true })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!folderId && ansicht === 'sets' && <SetProgress />}
+      {!folderId && ansicht === 'ordner' && (
+        <FolderList value={(i) => (value(i) ?? 0) * i.quantity} cards={cards} missing={foldersMissing} />
+      )}
+
+      {(folderId || ansicht === 'karten') && (
+      <>
       <div className="chips">
         {FILTERS.map(([f, label]) => (
           <button key={f} className={`chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
@@ -164,6 +246,14 @@ export function Collection() {
           <button className="btn small" onClick={() => setPicked(picked.size === shown.length ? new Set() : new Set(shown.map((i) => i.id)))}>
             {picked.size === shown.length && shown.length > 0 ? 'Keine auswählen' : 'Alle auswählen'}
           </button>
+          <button className="btn small" disabled={!picked.size} onClick={() => setPickFolder([...picked])}>
+            In Ordner legen
+          </button>
+          {folderId && (
+            <button className="btn small" disabled={!picked.size} onClick={() => void removeFromFolder(folderId, [...picked]).then(endPicking)}>
+              Aus Ordner entfernen
+            </button>
+          )}
           {!confirmDel ? (
             <button className="btn small danger" disabled={!picked.size} onClick={() => setConfirmDel(true)}>
               {picked.size === 1 ? '1 Karte löschen' : `${picked.size} Karten löschen`}
@@ -184,6 +274,9 @@ export function Collection() {
 
       {error && <p className="error">Fehler beim Laden: {error}</p>}
       {loading && <p className="muted">Lade Sammlung …</p>}
+      {folderId && !loading && base.length === 0 && (
+        <p className="muted">Der Ordner ist leer. Leg Karten über „Auswählen“ in der Karten-Ansicht oder im Fenster einer Karte mit „In Ordner“ hinein.</p>
+      )}
       {!loading && items.length === 0 && (
         <div className="empty">
           <p className="muted">Noch keine Karten in deiner Sammlung.</p>
@@ -231,6 +324,11 @@ export function Collection() {
         })}
       </div>
 
+      </>
+      )}
+
+      {pickFolder && <FolderPicker itemIds={pickFolder} onClose={() => setPickFolder(null)} />}
+
       {detail && cards?.get(detail.card_id) && (
         <CollectionDetail
           item={items.find((x) => x.id === detail.id) ?? detail}
@@ -241,6 +339,7 @@ export function Collection() {
             setEdit(detail)
             setDetail(null)
           }}
+          onFolders={() => setPickFolder([detail.id])}
           onClose={() => setDetail(null)}
         />
       )}

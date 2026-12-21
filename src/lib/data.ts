@@ -48,6 +48,8 @@ function load<T>(path: string): Promise<T> {
 }
 
 export const getSets = () => load<SetInfo[]>('sets.json')
+/** Varianten je Karte: Buchstaben n (normal), r (reverse), h (holo), f (1. Edition) */
+export const getVariants = () => load<Record<string, string>>('variants.json').catch(() => ({}) as Record<string, string>)
 export const getSetCards = (setId: string) => load<Card[]>(`cards/${encodeURIComponent(setId)}.json`)
 export const getSearchIndex = () => load<SearchEntry[]>('search.json')
 

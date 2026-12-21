@@ -7,11 +7,14 @@ import { CardImage } from './CardImage'
 import { GradingPanel } from './GradingPanel'
 import { IconClose, IconExternal } from './Icons'
 import { deletePhoto, photoUrl } from '../lib/photos'
+import { forgetItems, useFolders } from '../lib/folders'
 
-type Props = { item: CollectionItem; card: Card; set?: SetInfo; row?: PriceRow; onEdit: () => void; onClose: () => void }
+type Props = { item: CollectionItem; card: Card; set?: SetInfo; row?: PriceRow; onEdit: () => void; onClose: () => void; onFolders?: () => void }
 
 /** Eigene Karte in der Sammlung: Wert, Grading-Stufen, „Verkaufen oder graden?“ */
-export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Props) {
+export function CollectionDetail({ item, card, set, row, onEdit, onClose, onFolders }: Props) {
+  const { folders, links } = useFolders()
+  const inFolders = folders.filter((f) => links.some((l) => l.folder_id === f.id && l.item_id === item.id))
   const cm = rowToCm(row)
   const raw = rawPrice(item, cm)
   const value = itemValue(item, raw)
@@ -24,6 +27,7 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Prop
     try {
       await deleteItem(item.id)
       if (item.photo_path) void deletePhoto(item.photo_path)
+      forgetItems([item.id])
       onClose()
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -62,6 +66,11 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Prop
               <Link className="btn small" to={`/karte/${encodeURIComponent(card.id)}`}>
                 Zur Karte
               </Link>
+              {onFolders && (
+                <button className="btn small" onClick={onFolders}>
+                  In Ordner
+                </button>
+              )}
               <a className="btn small" href={cardmarketLink(row?.[6] ?? undefined, card.en ?? card.name)} target="_blank" rel="noreferrer">
                 Cardmarket <IconExternal />
               </a>
@@ -80,6 +89,7 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Prop
                 </>
               )}
             </div>
+            {inFolders.length > 0 && <p className="muted small">In: {inFolders.map((f) => f.name).join(', ')}</p>}
             {error && <p className="error small">{error}</p>}
           </div>
         </div>

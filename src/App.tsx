@@ -9,6 +9,7 @@ import { Collection } from './pages/Collection'
 import { Wishlist } from './pages/Wishlist'
 import { Account } from './pages/Account'
 import { Friends } from './pages/Friends'
+import { CollectionSet } from './pages/CollectionSet'
 import { PublicProfile } from './pages/PublicProfile'
 import { FriendPage } from './pages/FriendPage'
 import { Markt } from './pages/Markt'
@@ -19,6 +20,7 @@ import { UsernameGate } from './components/UsernameGate'
 import { useSocialSync } from './lib/social'
 import { AuthProvider, useAuth } from './lib/auth'
 import { useCollectionSync } from './lib/collection'
+import { useFolderSync } from './lib/folders'
 import { IconBooks, IconCards, IconHeart, IconChat, IconSearch, IconShop, IconUser, IconUsers } from './components/Icons'
 
 const NAV = [
@@ -35,6 +37,7 @@ const NAV = [
 function Sync() {
   const { session } = useAuth()
   useCollectionSync(session?.user.id ?? null)
+  useFolderSync(session?.user.id ?? null)
   useSocialSync(session?.user.id ?? null)
   useChatSync(session?.user.id ?? null)
   return <UsernameGate />
@@ -86,6 +89,8 @@ export default function App() {
             <Route path="/karte/:cardId" element={<CardPage />} />
             <Route path="/suche" element={<Search />} />
             <Route path="/sammlung" element={<Collection />} />
+            <Route path="/sammlung/ordner/:folderId" element={<Collection />} />
+            <Route path="/sammlung/set/:setId" element={<CollectionSet />} />
             <Route path="/wunschliste" element={<Wishlist />} />
             <Route path="/konto" element={<Account />} />
             <Route path="/markt" element={<Markt />} />
