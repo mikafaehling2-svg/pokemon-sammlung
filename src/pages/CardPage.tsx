@@ -11,6 +11,10 @@ import {
   type CardmarketPrice,
 } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
+import { useAuth } from '../lib/auth'
+import { addWish, gradeLabel, removeWish, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Variant } from '../lib/collection'
+import { ItemDialog } from '../components/ItemDialog'
+import { LoginPanel } from '../components/LoginPanel'
 import { CardImage } from '../components/CardImage'
 import { IconBack, IconClose, IconExternal, IconNext } from '../components/Icons'
 
@@ -34,6 +38,20 @@ export function CardPage() {
     [cardId, set?.lang],
   )
   const [zoom, setZoom] = useState(false)
+  const { session } = useAuth()
+  const { items, wishlist } = useCollection()
+  const mine = items.filter((i) => i.card_id === cardId)
+  const wish = wishlist.find((w) => w.card_id === cardId)
+  const [dialog, setDialog] = useState<{ item?: CollectionItem } | null>(null)
+  const [askLogin, setAskLogin] = useState(false)
+  const [wishPrice, setWishPrice] = useState('')
+  const [wishOpen, setWishOpen] = useState(false)
+  const variants = detail?.variants
+    ? (Object.entries(detail.variants)
+        .filter(([, v]) => v)
+        .map(([k]) => (k === 'wPromo' ? 'promo' : k))
+        .filter((k): k is Variant => k in VARIANT_LABEL))
+    : undefined
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -100,6 +118,57 @@ export function CardPage() {
 
           <section className="panel">
             <div className="panel-head">
+              <h2>Meine Sammlung</h2>
+              {mine.length > 0 && <span className="muted small">{mine.reduce((a, i) => a + i.quantity, 0)}× vorhanden</span>}
+            </div>
+            {mine.map((i) => (
+              <button key={i.id} className="mine-row" onClick={() => setDialog({ item: i })}>
+                <span>
+                  {i.quantity}× {VARIANT_LABEL[i.variant]} · {i.language.toUpperCase()}
+                  {gradeLabel(i) ? ` · ${gradeLabel(i)}` : ''}
+                </span>
+                <span className="muted small">
+                  {STATUS_LABEL[i.status]}
+                  {i.buy_price != null ? ` · gekauft für ${euro(i.buy_price)}` : ''}
+                </span>
+              </button>
+            ))}
+            <div className="btn-row">
+              <button className="btn primary" onClick={() => (session ? setDialog({}) : setAskLogin(true))} disabled={!card}>
+                + Zur Sammlung hinzufügen
+              </button>
+              {wish ? (
+                <button className="btn" onClick={() => void removeWish(wish.id)}>
+                  ♥ Auf der Wunschliste{wish.target_price != null ? ` (${euro(wish.target_price)})` : ''} · entfernen
+                </button>
+              ) : (
+                <button className="btn" onClick={() => (session ? setWishOpen((o) => !o) : setAskLogin(true))}>
+                  ♡ Auf die Wunschliste
+                </button>
+              )}
+            </div>
+            {wishOpen && !wish && (
+              <form
+                className="email-form"
+                onSubmit={async (e) => {
+                  e.preventDefault()
+                  const v = wishPrice.trim() ? Number(wishPrice.replace(',', '.')) : null
+                  await addWish(cardId, v != null && !Number.isNaN(v) ? v : null)
+                  setWishOpen(false)
+                  setWishPrice('')
+                }}
+              >
+                <input className="input" inputMode="decimal" value={wishPrice} onChange={(e) => setWishPrice(e.target.value)} placeholder="Zielpreis in € (optional)" />
+                <button className="btn primary" type="submit">
+                  Merken
+                </button>
+              </form>
+            )}
+            {askLogin && !session && <LoginPanel text="Melde dich an, um Karten in deiner Sammlung oder Wunschliste zu speichern." />}
+          </section>
+
+          <section className="panel">
+            <div className="panel-head">
               <h2>Preis bei Cardmarket</h2>
               {cm?.updated && <span className="muted small">Stand {new Date(cm.updated).toLocaleDateString('de-DE')}</span>}
             </div>
@@ -121,6 +190,10 @@ export function CardPage() {
           </section>
         </div>
       </div>
+
+      {dialog && card && (
+        <ItemDialog card={card} setName={set?.name} variants={variants} item={dialog.item} onClose={() => setDialog(null)} />
+      )}
 
       {zoom && full && (
         <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-label="Karte in voller Größe">

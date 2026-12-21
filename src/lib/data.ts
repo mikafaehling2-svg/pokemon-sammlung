@@ -155,3 +155,20 @@ export function norm(s: string) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]/g, '')
 }
+
+/** Karten und Sets zu einer Liste von Karten-IDs (lädt nur die nötigen Set-Dateien). */
+export async function getCardsByIds(ids: string[]) {
+  const sets = new Map((await getSets()).map((s) => [s.id, s]))
+  const setIds = [...new Set(ids.map(setIdOf))]
+  const out = new Map<string, { card: Card; set?: SetInfo }>()
+  await Promise.all(
+    setIds.map(async (sid) => {
+      try {
+        for (const c of await getSetCards(sid)) out.set(c.id, { card: c, set: sets.get(sid) })
+      } catch {
+        /* Set fehlt im Katalog */
+      }
+    }),
+  )
+  return out
+}

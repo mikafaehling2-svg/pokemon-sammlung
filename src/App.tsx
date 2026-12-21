@@ -5,14 +5,26 @@ import { SetPage } from './pages/SetPage'
 import { CardPage } from './pages/CardPage'
 import { Search } from './pages/Search'
 import { ComingSoon } from './pages/ComingSoon'
-import { IconBooks, IconCards, IconHeart, IconSearch } from './components/Icons'
+import { Collection } from './pages/Collection'
+import { Wishlist } from './pages/Wishlist'
+import { Account } from './pages/Account'
+import { AuthProvider, useAuth } from './lib/auth'
+import { useCollectionSync } from './lib/collection'
+import { IconBooks, IconCards, IconHeart, IconSearch, IconUser } from './components/Icons'
 
 const NAV = [
   { to: '/', label: 'Katalog', icon: <IconBooks />, end: true },
   { to: '/suche', label: 'Suche', icon: <IconSearch /> },
   { to: '/sammlung', label: 'Sammlung', icon: <IconCards /> },
   { to: '/wunschliste', label: 'Wunschliste', icon: <IconHeart /> },
+  { to: '/konto', label: 'Konto', icon: <IconUser /> },
 ]
+
+function Sync() {
+  const { session } = useAuth()
+  useCollectionSync(session?.user.id ?? null)
+  return null
+}
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -22,8 +34,10 @@ function ScrollTop() {
 
 export default function App() {
   return (
+    <AuthProvider>
     <HashRouter>
       <ScrollTop />
+      <Sync />
       <div className="shell">
         <aside className="sidebar">
           <div className="brand">
@@ -46,14 +60,9 @@ export default function App() {
             <Route path="/set/:setId" element={<SetPage />} />
             <Route path="/karte/:cardId" element={<CardPage />} />
             <Route path="/suche" element={<Search />} />
-            <Route
-              path="/sammlung"
-              element={<ComingSoon title="Deine Sammlung" text="Mit Google anmelden, Karten hinzufügen, Grading (Schätzung oder gegradet) angeben und den Wert deiner Sammlung verfolgen." step={2} />}
-            />
-            <Route
-              path="/wunschliste"
-              element={<ComingSoon title="Wunschliste" text="Karten mit Zielpreis merken und sehen, wann der Preis darunter fällt." step={2} />}
-            />
+            <Route path="/sammlung" element={<Collection />} />
+            <Route path="/wunschliste" element={<Wishlist />} />
+            <Route path="/konto" element={<Account />} />
             <Route path="*" element={<ComingSoon title="Seite nicht gefunden" text="Diese Seite gibt es nicht." />} />
           </Routes>
         </main>
@@ -67,5 +76,6 @@ export default function App() {
         </nav>
       </div>
     </HashRouter>
+    </AuthProvider>
   )
 }

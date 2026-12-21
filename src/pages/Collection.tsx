@@ -1,0 +1,132 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../lib/auth'
+import { gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
+import { euro, getCardsByIds, norm } from '../lib/data'
+import { useAsync } from '../lib/useAsync'
+import { CardImage } from '../components/CardImage'
+import { ItemDialog } from '../components/ItemDialog'
+import { LoginPanel } from '../components/LoginPanel'
+
+type Filter = 'alle' | Status | 'graded' | 'estimate'
+
+export function Collection() {
+  const { session, ready } = useAuth()
+  const { items, loading, error } = useCollection()
+  const ids = useMemo(() => [...new Set(items.map((i) => i.card_id))], [items])
+  const { data: cards } = useAsync(() => getCardsByIds(ids), [ids.join(',')])
+  const [filter, setFilter] = useState<Filter>('alle')
+  const [q, setQ] = useState('')
+  const [edit, setEdit] = useState<CollectionItem | null>(null)
+
+  if (!ready) return <div className="page" />
+  if (!session) {
+    return (
+      <div className="page narrow">
+        <h1>Deine Sammlung</h1>
+        <LoginPanel />
+      </div>
+    )
+  }
+
+  const nq = norm(q)
+  const shown = items.filter((i) => {
+    if (filter === 'graded' || filter === 'estimate') {
+      if (i.grade_kind !== filter) return false
+    } else if (filter !== 'alle' && i.status !== filter) return false
+    if (!nq) return true
+    const c = cards?.get(i.card_id)
+    return norm(c?.card.name ?? '').includes(nq) || norm(c?.card.en ?? '').includes(nq) || norm(c?.set?.name ?? '').includes(nq)
+  })
+
+  const owned = items.filter((i) => i.status !== 'sold')
+  const count = owned.reduce((a, i) => a + i.quantity, 0)
+  const spent = owned.reduce((a, i) => a + (i.buy_price ?? 0) * i.quantity, 0)
+  const sold = items.filter((i) => i.status === 'sold')
+  const profit = sold.reduce((a, i) => a + ((i.sold_price ?? 0) - (i.buy_price ?? 0)) * i.quantity, 0)
+
+  const FILTERS: [Filter, string][] = [
+    ['alle', 'Alle'],
+    ['own', STATUS_LABEL.own],
+    ['sell', STATUS_LABEL.sell],
+    ['sold', STATUS_LABEL.sold],
+    ['graded', 'Gegradet'],
+    ['estimate', 'Grading geschätzt'],
+  ]
+
+  return (
+    <div className="page">
+      <header className="hero">
+        <h1>Deine Sammlung</h1>
+        <div className="stats">
+          <Stat label="Karten" value={count.toLocaleString('de-DE')} />
+          <Stat label="Einkaufswert" value={euro(spent)} />
+          <Stat label="Verkauft (Gewinn)" value={sold.length ? euro(profit) : '–'} />
+          <Stat label="Marktwert" value="kommt mit Schritt 3" muted />
+        </div>
+      </header>
+
+      <div className="chips">
+        {FILTERS.map(([f, label]) => (
+          <button key={f} className={`chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="filter-row">
+        <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="In der Sammlung suchen (Karte oder Set)" />
+        <span className="muted small">{shown.length} Einträge</span>
+      </div>
+
+      {error && <p className="error">Fehler beim Laden: {error}</p>}
+      {loading && <p className="muted">Lade Sammlung …</p>}
+      {!loading && items.length === 0 && (
+        <div className="empty">
+          <p className="muted">Noch keine Karten in deiner Sammlung.</p>
+          <Link to="/suche" className="btn primary">
+            Karte suchen und hinzufügen
+          </Link>
+        </div>
+      )}
+
+      <div className="card-grid">
+        {shown.map((i) => {
+          const c = cards?.get(i.card_id)
+          const card = c?.card ?? { id: i.card_id, n: i.card_id.split('-').pop() ?? '', name: i.card_id }
+          const g = gradeLabel(i)
+          return (
+            <button key={i.id} className="card-tile as-button" onClick={() => c && setEdit(i)}>
+              <div className="tile-wrap">
+                <CardImage card={card} />
+                {i.quantity > 1 && <span className="badge qty">×{i.quantity}</span>}
+                {g && <span className={`badge grade ${i.grade_kind}`}>{g}</span>}
+                {i.status !== 'own' && <span className={`badge status ${i.status}`}>{STATUS_LABEL[i.status]}</span>}
+              </div>
+              <div className="card-tile-info">
+                <span className="card-tile-name">{card.name}</span>
+                <span className="card-tile-num">
+                  {c?.set?.abbr || c?.set?.name} #{card.n}
+                  {i.variant !== 'normal' ? ` · ${VARIANT_LABEL[i.variant]}` : ''}
+                  {i.buy_price != null ? ` · ${euro(i.buy_price)}` : ''}
+                </span>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      {edit && cards?.get(edit.card_id) && (
+        <ItemDialog card={cards.get(edit.card_id)!.card} setName={cards.get(edit.card_id)!.set?.name} item={edit} onClose={() => setEdit(null)} />
+      )}
+    </div>
+  )
+}
+
+function Stat({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
+  return (
+    <div className="stat">
+      <span className="muted small">{label}</span>
+      <span className={muted ? 'muted small' : 'stat-value'}>{value}</span>
+    </div>
+  )
+}

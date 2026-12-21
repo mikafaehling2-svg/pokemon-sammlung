@@ -1,0 +1,237 @@
+import { useState } from 'react'
+import {
+  addItem,
+  deleteItem,
+  GRADERS,
+  STATUS_LABEL,
+  updateItem,
+  VARIANT_LABEL,
+  type CollectionItem,
+  type GradeKind,
+  type NewCollectionItem,
+  type Status,
+  type Variant,
+} from '../lib/collection'
+import type { Card } from '../lib/data'
+import { CardImage } from './CardImage'
+import { IconClose } from './Icons'
+
+const GRADES = Array.from({ length: 19 }, (_, i) => 10 - i * 0.5) // 10, 9.5 … 1
+
+type Props = {
+  card: Card
+  setName?: string
+  /** verfügbare Varianten der Karte laut TCGdex */
+  variants?: Variant[]
+  /** vorhandener Eintrag zum Bearbeiten; ohne: neuer Eintrag */
+  item?: CollectionItem
+  onClose: () => void
+}
+
+const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
+
+export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
+  const variantOptions: Variant[] = variants?.length ? variants : (Object.keys(VARIANT_LABEL) as Variant[])
+  const [status, setStatus] = useState<Status>(item?.status ?? 'own')
+  const [variant, setVariant] = useState<Variant>(item?.variant ?? variantOptions[0])
+  const [language, setLanguage] = useState(item?.language ?? 'de')
+  const [quantity, setQuantity] = useState(String(item?.quantity ?? 1))
+  const [buyPrice, setBuyPrice] = useState(item?.buy_price != null ? String(item.buy_price) : '')
+  const [buyDate, setBuyDate] = useState(item?.buy_date ?? '')
+  const [grade, setGrade] = useState(item?.grade != null ? String(item.grade) : '')
+  const [gradeKind, setGradeKind] = useState<GradeKind>(item?.grade_kind ?? 'estimate')
+  const [grader, setGrader] = useState(item?.grader ?? 'PSA')
+  const [soldPrice, setSoldPrice] = useState(item?.sold_price != null ? String(item.sold_price) : '')
+  const [note, setNote] = useState(item?.note ?? '')
+  const [isPublic, setIsPublic] = useState(item?.is_public ?? false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function save() {
+    const q = Number(quantity)
+    if (!Number.isInteger(q) || q < 1) return setError('Anzahl muss mindestens 1 sein.')
+    for (const [label, v] of [['Kaufpreis', buyPrice], ['Verkaufspreis', soldPrice]] as const) {
+      const n = num(v)
+      if (n != null && (Number.isNaN(n) || n < 0)) return setError(`${label} ist keine gültige Zahl.`)
+    }
+    const g = grade ? Number(grade) : null
+    const data: NewCollectionItem = {
+      card_id: card.id,
+      status,
+      variant,
+      language,
+      quantity: q,
+      buy_price: num(buyPrice),
+      buy_date: buyDate || null,
+      grade: g,
+      grade_kind: g == null ? null : gradeKind,
+      grader: g != null && gradeKind === 'graded' ? grader : null,
+      nm_price: item?.nm_price ?? null,
+      sold_price: status === 'sold' ? num(soldPrice) : null,
+      note: note.trim() || null,
+      is_public: isPublic,
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      if (item) await updateItem(item.id, data)
+      else await addItem(data)
+      onClose()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+      setBusy(false)
+    }
+  }
+
+  async function remove() {
+    if (!item) return
+    setBusy(true)
+    try {
+      await deleteItem(item.id)
+      onClose()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="dialog-backdrop" onClick={onClose}>
+      <div className="dialog" role="dialog" aria-modal="true" aria-label="Karte in die Sammlung" onClick={(e) => e.stopPropagation()}>
+        <button className="dialog-close" onClick={onClose} aria-label="Schließen">
+          <IconClose />
+        </button>
+        <div className="dialog-head">
+          <CardImage card={card} className="dialog-thumb" eager />
+          <div>
+            <h2>{item ? 'Eintrag bearbeiten' : 'Zur Sammlung hinzufügen'}</h2>
+            <p className="muted">
+              {card.name} · {setName} #{card.n}
+            </p>
+          </div>
+        </div>
+
+        <div className="form">
+          <label>
+            Status
+            <div className="seg">
+              {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
+                <button key={s} type="button" className={status === s ? 'on' : ''} onClick={() => setStatus(s)}>
+                  {STATUS_LABEL[s]}
+                </button>
+              ))}
+            </div>
+          </label>
+
+          <div className="form-row">
+            <label>
+              Variante
+              <select value={variant} onChange={(e) => setVariant(e.target.value as Variant)}>
+                {variantOptions.map((v) => (
+                  <option key={v} value={v}>
+                    {VARIANT_LABEL[v]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Sprache
+              <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+                <option value="de">Deutsch</option>
+                <option value="en">Englisch</option>
+                <option value="ja">Japanisch</option>
+                <option value="fr">Französisch</option>
+                <option value="it">Italienisch</option>
+                <option value="es">Spanisch</option>
+              </select>
+            </label>
+            <label>
+              Anzahl
+              <input type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+            </label>
+          </div>
+
+          <div className="form-row">
+            <label>
+              Kaufpreis (€)
+              <input inputMode="decimal" value={buyPrice} onChange={(e) => setBuyPrice(e.target.value)} placeholder="z. B. 4,50" />
+            </label>
+            <label>
+              Kaufdatum
+              <input type="date" value={buyDate} onChange={(e) => setBuyDate(e.target.value)} />
+            </label>
+            {status === 'sold' && (
+              <label>
+                Verkauft für (€)
+                <input inputMode="decimal" value={soldPrice} onChange={(e) => setSoldPrice(e.target.value)} />
+              </label>
+            )}
+          </div>
+
+          <fieldset className="grading">
+            <legend>Welches Grading hat die Karte?</legend>
+            <select value={grade} onChange={(e) => setGrade(e.target.value)}>
+              <option value="">Kein Grading</option>
+              {GRADES.map((g) => (
+                <option key={g} value={g}>
+                  {g.toLocaleString('de-DE')}
+                </option>
+              ))}
+            </select>
+            {grade && (
+              <>
+                <div className="checks">
+                  <label className="check">
+                    <input type="radio" name="kind" checked={gradeKind === 'estimate'} onChange={() => setGradeKind('estimate')} />
+                    Schätzung
+                  </label>
+                  <label className="check">
+                    <input type="radio" name="kind" checked={gradeKind === 'graded'} onChange={() => setGradeKind('graded')} />
+                    Gegradet
+                  </label>
+                </div>
+                {gradeKind === 'graded' && (
+                  <label>
+                    Grading-Firma
+                    <select value={grader} onChange={(e) => setGrader(e.target.value)}>
+                      {GRADERS.map((g) => (
+                        <option key={g}>{g}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </>
+            )}
+          </fieldset>
+
+          <label>
+            Notiz
+            <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} placeholder="z. B. aus Display gezogen, leichte Kante" />
+          </label>
+
+          <label className="check">
+            <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
+            Im öffentlichen Profil zeigen
+          </label>
+
+          {error && <p className="error">{error}</p>}
+
+          <div className="dialog-actions">
+            {item && (
+              <button className="btn danger" onClick={remove} disabled={busy}>
+                Löschen
+              </button>
+            )}
+            <span style={{ flex: 1 }} />
+            <button className="btn" onClick={onClose} disabled={busy}>
+              Abbrechen
+            </button>
+            <button className="btn primary" onClick={save} disabled={busy}>
+              {busy ? 'Speichere …' : 'Speichern'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
