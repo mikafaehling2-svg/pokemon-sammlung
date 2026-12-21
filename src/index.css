@@ -1001,3 +1001,87 @@ h2 {
   display: flex;
   gap: 20px;
 }
+
+/* ---------- Preise ---------- */
+.input.sort {
+  flex: none;
+  width: auto;
+  max-width: 220px;
+  color-scheme: dark;
+}
+.wish-row.hit {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.08);
+}
+.tag.hit {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.chart-readout {
+  margin-left: auto;
+  color: var(--text);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.dot.normal {
+  background: #a78bfa;
+}
+.dot.rev {
+  background: #38bdf8;
+  margin-left: 8px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: pan-y;
+}
+.chart-svg .grid {
+  stroke: rgba(255, 255, 255, 0.07);
+}
+.chart-svg .axis {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.chart-svg .line {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-svg .line.normal {
+  stroke: #a78bfa;
+}
+.chart-svg .line.rev {
+  stroke: #38bdf8;
+}
+.chart-svg .cursor {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-dasharray: 3 3;
+}
+.chart-svg .pt.normal {
+  fill: #a78bfa;
+}
+.chart-svg .pt.rev {
+  fill: #38bdf8;
+}
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-info .facts {
+  margin: 4px 0;
+}

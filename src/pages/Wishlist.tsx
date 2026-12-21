@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { removeWish, useCollection } from '../lib/collection'
-import { euro, getCardsByIds } from '../lib/data'
+import { euro, getCardsByIds, getPrices } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardImage } from '../components/CardImage'
 import { LoginPanel } from '../components/LoginPanel'
@@ -12,6 +12,7 @@ export function Wishlist() {
   const { wishlist, loading } = useCollection()
   const ids = useMemo(() => wishlist.map((w) => w.card_id), [wishlist])
   const { data: cards } = useAsync(() => getCardsByIds(ids), [ids.join(',')])
+  const { data: prices } = useAsync(getPrices, [])
 
   if (!ready) return <div className="page" />
   if (!session) {
@@ -44,8 +45,10 @@ export function Wishlist() {
         {wishlist.map((w) => {
           const c = cards?.get(w.card_id)
           const card = c?.card ?? { id: w.card_id, n: '', name: w.card_id }
+          const now = prices?.p[w.card_id]?.[0] ?? null
+          const hit = now != null && w.target_price != null && now <= w.target_price
           return (
-            <div key={w.id} className="wish-row">
+            <div key={w.id} className={`wish-row ${hit ? 'hit' : ''}`}>
               <Link to={`/karte/${encodeURIComponent(w.card_id)}`} className="wish-thumb">
                 <CardImage card={card} />
               </Link>
@@ -56,7 +59,10 @@ export function Wishlist() {
                 <span className="muted small">
                   {c?.set?.name} #{card.n}
                 </span>
-                <span>Zielpreis: {euro(w.target_price)}</span>
+                <span>
+                  Aktuell <b>{euro(now)}</b> · Ziel {euro(w.target_price)}
+                  {hit && <span className="tag hit">Unter Zielpreis!</span>}
+                </span>
               </div>
               <button className="btn small" onClick={() => void removeWish(w.id)}>
                 Entfernen

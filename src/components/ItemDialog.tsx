@@ -41,6 +41,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
   const [grade, setGrade] = useState(item?.grade != null ? String(item.grade) : '')
   const [gradeKind, setGradeKind] = useState<GradeKind>(item?.grade_kind ?? 'estimate')
   const [grader, setGrader] = useState(item?.grader ?? 'PSA')
+  const [nmPrice, setNmPrice] = useState(item?.nm_price != null ? String(item.nm_price) : '')
   const [soldPrice, setSoldPrice] = useState(item?.sold_price != null ? String(item.sold_price) : '')
   const [note, setNote] = useState(item?.note ?? '')
   const [isPublic, setIsPublic] = useState(item?.is_public ?? false)
@@ -50,7 +51,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
   async function save() {
     const q = Number(quantity)
     if (!Number.isInteger(q) || q < 1) return setError('Anzahl muss mindestens 1 sein.')
-    for (const [label, v] of [['Kaufpreis', buyPrice], ['Verkaufspreis', soldPrice]] as const) {
+    for (const [label, v] of [['Kaufpreis', buyPrice], ['NM-Preis', nmPrice], ['Verkaufspreis', soldPrice]] as const) {
       const n = num(v)
       if (n != null && (Number.isNaN(n) || n < 0)) return setError(`${label} ist keine gültige Zahl.`)
     }
@@ -66,7 +67,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
       grade: g,
       grade_kind: g == null ? null : gradeKind,
       grader: g != null && gradeKind === 'graded' ? grader : null,
-      nm_price: item?.nm_price ?? null,
+      nm_price: num(nmPrice),
       sold_price: status === 'sold' ? num(soldPrice) : null,
       note: note.trim() || null,
       is_public: isPublic,
@@ -159,6 +160,10 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
             <label>
               Kaufdatum
               <input type="date" value={buyDate} onChange={(e) => setBuyDate(e.target.value)} />
+            </label>
+            <label>
+              Eigener NM-Preis (€)
+              <input inputMode="decimal" value={nmPrice} onChange={(e) => setNmPrice(e.target.value)} placeholder="von Cardmarket" />
             </label>
             {status === 'sold' && (
               <label>

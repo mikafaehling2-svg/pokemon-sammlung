@@ -14,6 +14,7 @@ import { useAsync } from '../lib/useAsync'
 import { useAuth } from '../lib/auth'
 import { addWish, gradeLabel, removeWish, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Variant } from '../lib/collection'
 import { ItemDialog } from '../components/ItemDialog'
+import { PriceChart } from '../components/PriceChart'
 import { LoginPanel } from '../components/LoginPanel'
 import { CardImage } from '../components/CardImage'
 import { IconBack, IconClose, IconExternal, IconNext } from '../components/Icons'
@@ -130,6 +131,7 @@ export function CardPage() {
                 <span className="muted small">
                   {STATUS_LABEL[i.status]}
                   {i.buy_price != null ? ` · gekauft für ${euro(i.buy_price)}` : ''}
+                  {i.nm_price != null ? ` · NM ${euro(i.nm_price)}` : ''}
                 </span>
               </button>
             ))}
@@ -185,8 +187,15 @@ export function CardPage() {
               </a>
             )}
             <p className="muted small">
-              „Ab“ ist das billigste Angebot in jedem Zustand. Den echten NM-Preis siehst du über den Knopf; in Schritt 3 kannst du ihn hier eintragen.
+              „Ab“ ist das billigste Angebot in jedem Zustand. Den echten NM-Preis siehst du über den Knopf und kannst ihn in deinem Sammlungseintrag als „Eigener NM-Preis“ speichern.
             </p>
+          </section>
+
+          <section className="panel">
+            <div className="panel-head">
+              <h2>Preisverlauf (Trend)</h2>
+            </div>
+            <PriceChart cardId={cardId} />
           </section>
         </div>
       </div>

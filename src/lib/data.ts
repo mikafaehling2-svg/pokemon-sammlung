@@ -172,3 +172,20 @@ export async function getCardsByIds(ids: string[]) {
   )
   return out
 }
+
+// ---------- Preise (täglicher Schnappschuss, public/data/prices.json) ----------
+
+/** [trend, ab, avg30, trend_rev, ab_rev, avg30_rev, idProduct] */
+export type PriceRow = [number | null, number | null, number | null, number | null, number | null, number | null, number | null]
+export type Prices = { upd: string; p: Record<string, PriceRow> }
+
+export function getPrices(): Promise<Prices> {
+  return load<Prices>('prices.json').catch(() => ({ upd: '', p: {} }))
+}
+
+/** Marktpreis einer Karte in einer Variante (Reverse Holo hat eigene Preise). */
+export function marketPrice(row: PriceRow | undefined, variant: string): number | null {
+  if (!row) return null
+  if (variant === 'reverse') return row[3] ?? row[0]
+  return row[0]
+}

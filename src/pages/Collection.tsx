@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { gradeLabel, STATUS_LABEL, useCollection, VARIANT_LABEL, type CollectionItem, type Status } from '../lib/collection'
-import { euro, getCardsByIds, norm } from '../lib/data'
+import { euro, getCardsByIds, getPrices, marketPrice, norm } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardImage } from '../components/CardImage'
 import { ItemDialog } from '../components/ItemDialog'
@@ -18,6 +18,9 @@ export function Collection() {
   const [filter, setFilter] = useState<Filter>('alle')
   const [q, setQ] = useState('')
   const [edit, setEdit] = useState<CollectionItem | null>(null)
+  const [sort, setSort] = useState<'neu' | 'wert' | 'name'>('neu')
+  const { data: prices } = useAsync(getPrices, [])
+  const value = (i: CollectionItem) => i.nm_price ?? marketPrice(prices?.p[i.card_id], i.variant)
 
   if (!ready) return <div className="page" />
   if (!session) {
@@ -39,7 +42,13 @@ export function Collection() {
     return norm(c?.card.name ?? '').includes(nq) || norm(c?.card.en ?? '').includes(nq) || norm(c?.set?.name ?? '').includes(nq)
   })
 
+  if (sort === 'wert') shown.sort((a, b) => (value(b) ?? 0) - (value(a) ?? 0))
+  if (sort === 'name') shown.sort((a, b) => (cards?.get(a.card_id)?.card.name ?? '').localeCompare(cards?.get(b.card_id)?.card.name ?? '', 'de'))
+
   const owned = items.filter((i) => i.status !== 'sold')
+  const worth = owned.reduce((a, i) => a + (value(i) ?? 0) * i.quantity, 0)
+  const pricedSpent = owned.reduce((a, i) => a + (i.buy_price != null && value(i) != null ? i.buy_price * i.quantity : 0), 0)
+  const pricedWorth = owned.reduce((a, i) => a + (i.buy_price != null && value(i) != null ? (value(i) ?? 0) * i.quantity : 0), 0)
   const count = owned.reduce((a, i) => a + i.quantity, 0)
   const spent = owned.reduce((a, i) => a + (i.buy_price ?? 0) * i.quantity, 0)
   const sold = items.filter((i) => i.status === 'sold')
@@ -58,11 +67,13 @@ export function Collection() {
     <div className="page">
       <header className="hero">
         <h1>Deine Sammlung</h1>
+        {prices?.upd && <p className="muted small">Preise: Cardmarket-Trend (bzw. dein NM-Preis), Stand {new Date(prices.upd).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</p>}
         <div className="stats">
           <Stat label="Karten" value={count.toLocaleString('de-DE')} />
+          <Stat label="Marktwert" value={euro(worth)} />
           <Stat label="Einkaufswert" value={euro(spent)} />
+          <Stat label="Wertentwicklung" value={pricedSpent ? `${pricedWorth - pricedSpent >= 0 ? '+' : ''}${euro(pricedWorth - pricedSpent)}` : '–'} />
           <Stat label="Verkauft (Gewinn)" value={sold.length ? euro(profit) : '–'} />
-          <Stat label="Marktwert" value="kommt mit Schritt 3" muted />
         </div>
       </header>
 
@@ -75,6 +86,11 @@ export function Collection() {
       </div>
       <div className="filter-row">
         <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="In der Sammlung suchen (Karte oder Set)" />
+        <select className="input sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
+          <option value="neu">Neueste zuerst</option>
+          <option value="wert">Wertvollste zuerst</option>
+          <option value="name">Name A–Z</option>
+        </select>
         <span className="muted small">{shown.length} Einträge</span>
       </div>
 
@@ -107,7 +123,7 @@ export function Collection() {
                 <span className="card-tile-num">
                   {c?.set?.abbr || c?.set?.name} #{card.n}
                   {i.variant !== 'normal' ? ` · ${VARIANT_LABEL[i.variant]}` : ''}
-                  {i.buy_price != null ? ` · ${euro(i.buy_price)}` : ''}
+                  {value(i) != null ? ` · ${euro(value(i))}` : ''}
                 </span>
               </div>
             </button>
