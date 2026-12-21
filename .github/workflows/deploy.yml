@@ -31,8 +31,16 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - name: Preise aller Karten holen
-        run: python3 -I scripts/snapshot_prices.py public/data public/data/prices.json
+        run: |
+          # Bei Code-Änderungen die zuletzt veröffentlichten Preise übernehmen (schneller);
+          # nach Zeitplan oder wenn das nicht klappt, alle Preise neu holen.
+          if [ "${{ github.event_name }}" = "push" ] && curl -sf -o public/data/prices.json https://mikafaehling2-svg.github.io/pokemon-sammlung/data/prices.json; then
+            echo "Preise der veröffentlichten Version übernommen."
+          else
+            python3 -I scripts/snapshot_prices.py public/data public/data/prices.json
+          fi
       - name: Preisverlauf der beobachteten Karten speichern
+        if: github.event_name != 'push'
         continue-on-error: true
         env:
           SUPABASE_URL: https://rsrxtbafimxtbhlpzscg.supabase.co
