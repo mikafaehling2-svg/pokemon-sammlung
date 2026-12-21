@@ -52,7 +52,10 @@ export default function App() {
               </NavLink>
             ))}
           </nav>
-          <p className="sidebar-foot muted small">Preise: Cardmarket über TCGdex · Bilder: TCGdex, Pokémon TCG API</p>
+          <p className="sidebar-foot muted small">
+            Preise: Cardmarket über TCGdex · Bilder: TCGdex, Pokémon TCG API ·{' '}
+            <a href={import.meta.env.BASE_URL + 'datenschutz.html'}>Datenschutz</a>
+          </p>
         </aside>
         <main className="content">
           <Routes>

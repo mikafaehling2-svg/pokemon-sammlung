@@ -26,7 +26,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png}'],
-        navigateFallbackDenylist: [/\/data\//],
+        navigateFallbackDenylist: [/\/data\//, /datenschutz\.html$/],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.includes('/data/'),
