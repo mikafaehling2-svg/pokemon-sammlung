@@ -14,7 +14,6 @@ import { PublicProfile } from './pages/PublicProfile'
 import { FriendPage } from './pages/FriendPage'
 import { Markt } from './pages/Markt'
 import { Messages } from './pages/Messages'
-import { ChatThread } from './pages/ChatThread'
 import { unreadCount, useChat, useChatSync } from './lib/chat'
 import { UsernameGate } from './components/UsernameGate'
 import { useSocialSync } from './lib/social'
@@ -95,7 +94,7 @@ export default function App() {
             <Route path="/konto" element={<Account />} />
             <Route path="/markt" element={<Markt />} />
             <Route path="/nachrichten" element={<Messages />} />
-            <Route path="/nachrichten/:username" element={<ChatThread />} />
+            <Route path="/nachrichten/:username" element={<Messages />} />
             <Route path="/freunde" element={<Friends />} />
             <Route path="/freunde/:username" element={<FriendPage />} />
             <Route path="/u/:username" element={<PublicProfile />} />

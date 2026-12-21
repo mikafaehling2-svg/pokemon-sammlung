@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { useCollection } from '../lib/collection'
+import { addItem, deleteItem, useCollection, type CollectionItem, type Variant } from '../lib/collection'
+import { ItemDialog } from '../components/ItemDialog'
+import type { Card } from '../lib/data'
 import { formatDate, getSet, getSetCards, getVariants, setLogoCandidates } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardImage } from '../components/CardImage'
@@ -10,6 +12,7 @@ import { photoUrl } from '../lib/photos'
 const VAR_LETTER: Record<string, string> = { normal: 'n', reverse: 'r', holo: 'h', firstEdition: 'f', promo: 'n' }
 const VAR_SHORT: Record<string, string> = { n: 'N', r: 'R', h: 'H', f: '1.' }
 const VAR_NAME: Record<string, string> = { n: 'Normal', r: 'Reverse Holo', h: 'Holo', f: '1. Edition' }
+const LETTER_VAR: Record<string, Variant> = { n: 'normal', r: 'reverse', h: 'holo', f: 'firstEdition' }
 
 /** Ein Set aus Sicht der Sammlung: vorhandene Karten farbig, fehlende ausgegraut */
 export function CollectionSet() {
@@ -26,6 +29,43 @@ export function CollectionSet() {
     localStorage.setItem('set-ansicht', v ? 'master' : 'set')
   }
   const [logoTry, setLogoTry] = useState(0)
+  // Schnell hinzufügen mit dem Plus: Hinweis mit Rückgängig/Bearbeiten
+  const [toast, setToast] = useState<{ item: CollectionItem; card: Card } | null>(null)
+  const [edit, setEdit] = useState<{ item: CollectionItem; card: Card } | null>(null)
+  const [adding, setAdding] = useState<string | null>(null)
+  const [addError, setAddError] = useState<string | null>(null)
+  const quickAdd = async (e: React.MouseEvent, c: Card, letter: string) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setAdding(c.id + letter)
+    setAddError(null)
+    try {
+      const item = await addItem({
+        card_id: c.id,
+        status: 'own',
+        variant: LETTER_VAR[letter] ?? 'normal',
+        language: data?.set?.lang === 'en' ? 'en' : 'de',
+        quantity: 1,
+        buy_price: null,
+        buy_date: null,
+        grade: null,
+        grade_kind: null,
+        grader: null,
+        nm_price: null,
+        sold_price: null,
+        note: null,
+        is_public: false,
+        hidden_from_friends: false,
+      })
+      setToast({ item, card: c })
+      window.clearTimeout((quickAdd as unknown as { t?: number }).t)
+      ;(quickAdd as unknown as { t?: number }).t = window.setTimeout(() => setToast(null), 7000)
+    } catch (err) {
+      setAddError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setAdding(null)
+    }
+  }
   const mine = useMemo(() => {
     const m = new Map<string, { qty: number; photo?: string | null; vars: Set<string> }>()
     for (const i of items) {
@@ -107,6 +147,11 @@ export function CollectionSet() {
                 <CardImage card={c} photo={photoUrl(m?.photo)} />
                 {m && m.qty > 1 && <span className="badge qty">×{m.qty}</span>}
                 {!m && wished.has(c.id) && <span className="badge match">Wunschliste</span>}
+                {!m && (
+                  <button className="quick-add" aria-label={`${c.name} hinzufügen`} title="Zur Sammlung hinzufügen" disabled={adding === c.id + varsOf(c.id)[0]} onClick={(e) => void quickAdd(e, c, varsOf(c.id)[0])}>
+                    +
+                  </button>
+                )}
               </div>
               <div className="card-tile-info">
                 <span className="card-tile-name">{c.name}</span>
@@ -115,11 +160,23 @@ export function CollectionSet() {
                   <span className="var-chips">
                     {varsOf(c.id)
                       .split('')
-                      .map((ch) => (
-                        <span key={ch} className={`var-chip ${ownedVars(c.id).includes(ch) ? 'on' : ''}`} title={VAR_NAME[ch]}>
-                          {VAR_SHORT[ch]}
-                        </span>
-                      ))}
+                      .map((ch) =>
+                        ownedVars(c.id).includes(ch) ? (
+                          <span key={ch} className="var-chip on" title={VAR_NAME[ch]}>
+                            {VAR_SHORT[ch]}
+                          </span>
+                        ) : (
+                          <button
+                            key={ch}
+                            className="var-chip add"
+                            title={`${VAR_NAME[ch]} hinzufügen`}
+                            disabled={adding === c.id + ch}
+                            onClick={(e) => void quickAdd(e, c, ch)}
+                          >
+                            +{VAR_SHORT[ch]}
+                          </button>
+                        ),
+                      )}
                   </span>
                 )}
               </div>
@@ -127,6 +184,32 @@ export function CollectionSet() {
           )
         })}
       </div>
+      {addError && <p className="error">{addError}</p>}
+      {toast && (
+        <div className="toast" role="status">
+          <span>„{toast.card.name}“ hinzugefügt</span>
+          <button
+            className="linkish"
+            onClick={() => {
+              const t = toast
+              setToast(null)
+              void deleteItem(t.item.id)
+            }}
+          >
+            Rückgängig
+          </button>
+          <button
+            className="linkish"
+            onClick={() => {
+              setEdit(toast)
+              setToast(null)
+            }}
+          >
+            Bearbeiten
+          </button>
+        </div>
+      )}
+      {edit && <ItemDialog card={edit.card} setName={set?.name} item={items.find((i) => i.id === edit.item.id) ?? edit.item} onClose={() => setEdit(null)} />}
     </div>
   )
 }

@@ -105,7 +105,7 @@ export function FriendPage() {
                 const card = c?.card ?? { id: i.card_id, n: '', name: i.card_id }
                 const want = i.status === 'sell' && myWish.has(i.card_id)
                 return (
-                  <Link key={i.card_id + k} to={`/karte/${encodeURIComponent(i.card_id)}`} className="card-tile">
+                  <Link key={i.card_id + k} to={`/karte/${encodeURIComponent(i.card_id)}?von=${encodeURIComponent(p.username ?? '')}`} className="card-tile">
                     <div className="tile-wrap">
                       <CardImage card={card} photo={photoUrl(i.photo_path)} />
                       {i.quantity > 1 && <span className="badge qty">×{i.quantity}</span>}
@@ -128,7 +128,7 @@ export function FriendPage() {
                 const c = cards?.get(id)
                 const card = c?.card ?? { id, n: '', name: id }
                 return (
-                  <Link key={id} to={`/karte/${encodeURIComponent(id)}`} className="card-tile">
+                  <Link key={id} to={`/karte/${encodeURIComponent(id)}?von=${encodeURIComponent(p.username ?? '')}`} className="card-tile">
                     <div className="tile-wrap">
                       <CardImage card={card} />
                       {mySell.has(id) && <span className="badge match">Du verkaufst sie</span>}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   cardImageFull,
   cardmarketLink,
@@ -18,6 +18,7 @@ import { PriceChart } from '../components/PriceChart'
 import { GradingPanel } from '../components/GradingPanel'
 import { rawPrice } from '../lib/grading'
 import { CardOwners } from '../components/CardOwners'
+import { FriendCardMessage } from '../components/FriendCardMessage'
 import { LoginPanel } from '../components/LoginPanel'
 import { CardImage } from '../components/CardImage'
 import { IconBack, IconClose, IconExternal, IconNext } from '../components/Icons'
@@ -25,6 +26,10 @@ import { IconBack, IconClose, IconExternal, IconNext } from '../components/Icons
 export function CardPage() {
   const { cardId = '' } = useParams()
   const navigate = useNavigate()
+  // über das Profil eines Freundes gekommen (?von=<name>): Nachricht zu dieser Karte anbieten
+  const [search] = useSearchParams()
+  const von = search.get('von')
+  const location = useLocation()
   const setId = setIdOf(cardId)
   const { data } = useAsync(async () => {
     const [set, cards] = await Promise.all([getSet(setId), getSetCards(setId)])
@@ -60,8 +65,8 @@ export function CardPage() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return
-      if (e.key === 'ArrowLeft' && prev) navigate(`/karte/${encodeURIComponent(prev.id)}`, { replace: true })
-      if (e.key === 'ArrowRight' && next) navigate(`/karte/${encodeURIComponent(next.id)}`, { replace: true })
+      if (e.key === 'ArrowLeft' && prev) navigate(`/karte/${encodeURIComponent(prev.id)}${location.search}`, { replace: true })
+      if (e.key === 'ArrowRight' && next) navigate(`/karte/${encodeURIComponent(next.id)}${location.search}`, { replace: true })
       if (e.key === 'Escape') setZoom(false)
     }
     window.addEventListener('keydown', onKey)
@@ -97,16 +102,17 @@ export function CardPage() {
             </button>
           )}
           <div className="card-nav">
-            <button disabled={!prev} onClick={() => prev && navigate(`/karte/${encodeURIComponent(prev.id)}`, { replace: true })}>
+            <button disabled={!prev} onClick={() => prev && navigate(`/karte/${encodeURIComponent(prev.id)}${location.search}`, { replace: true })}>
               <IconBack size={18} /> Vorherige
             </button>
             <span className="muted small">
               {idx + 1} / {cards.length}
             </span>
-            <button disabled={!next} onClick={() => next && navigate(`/karte/${encodeURIComponent(next.id)}`, { replace: true })}>
+            <button disabled={!next} onClick={() => next && navigate(`/karte/${encodeURIComponent(next.id)}${location.search}`, { replace: true })}>
               Nächste <IconNext size={18} />
             </button>
           </div>
+          {von && card && session && <FriendCardMessage username={von} cardId={card.id} cardName={card.name} />}
         </div>
 
         <div className="card-info">

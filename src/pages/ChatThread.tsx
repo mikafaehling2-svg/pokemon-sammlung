@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { blockUser, markRead, sendMessage, useChat } from '../lib/chat'
 import { getCardsByIds } from '../lib/data'
@@ -8,14 +8,13 @@ import { useAsync } from '../lib/useAsync'
 import { Avatar } from '../components/Avatar'
 import { CardImage } from '../components/CardImage'
 import { IconBack } from '../components/Icons'
-import { LoginPanel } from '../components/LoginPanel'
 import { timeLabel } from './Messages'
 
-export function ChatThread() {
-  const { username = '' } = useParams()
+/** Ein offener Chat (rechte Seite in Nachrichten) */
+export function ChatThread({ username }: { username: string }) {
   const [params, setParams] = useSearchParams()
   const aboutCard = params.get('karte')
-  const { session, ready } = useAuth()
+  const { session } = useAuth()
   const chat = useChat()
   const { data: other, loading } = useAsync(() => getProfileByUsername(username), [username, session?.user.id])
   const [text, setText] = useState('')
@@ -41,19 +40,10 @@ export function ChatThread() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [about?.card.id])
 
-  if (!ready) return <div className="page" />
-  if (!session) {
-    return (
-      <div className="page narrow">
-        <h1>Nachrichten</h1>
-        <LoginPanel text="Melde dich an, um anderen Sammlern zu schreiben." />
-      </div>
-    )
-  }
-  if (loading && !other) return <div className="page">Lade …</div>
+  if (loading && !other) return <div className="chat-thread muted">Lade …</div>
   if (!other) {
     return (
-      <div className="page narrow">
+      <div className="chat-thread">
         <p className="error">Nutzer @{username} nicht gefunden.</p>
         <Link to="/nachrichten">Zu den Nachrichten</Link>
       </div>
@@ -74,8 +64,8 @@ export function ChatThread() {
   }
 
   return (
-    <div className="page narrow chat-page">
-      <Link to="/nachrichten" className="back">
+    <div className="chat-thread">
+      <Link to="/nachrichten" className="back chat-back">
         <IconBack size={18} /> Nachrichten
       </Link>
       <header className="chat-head">
@@ -159,7 +149,7 @@ export function ChatThread() {
         </button>
       </form>
       {err && <p className="muted small">{err}</p>}
-      <p className="muted small">Tipp: Bezahl nie per „Freunde und Familie“ an Fremde. Sicherer ist ein Kauf über Cardmarket oder ein Treffen.</p>
+      <p className="muted small chat-tip">Tipp: Bezahl nie per „Freunde und Familie“ an Fremde. Sicherer ist ein Kauf über Cardmarket oder ein Treffen.</p>
     </div>
   )
 }
