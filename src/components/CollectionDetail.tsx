@@ -5,6 +5,7 @@ import { itemValue, rawPrice, rowToCm } from '../lib/grading'
 import { CardImage } from './CardImage'
 import { GradingPanel } from './GradingPanel'
 import { IconClose } from './Icons'
+import { photoUrl } from '../lib/photos'
 
 type Props = { item: CollectionItem; card: Card; set?: SetInfo; row?: PriceRow; onEdit: () => void; onClose: () => void }
 
@@ -21,7 +22,7 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose }: Prop
           <IconClose />
         </button>
         <div className="dialog-head">
-          <CardImage card={card} className="dialog-thumb" eager />
+          <CardImage card={card} className="dialog-thumb" eager photo={photoUrl(item.photo_path)} key={item.photo_path ?? 'k'} />
           <div>
             <h2>{card.name}</h2>
             <p className="muted">

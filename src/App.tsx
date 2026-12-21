@@ -9,6 +9,7 @@ import { Collection } from './pages/Collection'
 import { Wishlist } from './pages/Wishlist'
 import { Account } from './pages/Account'
 import { Friends } from './pages/Friends'
+import { PublicProfile } from './pages/PublicProfile'
 import { FriendPage } from './pages/FriendPage'
 import { Markt } from './pages/Markt'
 import { Messages } from './pages/Messages'
@@ -92,6 +93,7 @@ export default function App() {
             <Route path="/nachrichten/:username" element={<ChatThread />} />
             <Route path="/freunde" element={<Friends />} />
             <Route path="/freunde/:username" element={<FriendPage />} />
+            <Route path="/u/:username" element={<PublicProfile />} />
             <Route path="*" element={<ComingSoon title="Seite nicht gefunden" text="Diese Seite gibt es nicht." />} />
           </Routes>
         </main>

@@ -1,19 +1,20 @@
 import { useState } from 'react'
 import { cardImage, cardImageFallbacks, type Card, type ImgSize } from '../lib/data'
 
-type Props = { card: Pick<Card, 'img' | 'name' | 'n'>; size?: ImgSize; className?: string; eager?: boolean }
+type Props = { card: Pick<Card, 'img' | 'name' | 'n'>; size?: ImgSize; className?: string; eager?: boolean; /** eigenes Foto, wird zuerst gezeigt */ photo?: string }
 
 /** Kartenbild mit Lade-Schimmer, Ersatzquellen und Platzhalter, wenn es kein Bild gibt. */
-export function CardImage({ card, size = 'small', className = '', eager }: Props) {
+export function CardImage({ card, size = 'small', className = '', eager, photo }: Props) {
   const first = cardImage(card.img, size)
-  const sources = first ? [first, ...cardImageFallbacks(card.img, size).filter((u) => u !== first)] : []
+  const catalog = first ? [first, ...cardImageFallbacks(card.img, size).filter((u) => u !== first)] : []
+  const sources = photo ? [photo, ...catalog] : catalog
   const [attempt, setAttempt] = useState(0)
   const [loaded, setLoaded] = useState(false)
   const src = sources[attempt]
   const state = !src ? 'error' : loaded ? 'ok' : 'loading'
 
   return (
-    <div className={`card-img ${state} ${className}`}>
+    <div className={`card-img ${state} ${photo && attempt === 0 ? 'own-photo' : ''} ${className}`}>
       {src && (
         <img
           key={src}

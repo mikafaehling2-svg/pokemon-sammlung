@@ -13,6 +13,8 @@ import {
   type Variant,
 } from '../lib/collection'
 import type { Card } from '../lib/data'
+import { useAuth } from '../lib/auth'
+import { deletePhoto, photoUrl, uploadPhoto } from '../lib/photos'
 import { CardImage } from './CardImage'
 import { IconClose } from './Icons'
 
@@ -48,6 +50,31 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
   const [hidden, setHidden] = useState(item?.hidden_from_friends ?? false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const { session } = useAuth()
+  const [photo, setPhoto] = useState<string | null>(item?.photo_path ?? null)
+  const [uploading, setUploading] = useState(false)
+  // in diesem Dialog hochgeladene Fotos; beim Abbrechen wieder löschen
+  const [fresh, setFresh] = useState<string[]>([])
+
+  async function pickPhoto(file: File | undefined) {
+    if (!file || !session) return
+    setUploading(true)
+    setError(null)
+    try {
+      const path = await uploadPhoto(session.user.id, file)
+      setFresh((f) => [...f, path])
+      setPhoto(path)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const cancel = () => {
+    fresh.forEach((p) => void deletePhoto(p))
+    onClose()
+  }
 
   async function save() {
     const q = Number(quantity)
@@ -73,12 +100,17 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
       note: note.trim() || null,
       is_public: isPublic,
       hidden_from_friends: hidden,
+      ...(photo !== (item?.photo_path ?? null) ? { photo_path: photo } : {}),
     }
     setBusy(true)
     setError(null)
     try {
       if (item) await updateItem(item.id, data)
       else await addItem(data)
+      // nicht mehr benutzte Fotos aufräumen
+      const old = item?.photo_path
+      if (old && old !== photo) void deletePhoto(old)
+      fresh.filter((p) => p !== photo).forEach((p) => void deletePhoto(p))
       onClose()
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -91,6 +123,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
     setBusy(true)
     try {
       await deleteItem(item.id)
+      ;[item.photo_path, ...fresh].forEach((p) => void deletePhoto(p))
       onClose()
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -99,18 +132,40 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
   }
 
   return (
-    <div className="dialog-backdrop" onClick={onClose}>
+    <div className="dialog-backdrop" onClick={cancel}>
       <div className="dialog" role="dialog" aria-modal="true" aria-label="Karte in die Sammlung" onClick={(e) => e.stopPropagation()}>
-        <button className="dialog-close" onClick={onClose} aria-label="Schließen">
+        <button className="dialog-close" onClick={cancel} aria-label="Schließen">
           <IconClose />
         </button>
         <div className="dialog-head">
-          <CardImage card={card} className="dialog-thumb" eager />
+          <CardImage card={card} className="dialog-thumb" eager photo={photoUrl(photo)} key={photo ?? 'katalog'} />
           <div>
             <h2>{item ? 'Eintrag bearbeiten' : 'Zur Sammlung hinzufügen'}</h2>
             <p className="muted">
               {card.name} · {setName} #{card.n}
             </p>
+            <div className="btn-row">
+              <label className={`btn small ${uploading ? 'disabled' : ''}`}>
+                {uploading ? 'Lade hoch …' : photo ? 'Anderes Foto' : 'Eigenes Foto'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  hidden
+                  disabled={uploading}
+                  onChange={(e) => {
+                    void pickPhoto(e.target.files?.[0])
+                    e.target.value = ''
+                  }}
+                />
+              </label>
+              {photo && (
+                <button type="button" className="btn small" onClick={() => setPhoto(null)}>
+                  Foto entfernen
+                </button>
+              )}
+            </div>
+            <p className="muted small">Dein Foto ersetzt das Katalogbild bei diesem Eintrag. Freunde und dein öffentliches Profil sehen es auch.</p>
           </div>
         </div>
 
@@ -236,7 +291,7 @@ export function ItemDialog({ card, setName, variants, item, onClose }: Props) {
               </button>
             )}
             <span style={{ flex: 1 }} />
-            <button className="btn" onClick={onClose} disabled={busy}>
+            <button className="btn" onClick={cancel} disabled={busy}>
               Abbrechen
             </button>
             <button className="btn primary" onClick={save} disabled={busy}>

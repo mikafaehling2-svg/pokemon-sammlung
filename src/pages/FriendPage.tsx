@@ -8,6 +8,7 @@ import { useAsync } from '../lib/useAsync'
 import { Avatar } from '../components/Avatar'
 import { CardImage } from '../components/CardImage'
 import { IconBack } from '../components/Icons'
+import { photoUrl } from '../lib/photos'
 
 export function FriendPage() {
   const { username = '' } = useParams()
@@ -84,7 +85,7 @@ export function FriendPage() {
                 return (
                   <Link key={i.card_id + k} to={`/karte/${encodeURIComponent(i.card_id)}`} className="card-tile">
                     <div className="tile-wrap">
-                      <CardImage card={card} />
+                      <CardImage card={card} photo={photoUrl(i.photo_path)} />
                       {i.quantity > 1 && <span className="badge qty">×{i.quantity}</span>}
                       {i.status !== 'own' && <span className={`badge status ${i.status}`}>{STATUS_LABEL[i.status as Status]}</span>}
                       {want && <span className="badge match">Auf deiner Wunschliste</span>}

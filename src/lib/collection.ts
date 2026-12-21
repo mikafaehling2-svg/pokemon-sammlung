@@ -25,6 +25,8 @@ export type CollectionItem = {
   hidden_from_friends: boolean
   /** Eigene Verkaufspreise je Note, z. B. {"10": 250} */
   grade_prices?: Record<string, number> | null
+  /** eigenes Foto im Speicher „fotos“ */
+  photo_path?: string | null
   created_at: string
   updated_at: string
 }
@@ -100,12 +102,22 @@ function fail(msg: string): never {
 
 // Solange 003_freunde.sql noch nicht ausgeführt ist, fehlt die Spalte:
 // dann ohne sie speichern statt einen Fehler zu zeigen.
+// Gleiches für photo_path (005_fotos_profil.sql).
+const OPTIONAL = ['hidden_from_friends', 'photo_path']
 function withoutFriendsFlag<T extends object>(row: T): T {
   const copy = { ...row } as Record<string, unknown>
-  delete copy.hidden_from_friends
+  for (const k of OPTIONAL) delete copy[k]
   return copy as T
 }
-const missingFlag = (msg?: string) => !!msg && msg.includes('hidden_from_friends')
+const missingFlag = (msg?: string) => !!msg && OPTIONAL.some((k) => msg.includes(k))
+
+/** Alle eigenen Einträge (Sammlung oder Wunschliste) auf einmal öffentlich zeigen oder verbergen */
+export async function setAllPublic(table: 'collection_items' | 'wishlist_items', value: boolean) {
+  const { error } = await supabase.from(table).update({ is_public: value }).eq('user_id', state.userId!)
+  if (error) fail(error.message)
+  if (table === 'collection_items') set({ items: state.items.map((i) => ({ ...i, is_public: value })) })
+  else set({ wishlist: state.wishlist.map((w) => ({ ...w, is_public: value })) })
+}
 
 export async function addItem(item: NewCollectionItem) {
   let { data, error } = await supabase.from('collection_items').insert(item).select().single()

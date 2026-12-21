@@ -9,6 +9,7 @@ import { ItemDialog } from '../components/ItemDialog'
 import { CollectionDetail } from '../components/CollectionDetail'
 import { itemHint, itemValue, loadSettings, rawPrice, rowToCm } from '../lib/grading'
 import { LoginPanel } from '../components/LoginPanel'
+import { photoUrl } from '../lib/photos'
 
 type Filter = 'alle' | Status | 'graded' | 'estimate' | 'lohnt'
 
@@ -124,7 +125,7 @@ export function Collection() {
           return (
             <button key={i.id} className="card-tile as-button" onClick={() => c && setDetail(i)}>
               <div className="tile-wrap">
-                <CardImage card={card} />
+                <CardImage card={card} photo={photoUrl(i.photo_path)} key={i.photo_path ?? 'k'} />
                 {i.quantity > 1 && <span className="badge qty">×{i.quantity}</span>}
                 {g && <span className={`badge grade ${i.grade_kind}`}>{g}</span>}
                 {i.status !== 'own' && <span className={`badge status ${i.status}`}>{STATUS_LABEL[i.status]}</span>}

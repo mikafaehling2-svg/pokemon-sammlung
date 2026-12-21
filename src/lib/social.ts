@@ -3,7 +3,7 @@ import { supabase } from './supabase'
 
 export type Profile = { id: string; username: string | null; display_name: string | null; avatar_url: string | null; is_public: boolean }
 export type Friendship = { id: string; requester: string; addressee: string; status: 'pending' | 'accepted'; created_at: string }
-export type FriendCard = { card_id: string; status: string; variant: string; language: string; quantity: number; grade: number | null; grade_kind: string | null; grader: string | null }
+export type FriendCard = { card_id: string; status: string; variant: string; language: string; quantity: number; grade: number | null; grade_kind: string | null; grader: string | null; photo_path?: string | null }
 export type TradeMatch = { friend: string; card_id: string; direction: 'they_sell' | 'i_sell' }
 
 export const USERNAME_RE = /^[a-z0-9_]{3,24}$/
@@ -142,4 +142,19 @@ export async function friendCollection(friend: string): Promise<FriendCard[]> {
 export async function friendWishlist(friend: string): Promise<string[]> {
   const { data } = await supabase.rpc('friend_wishlist', { friend })
   return ((data as { card_id: string }[]) ?? []).map((r) => r.card_id)
+}
+
+export type PublicProfile = {
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  items: FriendCard[]
+  wish: string[]
+}
+
+/** Öffentliches Profil – auch ohne Anmeldung. null, wenn es das Profil nicht gibt oder es nicht öffentlich ist. */
+export async function getPublicProfile(username: string): Promise<{ p: PublicProfile | null; error?: string }> {
+  const { data, error } = await supabase.rpc('public_profile', { p_username: username.toLowerCase() })
+  if (error) return { p: null, error: /public_profile/.test(error.message) ? 'missing' : error.message }
+  return { p: (data as PublicProfile) ?? null }
 }

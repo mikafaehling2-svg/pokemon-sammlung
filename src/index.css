@@ -1643,3 +1643,31 @@ details summary {
   background: rgba(250, 204, 21, 0.18);
   border-top: 2px dashed #facc15;
 }
+
+/* eigenes Foto statt Katalogbild */
+.card-img.own-photo.ok::before {
+  content: 'Foto';
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.62rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+}
+.btn.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.share-link {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.share-link input {
+  flex: 1;
+  min-width: 0;
+}
