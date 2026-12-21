@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { formatDate, getSet, getSetCards, norm, setLogo } from '../lib/data'
+import { formatDate, getSet, getSetCards, norm, setLogoCandidates } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardGrid } from '../components/CardGrid'
 import { IconBack } from '../components/Icons'
@@ -16,7 +16,8 @@ export function SetPage() {
   const set = data?.set
   const nq = norm(q)
   const cards = (data?.cards ?? []).filter((c) => !nq || norm(c.name).includes(nq) || norm(c.en ?? '').includes(nq) || norm(c.n) === nq)
-  const logo = set && setLogo(set)
+  const [logoTry, setLogoTry] = useState(0)
+  const logo = set ? setLogoCandidates(set)[logoTry] : undefined
 
   return (
     <div className="page">
@@ -24,7 +25,7 @@ export function SetPage() {
         <IconBack size={18} /> Katalog
       </Link>
       <header className="set-header">
-        {logo && <img src={logo} alt="" className="set-header-logo" onError={(e) => (e.currentTarget.style.display = 'none')} />}
+        {logo && <img src={logo} alt="" className="set-header-logo" referrerPolicy="no-referrer" onError={() => setLogoTry((t) => t + 1)} />}
         <div>
           <h1>{set?.name ?? '…'}</h1>
           {set && (

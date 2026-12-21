@@ -12,6 +12,8 @@ export type SetInfo = {
   total: number
   lang: 'de' | 'en'
   logo?: string
+  /** Ersatz-Logo (volle URL), falls die TCGdex-Datei fehlt */
+  logoAlt?: string
   symbol?: string
 }
 
@@ -94,6 +96,22 @@ export function cardImageFull(img: string | undefined): string | undefined {
 
 const setImg = (v?: string) => (!v ? undefined : v.startsWith('http') ? v : `https://assets.tcgdex.net/${v}.webp`)
 export const setLogo = (s: SetInfo) => setImg(s.logo)
+/** Alle Logo-Adressen der Reihe nach: TCGdex webp, png, englisch, dann Ersatzquelle. */
+export function setLogoCandidates(s: SetInfo): string[] {
+  const out: string[] = []
+  const v = s.logo
+  if (v?.startsWith('http')) out.push(v)
+  else if (v) {
+    const base = 'https://assets.tcgdex.net/'
+    out.push(`${base}${v}.webp`, `${base}${v}.png`)
+    if (!v.startsWith('en/')) {
+      const en = v.replace(/^[a-z-]+\//, 'en/')
+      out.push(`${base}${en}.webp`, `${base}${en}.png`)
+    }
+  }
+  if (s.logoAlt) out.push(s.logoAlt)
+  return out
+}
 export const setSymbol = (s: SetInfo) => setImg(s.symbol)
 
 // ---------- Kartendetails live von TCGdex ----------

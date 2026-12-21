@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { formatDate, getSets, setLogo, setSymbol, type SetInfo } from '../lib/data'
+import { formatDate, getSets, setLogoCandidates, setSymbol, type SetInfo } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { IconSearch } from '../components/Icons'
 
@@ -61,13 +61,14 @@ export function Catalog() {
 }
 
 function SetTile({ s }: { s: SetInfo }) {
-  const [logoFailed, setLogoFailed] = useState(false)
-  const logo = logoFailed ? undefined : setLogo(s)
+  const candidates = setLogoCandidates(s)
+  const [attempt, setAttempt] = useState(0)
+  const logo = candidates[attempt]
   const symbol = setSymbol(s)
   return (
     <Link to={`/set/${encodeURIComponent(s.id)}`} className="set-tile">
       <div className="set-logo">
-        {logo ? <img src={logo} alt="" loading="lazy" onError={() => setLogoFailed(true)} /> : <span className="set-logo-text">{s.abbr || s.name.slice(0, 3)}</span>}
+        {logo ? <img src={logo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setAttempt((a) => a + 1)} /> : <span className="set-logo-text">{s.abbr || s.name.slice(0, 3)}</span>}
       </div>
       <div className="set-meta">
         <span className="set-name">

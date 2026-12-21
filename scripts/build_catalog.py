@@ -34,6 +34,9 @@ MANUAL = {
     "2021swsh": ["mcd21"], "2022swsh": ["mcd22"], "hgssp": ["hsp"], "bwp": ["bwp"],
     "cel25cc": ["cel25c"], "exu": ["ex10"], "tk-ex-latia": ["tk1a"], "tk-ex-latio": ["tk1b"],
     "tk-ex-p": ["tk2a"], "tk-ex-m": ["tk2b"],
+    "svp": ["svp"], "sve": ["sve"], "30th-c": ["me55c"],
+    # Kein passendes Set bei pokemontcg.io (gleiches Datum, aber andere Karten):
+    "mep": [], "xya": [], "tk-dp-m": [], "tk-dp-l": [],
 }
 
 
@@ -63,7 +66,7 @@ def norm_num(s):
 
 
 def norm_name(s):
-    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower()).removeprefix("basic")
 
 
 def main(out):
@@ -102,7 +105,8 @@ def main(out):
         name = norm_name(en_set.get("name"))
         cands = by_date.get(date, [])
         good = [p for p in cands if norm_name(p["name"]) == name or name in norm_name(p["name"]) or norm_name(p["name"]) in name]
-        return good or cands or [p for p in psets if norm_name(p["name"]) == name]
+        # Nur bei passendem Namen: ein anderes Set vom selben Tag hätte falsche Bilder.
+        return good or [p for p in psets if norm_name(p["name"]) == name]
 
     def set_images(sid, base, en):
         """Logo und Symbol: TCGdex deutsch -> TCGdex englisch -> pokemontcg.io (volle URL)."""
@@ -117,6 +121,15 @@ def main(out):
                     url = (p.get("images") or {}).get(key)
                     if url:
                         out[key] = url
+        # Zweite Quelle, falls die TCGdex-Datei fehlt (z. B. xy3, hgss3, basep)
+        if out.get("logo") and not out["logo"].startswith("http"):
+            for p in match_psets(sid, en or base)[:1]:
+                url = (p.get("images") or {}).get("logo")
+                if url:
+                    out["logoAlt"] = url
+        # Energie-Set ohne eigenes Logo: Logo des Hauptsets zeigen
+        if sid == "mee" and not out.get("logo"):
+            out["logo"] = "de/me/me01/logo"
         return out
 
     sets, search = [], []
@@ -153,8 +166,9 @@ def main(out):
                             pnames.setdefault(norm_name(v["name"]), []).append(v)
                 ename = norm_name((e or d)["name"])
                 hit = pc.get(norm_num(urllib.parse.unquote(lid)))
-                if hit and norm_name(hit["name"]) != ename and len(pnames.get(ename, [])) == 1:
-                    hit = pnames[ename][0]
+                if hit and e and norm_name(hit["name"]) != ename:
+                    # Gleiche Nummer, anderer Name: andere Karte. Lieber kein Bild als ein falsches.
+                    hit = pnames[ename][0] if len(pnames.get(ename, [])) == 1 else None
                 if not hit and len(pnames.get(ename, [])) == 1:
                     hit = pnames[ename][0]
                 if hit and hit.get("images", {}).get("large"):
