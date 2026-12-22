@@ -20,6 +20,7 @@ import { useSocialSync } from './lib/social'
 import { AuthProvider, useAuth } from './lib/auth'
 import { useCollectionSync } from './lib/collection'
 import { useFolderSync } from './lib/folders'
+import { useExpenseSync } from './lib/expenses'
 import { IconBooks, IconCards, IconHeart, IconChat, IconSearch, IconShop, IconUser, IconUsers } from './components/Icons'
 
 const NAV = [
@@ -37,6 +38,7 @@ function Sync() {
   const { session } = useAuth()
   useCollectionSync(session?.user.id ?? null)
   useFolderSync(session?.user.id ?? null)
+  useExpenseSync(session?.user.id ?? null)
   useSocialSync(session?.user.id ?? null)
   useChatSync(session?.user.id ?? null)
   return <UsernameGate />

@@ -15,6 +15,7 @@ import { FolderPicker } from '../components/FolderPicker'
 import { SetProgress } from '../components/SetProgress'
 import { FolderList } from '../components/FolderList'
 import { IconBack } from '../components/Icons'
+import { Expenses } from '../components/Expenses'
 
 type Filter = 'alle' | Status | 'graded' | 'estimate' | 'lohnt'
 
@@ -65,7 +66,7 @@ export function Collection() {
   }
   // Reiter Karten · Sets · Ordner, bzw. ein einzelner Ordner (#/sammlung/ordner/<id>)
   const [params, setParams] = useSearchParams()
-  const ansicht = (params.get('ansicht') ?? 'karten') as 'karten' | 'sets' | 'ordner'
+  const ansicht = (params.get('ansicht') ?? 'karten') as 'karten' | 'sets' | 'ordner' | 'ausgaben'
   const { folderId } = useParams()
   const navigate = useNavigate()
   const { folders, links, missing: foldersMissing } = useFolders()
@@ -198,6 +199,7 @@ export function Collection() {
               ['karten', 'Karten'],
               ['sets', 'Sets'],
               ['ordner', `Ordner${folders.length ? ` (${folders.length})` : ''}`],
+              ['ausgaben', 'Ausgaben'],
             ] as const
           ).map(([k, label]) => (
             <button key={k} role="tab" aria-selected={ansicht === k} className={ansicht === k ? 'on' : ''} onClick={() => setParams(k === 'karten' ? {} : { ansicht: k }, { replace: true })}>
@@ -208,6 +210,7 @@ export function Collection() {
       )}
 
       {!folderId && ansicht === 'sets' && <SetProgress />}
+      {!folderId && ansicht === 'ausgaben' && <Expenses value={value} />}
       {!folderId && ansicht === 'ordner' && (
         <FolderList value={(i) => (value(i) ?? 0) * i.quantity} cards={cards} missing={foldersMissing} />
       )}
