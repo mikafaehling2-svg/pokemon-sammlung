@@ -1,5 +1,5 @@
 {
- "releases_upd": "2026-12-21",
+ "releases_upd": "2026-12-22",
  "offers_upd": "2026-12-22",
  "releases": [
   {
@@ -7,70 +7,77 @@
    "name": "Preispack Serie 10",
    "type": "Preispack",
    "note": "Nur bei Turnieren und Events, nicht im Handel.",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-preispack-serie-10-boosterpacks-angekuendigt/"
   },
   {
    "date": "2027-01-15",
    "name": "Pokémon-Kollektion: Valentinstag",
    "type": "Kollektion",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "20 Mini-Booster mit je 3 Karten, 5 Stickerbögen, Box als Briefkasten nutzbar.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-valentines-box-offiziell-enthuellt/"
+  },
+  {
+   "date": "2027-01-23",
+   "name": "Flinke Fäuste Build & Battle-Box",
+   "type": "Build & Battle-Box",
+   "note": "4 Booster, 40-Karten-Deck und Promokarte. Vorab nur bei ausgewählten Fachhändlern.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-flinke-faeuste-kaufen-alle-boxen-und-kollektionen/"
   },
   {
    "date": "2027-01-29",
    "name": "Pokémon Day 2027 Kollektion",
    "type": "Kollektion",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "3 Booster, Pikachu-Promokarte mit Stempel und Münze. Bisher nur englische Bilder gezeigt.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-day-2027-collection-enthuellt/"
   },
   {
    "date": "2027-01-29",
    "name": "Mini-Tin-Box: Wonderful Waters",
    "type": "Mini-Tin",
-   "note": "5 Motive. Deutscher Name und Termin noch nicht sicher.",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "5 Motive, je 2 Booster. Deutscher Name noch nicht bekannt.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-wonderful-waters-mini-tin-box-enthuellt/"
   },
   {
    "date": "2027-02-06",
    "name": "Flinke Fäuste",
    "type": "Erweiterung",
-   "note": "Neue Erweiterung der Mega-Serie: Displays, Top-Trainer-Boxen, Booster.",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "Neue Erweiterung der Mega-Serie mit über 110 Karten: Displays (18 oder 36 Booster), Top-Trainer-Box, Booster-Bundle, Blister.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-flinke-faeuste-kaufen-alle-boxen-und-kollektionen/"
   },
   {
    "date": "2027-02-12",
    "name": "Tin-Box: Heroischer Ansturm",
    "type": "Tin",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "3 Motive (Mega-Rayquaza-ex, Pikachu-ex, Evoli-ex), je 4 Booster und Promokarte. Ein Händler nennt den 13.02.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-heroic-charge-tin-box-erscheint-im-februar-2027/"
   },
   {
    "date": "2027-02-12",
    "name": "Premium-Turnierkollektion: Mega-Rayquaza-ex",
    "type": "Kollektion",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "8 Booster, Promokarte und Zubehör.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-premium-turnierkollektion-mit-mega-rayquaza-ex-angekuendigt/"
   },
   {
    "date": "2027-03-06",
    "name": "Premium-Kollektion: Mega-Lucario Z-ex",
    "type": "Kollektion",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "8 Booster, Promokarte, 3D-Karte und Sticker.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-lucario-z-ex-premium-kollektion-enthuellt/"
   },
   {
    "date": "2027-03-06",
    "name": "Stapel-Tin-Box 2027",
    "type": "Tin",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "Mega-Pokémon-Motive, je 3 Booster und 2 Stickerbögen.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-stapel-tin-box-2027-erscheint-im-maerz/"
   },
   {
    "date": "2027-03-06",
-   "name": "2-Pack-Blister mit Grandiras",
+   "name": "Aufgewerteter 2-Pack-Blister mit Grandiras",
    "type": "Blister",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
-  },
-  {
-   "date": "2027-05-21",
-   "name": "Neue Serie „Pokémon ex Star“",
-   "type": "Serie",
-   "note": "Start einer neuen Serie, Produkte noch nicht bekannt.",
-   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-sammelkartenspiel-release-kalender-2027/"
+   "note": "Je 1 Booster Delta-Herrschaft und Flinke Fäuste, 3 Promokarten und Münze. Bisher nur englische Version gezeigt.",
+   "source": "https://pokezentrum.de/pokemon-karten-news/pokemon-aufgewerteter-2-pack-blister-mit-grandiras-enthuellt/"
   }
  ],
  "products": [
