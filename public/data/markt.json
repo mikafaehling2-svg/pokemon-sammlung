@@ -1,6 +1,6 @@
 {
  "releases_upd": "2026-12-22",
- "offers_upd": "2026-12-23",
+ "offers_upd": "2026-12-24",
  "releases": [
   {
    "date": "2027-01-01",
@@ -100,7 +100,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-delta-herrschaft-display",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "shop": "Gate to the Games",
@@ -108,7 +108,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-delta-herrschaft-display",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "shop": "Comic Planet",
@@ -116,7 +116,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/comic-planet-pokemon-delta-herrschaft-display",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "shop": "Geo.Store",
@@ -124,7 +124,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/geo-store-pokemon-delta-herrschaft-display",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    ],
    "prev_best": 181.98,
@@ -275,7 +275,7 @@
      "checked": "2026-12-23"
     }
    ],
-   "prev_best": 206.98
+   "prev_best": 188.98
   },
   {
    "product": "Optimale Ordnung Display (36 Booster)",
@@ -368,7 +368,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/trader-online-pokemon-delta-herrschaft-top-trainer-box",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "shop": "Comic Planet",
@@ -376,7 +376,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/comic-planet-pokemon-delta-herrschaft-top-trainer-box",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    ],
    "prev_best": 86.39,
@@ -459,6 +459,14 @@
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-fatale-flammen-top-trainer-box",
      "source": "Booster Charts",
      "checked": "2026-12-23"
+    },
+    {
+     "shop": "Drachenheld",
+     "price": 149.99,
+     "ship": "inkl",
+     "url": "https://boostercharts.com/go/drachenheld-pokemon-fatale-flammen-top-trainer-box",
+     "source": "Booster Charts",
+     "checked": "2026-12-23"
     }
    ],
    "prev_best": 143.69
@@ -506,7 +514,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-top-trainer-box",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Drachenheld",
@@ -514,7 +522,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/drachenheld-pokemon-erhabene-helden-top-trainer-box",
      "source": "Booster Charts",
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 183.74
@@ -554,7 +562,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/house-of-cards-and-games-pokemon-dunkelnacht-booster-bundle",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Gate to the Games",
@@ -562,7 +570,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-dunkelnacht-booster-bundle",
      "source": "Booster Charts",
-     "checked": "2026-12-21"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 45.48
@@ -677,7 +685,7 @@
      "checked": "2026-12-22"
     }
    ],
-   "prev_best": 10.98
+   "prev_best": 8.09
   },
   {
    "product": "Erhabene Helden Deluxe-Pin-Kollektion Erste Partner (5 Booster)",
@@ -690,7 +698,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-deluxe-pin-kollektion",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Drachenheld",
@@ -698,7 +706,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/drachenheld-pokemon-erhabene-helden-deluxe-pin-kollektion",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Comic Planet",
@@ -706,7 +714,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/comic-planet-pokemon-erhabene-helden-deluxe-pin-kollektion",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Balucards",
@@ -714,7 +722,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/balucards-pokemon-erhabene-helden-deluxe-pin-kollektion",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 92.88
@@ -730,7 +738,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-premium-poster-kollektion-lucario",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Balucards",
@@ -738,7 +746,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/balucards-pokemon-erhabene-helden-premium-poster-kollektion-lucario",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Comic Planet",
@@ -746,7 +754,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/comic-planet-pokemon-erhabene-helden-premium-poster-kollektion-lucario",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 162.88
@@ -762,7 +770,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-premium-poster-kollektion-guardevoir",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Balucards",
@@ -770,7 +778,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/balucards-pokemon-erhabene-helden-premium-poster-kollektion-guardevoir",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     },
     {
      "shop": "Comic Planet",
@@ -778,7 +786,7 @@
      "ship": "zzgl",
      "url": "https://boostercharts.com/go/comic-planet-pokemon-erhabene-helden-premium-poster-kollektion-guardevoir",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 182.88
@@ -794,7 +802,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-tech-sticker-kollektion-glumanda",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 50.88
@@ -810,7 +818,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-tech-sticker-kollektion-nebulak",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 52.88
@@ -826,7 +834,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-mega-impergator-ex-kollektion",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 67.79
@@ -842,7 +850,7 @@
      "ship": "inkl",
      "url": "https://boostercharts.com/go/gate-to-the-games-pokemon-erhabene-helden-mega-meganie-ex-kollektion",
      "source": "Booster Charts",
-     "checked": "2026-12-23"
+     "checked": "2026-12-24"
     }
    ],
    "prev_best": 67.79
