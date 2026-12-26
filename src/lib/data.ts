@@ -49,6 +49,23 @@ function load<T>(path: string): Promise<T> {
 
 export const getSets = () => load<SetInfo[]>('sets.json')
 /** Varianten je Karte: Buchstaben n (normal), r (reverse), h (holo), f (1. Edition) */
+export type Product = {
+  name: string
+  type: string
+  date: string | null
+  boosters: number
+  contents: string
+  /** Promokarten (Katalog-IDs), z. B. mep-101 */
+  promos: string[]
+  /** besondere Karten aus dem Set selbst, z. B. Evoli im Blister */
+  cards?: string[]
+  img?: string
+  imgNote?: string
+  src?: string
+}
+export type ProductData = { upd: string; credit: string; sets: Record<string, Product[]> }
+export const getProducts = () => load<ProductData>('produkte.json').catch(() => ({ upd: '', credit: '', sets: {} }) as ProductData)
+
 export const getVariants = () => load<Record<string, string>>('variants.json').catch(() => ({}) as Record<string, string>)
 export const getSetCards = (setId: string) => load<Card[]>(`cards/${encodeURIComponent(setId)}.json`)
 export const getSearchIndex = () => load<SearchEntry[]>('search.json')

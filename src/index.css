@@ -2366,3 +2366,72 @@ a.exp-set-name:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ---------- Katalog-Set: Produkte ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 10px 0 20px;
+}
+.product {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.product-img {
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.product-img.none {
+  background: var(--panel-2);
+  color: var(--muted);
+  font-weight: 700;
+}
+.product-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.product-body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.product-body p {
+  margin: 0;
+}
+.product-type {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+}
+.product-promos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.product-promo {
+  width: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.2;
+}
+.product-promo:hover .card-img {
+  outline: 2px solid var(--accent);
+}

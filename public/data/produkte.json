@@ -1,0 +1,216 @@
+{
+ "upd": "2026-12-27",
+ "credit": "Bilder und Angaben: pokezentrum.de",
+ "sets": {
+  "30th": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2026-09-16",
+    "boosters": 1,
+    "contents": "5 holografische Karten, 1 holografische Basis-Energie, Code-Karte, garantiert eine Pikachu-Karte",
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Set-Erweiterung-Booster-Pack-TCG-2026-Deutsch.jpg",
+    "promos": [],
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2026-09-16",
+    "boosters": 9,
+    "contents": "9 Booster, 65 Kartenhüllen, 16 holografische Energiekarten, Würfel, Münzen, Sammelbox, Code-Karte",
+    "promos": [
+     "mep-101"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Top-Trianer-Box-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Pokémon Center Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": null,
+    "boosters": 11,
+    "contents": "Wie die Top-Trainer-Box, aber 2 Booster mehr und eine zweite Nidorina-Promo mit Pokémon-Center-Stempel. Nur im Pokémon-Center-Webshop.",
+    "promos": [
+     "mep-101"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Center-Elite-Trainer-Box-Englisch-TCG-Jubilaeum.jpg",
+    "imgNote": "Bild der englischen Version",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "2er-Pack-Blister",
+    "type": "Blister",
+    "date": "2026-09-16",
+    "boosters": 2,
+    "contents": "2 Booster, 1 Sammlermünze, holografische Evoli-Karte (116/128)",
+    "cards": [
+     "30th-116"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Blister-Evoli-Deutsch-TCG-Jubilaeum.jpg",
+    "promos": [],
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Knock-Out-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-09-16",
+    "boosters": 2,
+    "contents": "2 Booster, 1 Sammlermünze, holografische Evoli-Karte (116/128)",
+    "cards": [
+     "30th-116"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Knock-Out-Kollektion-Collection-Deutsch-TCG-Jubilaeum.jpg",
+    "promos": [],
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Poster-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-09-16",
+    "boosters": 3,
+    "contents": "3 Booster, doppelseitiges Poster (ca. 68 × 99 cm), 3 holografische Promos",
+    "promos": [
+     "mep-096",
+     "mep-097",
+     "mep-098"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Poster-Kollektion-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Pokémon-ex-Kollektion: Quajutsu-ex / Feelinara-ex",
+    "type": "Kollektion",
+    "date": "2026-09-16",
+    "boosters": 4,
+    "contents": "4 Booster, 1 überdimensionale Karte, 1 holografische Promo (je nach Box)",
+    "promos": [
+     "mep-099",
+     "mep-100"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Kollektion-Quajutsu-ex-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Tech-Sticker-Kollektion: Alola-Kokowei / Lucario",
+    "type": "Kollektion",
+    "date": "2026-09-16",
+    "boosters": 3,
+    "contents": "3 Booster, 1 Tech-Stickerbogen, 1 holografische Promo (je nach Box)",
+    "promos": [
+     "mep-094",
+     "mep-095"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Tech-Sticker-Kollektion-Alola-Kokowei-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Tin-Box: Feelinara-ex / Quajutsu-ex",
+    "type": "Tin",
+    "date": "2026-09-16",
+    "boosters": 4,
+    "contents": "4 Booster, 1 holografische Promo (je nach Tin)",
+    "promos": [
+     "mep-100",
+     "mep-099"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Tin-Box-Feelinara-ex-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2026-10-02",
+    "boosters": 6,
+    "contents": "6 Booster",
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Booster-Bundle-Deutsch-TCG-Jubilaeum.jpg",
+    "promos": [],
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Mini-Tin-Box",
+    "type": "Mini-Tin",
+    "date": "2026-10-02",
+    "boosters": 2,
+    "contents": "2 Booster, 1 Stickerbogen, 1 Illustrationskarte; 10 Motive (u. a. Psiana, Pikachu, Mew, Lapras, Mewtu)",
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Mini-Tin-Box-Psiana-Deutsch-TCG-Jubilaeum.jpg",
+    "promos": [],
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Kampfdeck: Psiana-ex / Nachtara-ex",
+    "type": "Kampfdeck",
+    "date": "2026-10-30",
+    "boosters": 0,
+    "contents": "60 holografische Karten, Deckbox, Spielunterlage, Münze, Schadensmarken, Strategieanleitung, Code-Karte. Promo: Victini (Psiana-ex-Deck) oder Zeraora (Nachtara-ex-Deck)",
+    "promos": [
+     "mep-102",
+     "mep-103"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Kampfdeck-Nachtara-ex-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Ultra-Premium-Kollektion: Tag",
+    "type": "Ultra-Premium-Kollektion",
+    "date": "2026-11-06",
+    "boosters": 30,
+    "contents": "29 Booster + 1 Booster „Klassische Sammlung“, 65 Kartenhüllen, Deckbox, Spielunterlage, 6 Würfel, Münze, Code-Karte",
+    "promos": [
+     "mep-107",
+     "mep-108"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Ultra-Premium-Kollektion-Psiana-ex-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Ultra-Premium-Kollektion: Nacht",
+    "type": "Ultra-Premium-Kollektion",
+    "date": "2026-11-06",
+    "boosters": 30,
+    "contents": "29 Booster + 1 Booster „Klassische Sammlung“, 65 Kartenhüllen, Deckbox, Spielunterlage, 6 Würfel, Münze, Code-Karte",
+    "promos": [
+     "mep-109",
+     "mep-110"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Ultra-Premium-Kollektion-Nachtara-ex-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Premium-Kollektion: Ditto",
+    "type": "Kollektion",
+    "date": "2026-11-06",
+    "boosters": 8,
+    "contents": "8 Booster, 1 Acryl-Kartendisplay, 1 holografische Promo, Code-Karte",
+    "promos": [
+     "mep-106"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Premium-Kollektion-Ditto-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Figuren-Kollektion: Mew / Mewtu",
+    "type": "Kollektion",
+    "date": "2026-11-06",
+    "boosters": 5,
+    "contents": "5 Booster, 1 Figur, 1 überdimensionale holografische Karte, 1 holografische Promo (je nach Box)",
+    "promos": [
+     "mep-105",
+     "mep-104"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Premium-Kollektion-Mew-Deutsch-TCG-Jubilaeum.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Ordner-Kollektion",
+    "type": "Kollektion",
+    "date": null,
+    "boosters": 5,
+    "contents": "1 Ordner (9 Fächer pro Seite), 5 Booster. Deutsches Datum noch unbekannt (englisch 04.12.2026).",
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-30-Jahre-30th-Celebration-Ordner-Kollektion-Collection-Box-Deutsch-TCG-2026.jpg",
+    "promos": [],
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
+   }
+  ]
+ }
+}

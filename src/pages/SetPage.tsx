@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { formatDate, getSet, getSetCards, norm, setLogoCandidates } from '../lib/data'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { formatDate, getProducts, getSet, getSetCards, norm, setLogoCandidates } from '../lib/data'
+import { promoIds, SetProducts, SetPromos } from '../components/SetProducts'
 import { useAsync } from '../lib/useAsync'
 import { CardGrid } from '../components/CardGrid'
 import { IconBack } from '../components/Icons'
@@ -12,6 +13,11 @@ export function SetPage() {
     return { set, cards }
   }, [setId])
   const [q, setQ] = useState('')
+  const { data: productData } = useAsync(getProducts, [])
+  const products = productData?.sets[setId] ?? []
+  const promos = promoIds(products)
+  const [params, setParams] = useSearchParams()
+  const reiter = (products.length ? (params.get('reiter') ?? 'karten') : 'karten') as 'karten' | 'produkte' | 'promos'
 
   const set = data?.set
   const nq = norm(q)
@@ -37,11 +43,32 @@ export function SetPage() {
           )}
         </div>
       </header>
+      {products.length > 0 && (
+        <div className="view-tabs" role="tablist">
+          {(
+            [
+              ['karten', 'Karten'],
+              ['produkte', `Produkte (${products.length})`],
+              ['promos', `Promos (${promos.length})`],
+            ] as const
+          ).map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={reiter === k} className={reiter === k ? 'on' : ''} onClick={() => setParams(k === 'karten' ? {} : { reiter: k }, { replace: true })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {reiter === 'produkte' && <SetProducts products={products} credit={productData?.credit ?? ''} />}
+      {reiter === 'promos' && <SetPromos products={products} />}
+      {reiter === 'karten' && (
+      <>
       <div className="filter-row">
         <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="In diesem Set suchen (Name oder Nummer)" />
         <span className="muted small">{cards.length} Karten</span>
       </div>
       {!data ? <div className="card-grid">{Array.from({ length: 18 }, (_, i) => <div key={i} className="card-tile skeleton" />)}</div> : <CardGrid cards={cards} />}
+      </>
+      )}
     </div>
   )
 }
