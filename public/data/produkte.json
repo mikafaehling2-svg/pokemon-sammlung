@@ -211,6 +211,704 @@
     "promos": [],
     "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-30-jahre-alle-boxen-und-kollektionen-enthuellt/"
    }
+  ],
+  "me01": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2025-09-26",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten aus der Erweiterung Mega-Entwicklung, darunter 3 holografische Karten und mindestens 1 seltene Sammelkarte. Die Illustrationen auf den Packs zeigen Mega-Lucario, Mega-Guardevoir, Mega-Bisaflor und Mega-Kangama.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Entwicklung-Evolution-Booster-Packs-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2025-09-26",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Mega-Entwicklung zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Entwicklung-Evolution-Booster-Display-Box-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/",
+    "amazon": "https://www.amazon.de/dp/B0FP2YJBMH"
+   },
+   {
+    "name": "Mini-Tin-Box",
+    "type": "Mini-Tin",
+    "date": "2025-09-26",
+    "boosters": 2,
+    "contents": "Ergänze deine Pokémon-Sammelkartenspiel-Sammlung und erhalte spaßige Sammlerstücke mit diesen sagenhaften Tin-Boxen! Die fünf unterschiedlichen Mini-Tin-Boxen bieten Illustrationen, die zu einem großen Bild kombiniert werden können. Jede Mini-Tin-Box enthält zwei Boosterpacks der neuesten Erweiterungen, einen Stickerbogen und eine Karte mit der Illustration der Mini-Tin-Box. Wähle deinen Favoriten oder schnapp sie dir alle!",
+    "promos": [],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2025-09-26",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Mega-Entwicklung; 1 holografische Vollbild-Promokarte mit Riolu oder Simsala; 65 Kartenhüllen mit Guardevoir oder Lucario; 45 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Mega-Entwicklung; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 2 Kunststoffmarken für Spezielle Zustände; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-009",
+     "mep-010"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Entwicklung-Produkt-Line-Up-Boxen-Kollektionen-Trainer-Box-enthuellt-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/",
+    "amazon": "https://www.amazon.de/dp/B0FP2YPNZ7"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2025-09-26",
+    "boosters": 3,
+    "contents": "Die Booster-Blister der neuen Erweiterung enthalten drei Boosterpacks und eine holografische Promokarte von Enton oder Entoron.",
+    "promos": [
+     "mep-007",
+     "mep-008"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Entwicklung-Booster-Blister-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/",
+    "amazon": "https://www.amazon.de/dp/B0FP2X9X32"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2025-09-26",
+    "boosters": 6,
+    "contents": "Mit 6 Boosterpacks ist das Boosterbundle aus Mega-Entwicklung ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Entwicklung-Booster-Bundle-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/",
+    "amazon": "https://www.amazon.de/dp/B0FP2ZC3B4"
+   },
+   {
+    "name": "Mega-Latias-ex Kollektion",
+    "type": "Kollektion",
+    "date": "2025-10-10",
+    "boosters": 4,
+    "contents": "1 holografische Vollbild-Promokarte mit Mega-Latias-ex; 1 überdimensionale Wackelbildkarte mit Mega-Latias-ex; 4 Boosterpacks des Pokémon-Sammelkartenspiels",
+    "promos": [
+     "mep-011"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Latias-ex-Kollektion-Box-Collection-kaufen-TCG-Sammelkartenspiel-2025-Deutsch-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/",
+    "amazon": "https://www.amazon.de/dp/B0FNRNSMJC"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2025-09-26",
+    "boosters": 4,
+    "contents": "Die Build & Battle Box ist bereits zwei Wochen vor dem offiziellen Erscheinungsdatum von Mega-Entwicklung bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Mega-Entwicklung sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Entwicklung-Evolution-Prerelease-Promo-Pokemon-Karten-2-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-mega-entwicklung-alle-boxen-und-kollektionen-enthuellt/"
+   }
+  ],
+  "me02": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2025-11-14",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten aus der Erweiterung Fatale Flammen, darunter 3 holografische Karten und mindestens 1 seltene Sammelkarte. Die Illustrationen auf den Packs zeigen Mega-Glurak, Mega-Gengar, Mega-Skaraborn und Mega-Schlapor.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Fatale-Flammen-Phantasmal-Flames-Booster-Packs-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2025-11-14",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Fatale Flammen zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Fatale-Flammen-Phantasmal-Flames-Booster-Display-Box-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0FTG26337"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2025-11-14",
+    "boosters": 6,
+    "contents": "Mit 6 Boosterpacks ist das Boosterbundle aus Fatale Flammen ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Fatale-Flammen-Phantasmal-Flames-Booster-Bundle-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0FTG1QY34"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2025-11-14",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Fatale Flammen; 1 holografische Vollbild-Promokarte mit Knarbon; 65 Kartenhüllen mit Mega-Glurak X; 45 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Fatale Flammen; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 2 Kunststoffmarken für Spezielle Zustände; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-022"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Fatale-Flammen-Phantasmal-Flames-Top-Trainer-Box-kaufen-Glurak-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0FTG22Q2H"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2025-11-14",
+    "boosters": 3,
+    "contents": "Die Booster-Blister der neuen Erweiterung enthalten drei Boosterpacks und eine holografische Promokarte von Sniebel oder Snibunna.",
+    "promos": [
+     "mep-020",
+     "mep-021"
+    ],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0FTG2ZMQ9"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2025-11-14",
+    "boosters": 4,
+    "contents": "Die Build & Battle Box ist bereits zwei Wochen vor dem offiziellen Erscheinungsdatum von Fatale Flammen bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Fatale Flammen sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Phantasmal-Flames-Build-Battle-Box-Englisch-446x600.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Mega-Glurak X Ultra-Premium-Kollektion",
+    "type": "Ultra-Premium-Kollektion",
+    "date": "2025-11-14",
+    "boosters": 0,
+    "contents": "1 holografische Promokarte mit Mega-Glurak X-ex; 1 holografische Promokarte mit Choreogel-ex; 65 Kartenhüllen mit Mega-Glurak X; 1 Spielmatte mit Mega-Glurak X; 1 Deckbox mit Mega-Glurak X; 1 Münze Mega-Glurak X; 6 Schadensmarken-Würfel; 18 Boosterpacks des Pokémon-Sammelkartenspiels; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-023",
+     "mep-024"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Glurak-X-Ultra-Premium-Kollektion-Collection-Box-kaufen-2025-TCG-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-fatale-flammen-kaufen-alle-boxen-und-kollektionen/"
+   }
+  ],
+  "me02.5": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2026-01-30",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten aus der Erweiterung Erhabene Helden, darunter 3 holografische Karten und mindestens 1 seltene Sammelkarte. Die Illustration auf den Packs zeigt Mega-Dragoran, Mega-Lucario, Terakristall-Pikachu, Mega-Glurak Y, Mewtu und Ho-Oh. Mit etwas Glück können Sammler sogar besondere God-Packs entdecken, die ausschließlich seltene Karten enthalten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-kaufen-Booster-Packs-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Tech-Sticker-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-01-30",
+    "boosters": 3,
+    "contents": "Die Tech-Sticker-Kollektionen enthalten drei Boosterpacks der Erweiterung Erhabene Helden, eine holografische Promokarte mit Glumanda oder Nebulak sowie einen Stickerbogen, um Laptops, Tablets und sonstigen Geräten eine persönliche Note zu verleihen.",
+    "promos": [
+     "mep-038"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-kaufen-Tech-Sticker-Kollektion-Collection-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0G4RS4LPZ"
+   },
+   {
+    "name": "Trainer-Blister",
+    "type": "Blister",
+    "date": "2026-01-30",
+    "boosters": 2,
+    "contents": "Gemeinsam mit Erhabene Helden erscheint ein neuartiger Trainer-Blister in zwei Varianten. Er enthält zwei Boosterpacks, eine Promokarte mit Aokis Koalelu oder Erikas Tangela sowie eine dazu passende Münze.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-Trainer-Blister-Kollektion-kaufen-neu-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/",
+    "cards": [
+     "me02.5-175",
+     "me02.5-007"
+    ],
+    "amazon": "https://www.amazon.de/dp/B0G7HZMYN1"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2026-01-30",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Mega-Entwicklung – Erhabene Helden; 1 holografische Vollbild-Promokarte mit Ns Zekrom; 65 Kartenhüllen; 40 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Mega-Entwicklung – Erhabene Helden; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 1 Kunststoffmünze; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 6 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-031"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-kaufen-Top-Trainer-Box-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Mini-Tin-Box",
+    "type": "Mini-Tin",
+    "date": "2026-01-30",
+    "boosters": 2,
+    "contents": "1 Stickerbogen; 1 Pokémon-Bildkarte, die das Design dieser Mini-Tin-Box zeigt – du kannst alle 5 sammeln und kombinieren; 2 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Erhabene Helden",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-kaufen-Mini-Tin-Box-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Premium-Poster-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-01-30",
+    "boosters": 10,
+    "contents": "1 holografische Promokarte mit Mega-Lucario-ex oder Mega-Guardevoir-ex; 1 doppelseitiges Poster (ca. 68 cm × 99 cm); 10 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Mega-Entwicklung – Erhabene Helden; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-032",
+     "mep-033"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-Premium-Poster-Kollektion-Collection-kaufen-neu-3-768x461.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Deluxe-Pin-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-01-30",
+    "boosters": 5,
+    "contents": "3 holografische Promokarten mit Endivie, Floink und Karnimani; 1 Deluxe-Pin mit Endivie, Floink und Karnimani; 5 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Mega-Entwicklung – Erhabene Helden",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Erste-Partner-Deluxe-Pin-Kollektion-Collection-Box-kaufen-neu-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/",
+    "cards": [
+     "me02.5-008",
+     "me02.5-029",
+     "me02.5-041"
+    ]
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2026-01-30",
+    "boosters": 6,
+    "contents": "Mit 6 Boosterpacks ist das Boosterbundle aus Erhabene Helden ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Erhabene-Helden-Ascended-Heroes-kaufen-Booster-Bundle-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Mega-ex-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-01-30",
+    "boosters": 4,
+    "contents": "1 holografische Promokarte mit Mega-Meganie-ex, Mega-Flambirex-ex oder Mega-Impergator-ex; 1 überdimensionale Promo-Wackelbildkarte mit Mega-Meganie-ex, Mega-Flambirex-ex oder Mega-Impergator-ex; 4 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Mega-Entwicklung – Erhabene Helden",
+    "promos": [
+     "mep-034",
+     "mep-035",
+     "mep-036"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Ascended-Heroes-Erhabene-Helden-Mega-ex-Box-Kollektion-kaufen-2026-neu-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0G7HKG4PR"
+   },
+   {
+    "name": "Tin-Box",
+    "type": "Tin",
+    "date": "2026-01-30",
+    "boosters": 4,
+    "contents": "1 holografische Promokarte mit Mega-Meganie-ex, Mega-Flambirex-ex oder Mega-Impergator-ex; 4 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Mega-Entwicklung – Erhabene Helden",
+    "promos": [
+     "mep-034",
+     "mep-035",
+     "mep-036"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Ascended-Heroes-Erhabene-Helden-Tin-Box-angekuendigt-enthuellt-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-erhabene-helden-kaufen-alle-boxen-und-kollektionen/"
+   }
+  ],
+  "me03": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2026-03-27",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten aus der Erweiterung Optimale Ordnung, darunter 3 holografische Karten und mindestens 1 seltene Sammelkarte. Die Illustrationen der Packs zeigen Mega-Zygarde, Mega-Starmie, Mega-Pixi und Mauzi.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Optimale-Ordnung-Perfect-Order-Booster-Packs-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2026-03-27",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Optimale Ordnung; 1 holografische Vollbild-Promokarte mit Balgoras; 65 Kartenhüllen; 40 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Optimale Ordnung; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 1 Münze aus Plastik; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-070"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Optimale-Ordnung-Perfect-Order-Top-Trainer-Box-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GGJ2PCPN"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2026-03-27",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Optimale Ordnung zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Optimale-Ordnung-Perfect-Order-Booster-Display-Box-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GGJBGWD1"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2026-03-27",
+    "boosters": 6,
+    "contents": "Mit 6 Boosterpacks ist das Boosterbundle aus Optimale Ordnung ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Optimale-Ordnung-Perfect-Order-Booster-Bundle-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GGJ6D8RQ"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2026-03-27",
+    "boosters": 3,
+    "contents": "Der Booster-Blister der neuen Erweiterung enthält drei Boosterpacks sowie eine holografische Promokarte von Endivie.",
+    "promos": [
+     "mep-069"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Optimale-Ordnung-Perfect-Order-Booster-Blister-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GGJ7QDMJ"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2026-03-14",
+    "boosters": 4,
+    "contents": "Die Build & Battle Box ist bereits am 14. März 2026 – zwei Wochen vor dem offiziellen Erscheinungsdatum von Optimale Ordnung – bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Optimale Ordnung sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten. Die Promokarten wurden bislang noch nicht vorgestellt.",
+    "promos": [],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Mega-Zygarde-ex Premium-Kollektion",
+    "type": "Kollektion",
+    "date": "2026-05-22",
+    "boosters": 8,
+    "contents": "Passend zur neuen Erweiterung erscheint am 22. Mai 2026 eine besondere Premium-Kollektion, die Mega-Zygarde-ex ins Rampenlicht rückt. Sie enthält eine exklusive holografische Promokarte mit Mega-Zygarde-ex, eine übergroße Wackelbildkarte zum Ausstellen, einen wiederverwendbaren Sticker sowie acht Boosterpacks des Pokémon-Sammelkartenspiels.",
+    "promos": [
+     "mep-071"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Zygarde-ex-Premium-Collection-Kollektion-Box-TCG-enthuellt-vorgestellt-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-optimale-ordnung-kaufen-alle-boxen-und-kollektionen/"
+   }
+  ],
+  "me04": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2026-05-22",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten der Erweiterung Wachsendes Chaos, darunter 3 holografische Karten und mindestens 1 seltene Sammelkarte. Die Illustrationen der Packs zeigen Mega-Quajutsu, Mega-Floette, Mega-Pyroleo und Mega-Tandrak.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Wachsendes-Chaos-Rising-Booster-Packs-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-wachsendes-chaos-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2026-05-22",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Wachsendes Chaos zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Wachsendes-Chaos-Rising-Booster-Display-Box-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-wachsendes-chaos-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GSWTS4HK"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2026-05-22",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Wachsendes Chaos; 1 holografische Vollbild-Promokarte mit Fynx; 65 Kartenhüllen; 40 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Wachsendes Chaos; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 1 Münze aus Plastik; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-080"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Wachsendes-Chaos-Rising-Top-Elite-Trainer-Box-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-wachsendes-chaos-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GSWW3VTB"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2026-05-22",
+    "boosters": 6,
+    "contents": "Mit 6 Boosterpacks ist das Boosterbundle aus Wachsendes Chaos ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Wachsendes-Chaos-Rising-Booster-Bundle-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-wachsendes-chaos-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GSWLRPTH"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2026-05-22",
+    "boosters": 3,
+    "contents": "Der Booster-Blister der neuen Erweiterung enthält drei Boosterpacks sowie eine exklusive holografische Promokarte von Glutexo.",
+    "promos": [
+     "mep-079"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Wachsendes-Chaos-Rising-Booster-Blister-kaufen-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-wachsendes-chaos-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GSWW4NWN"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2026-05-09",
+    "boosters": 4,
+    "contents": "Die Build & Battle Box ist bereits am 9. Mai 2026 – zwei Wochen vor dem offiziellen Erscheinungsdatum von Wachsendes Chaos – bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Wachsendes Chaos sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten.",
+    "promos": [
+     "mep-074",
+     "mep-075",
+     "mep-076",
+     "mep-077"
+    ],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-wachsendes-chaos-kaufen-alle-boxen-und-kollektionen/"
+   }
+  ],
+  "me05": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2026-07-17",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten aus der Erweiterung Dunkelnacht, darunter drei holografische Karten und mindestens eine seltene Sammelkarte. Die Illustrationen der Packs zeigen Mega-Darkrai, Mega-Zeraora, Mega-Stalobor und Mega-Skelabra.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Dunkelnacht-Pitch-Black-Booster-Packs-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2026-07-17",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Dunkelnacht; 1 holografische Vollbild-Promokarte mit Zarude; 65 Kartenhüllen; 40 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Dunkelnacht; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 1 Münze aus Plastik; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-088"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Dunkelnacht-Set-Erweiterung-Mega-Entwicklung-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GZKYYQ16"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2026-07-17",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Dunkelnacht zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Dunkelnacht-Pitch-Black-Booster-Display-Box-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2026-07-17",
+    "boosters": 6,
+    "contents": "Mit sechs Boosterpacks ist das Boosterbundle aus Dunkelnacht ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Dunkelnacht-Pitch-Black-Booster-Bundle-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2026-07-17",
+    "boosters": 3,
+    "contents": "Der Booster-Blister der neuen Erweiterung enthält drei Boosterpacks sowie eine holografische Promokarte von Bithora. Es handelt sich um einen alternativen Nachdruck aus der Erweiterung Optimale Ordnung mit einer exklusiven Illustration.",
+    "promos": [
+     "mep-087"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Dunkelnacht-Pitch-Black-Booster-Blister-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2026-07-04",
+    "boosters": 4,
+    "contents": "Die Build & Battle-Box ist bereits am 4. Juli 2026 – zwei Wochen vor dem offiziellen Erscheinungsdatum von Dunkelnacht – bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Dunkelnacht sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten.",
+    "promos": [
+     "mep-082",
+     "mep-083",
+     "mep-084",
+     "mep-085"
+    ],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Tin-Box: Mega-Kräfte",
+    "type": "Tin",
+    "date": "2026-08-28",
+    "boosters": 4,
+    "contents": "Passend zur Erweiterung wird am 28. August 2026 eine neue Tin-Box veröffentlicht, die Mega-Darkrai ins Rampenlicht rückt. Sie eine exklusive holografische Promokarte mit Mega-Darkrai-ex und vier Boosterpacks aus den aktuellen Erweiterungen des Pokémon-Sammelkartenspiels.",
+    "promos": [
+     "mep-090"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Mega-Forces-Tin-Box-Mega-Dragonite-Zeraora-Darkrai-ex-TCG-Sammelkartenspiel-Englisch-2026-2-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-dunkelnacht-kaufen-alle-boxen-und-kollektionen/",
+    "amazon": "https://www.amazon.de/dp/B0GZL4H3Q2"
+   }
+  ],
+  "me06": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2026-11-06",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält zehn zufällig ausgewählte Pokémon-Karten aus der Erweiterung Delta-Herrschaft, darunter drei holografische Karten und mindestens eine seltene Sammelkarte. Die Illustrationen der Packs zeigen Mega-Rayquaza, Mega-Golgantes, Mega-Tectass und Mega-Calamanero.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Delta-Herrschaft-Reign-Booster-Packs-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2026-11-06",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Delta-Herrschaft; 1 holografische Vollbild-Promokarte mit Kyogre; 65 Kartenhüllen; 40 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Delta-Herrschaft; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 1 Münze aus Plastik; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "mep-117"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Delta-Herrschaft-Reign-Top-Elite-Trainer-Box-kaufen-Mega-Rayquaza-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2026-11-06",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Delta-Herrschaft zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Delta-Herrschaft-Reign-Booster-Box-Display-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2026-11-06",
+    "boosters": 6,
+    "contents": "Mit sechs Boosterpacks ist das Boosterbundle aus Delta-Herrschaft ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Delta-Herrschaft-Reign-Booster-Bundle-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2026-11-06",
+    "boosters": 3,
+    "contents": "Der Booster-Blister der neuen Erweiterung enthält drei Boosterpacks sowie eine holografische Promokarte von Jurob. Es handelt sich um einen alternativen Nachdruck aus der Erweiterung Optimale Ordnung mit einer exklusiven Illustration.",
+    "promos": [
+     "mep-116"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Delta-Herrschaft-Reign-Booster-Blister-kaufen-TCG-Sammelkartenspiel-2026-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2026-10-24",
+    "boosters": 4,
+    "contents": "Die Build & Battle-Box ist bereits seit dem 24. Oktober 2026 bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Delta-Herrschaft sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten.",
+    "promos": [],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   },
+   {
+    "name": "Premium-Turnierkollektion: Mega-Rayquaza-ex",
+    "type": "Kollektion",
+    "date": "2027-02-12",
+    "boosters": 8,
+    "contents": "Passend zur neuen Erweiterung erscheint zudem am 12. Februar 2027 eine Premium-Turnierkollektion, die Mega-Rayquaza-ex in den Mittelpunkt rückt. Trainer dürfen sich auf eine exklusive Full-Art-Promokarte, hilfreiche Unterstützerkarten, nützliches Zubehör und acht Boosterpacks freuen.",
+    "promos": [
+     "mep-118"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Delta-Herrschaft-Reign-kaufen-Produktuebersicht-Booster-Boxen-Kollektionen-TCG-Sammelkartenspiel-2026-neu-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-delta-herrschaft-kaufen-alle-boxen-und-kollektionen/"
+   }
+  ],
+  "sv10": [
+   {
+    "name": "Booster-Pack",
+    "type": "Booster",
+    "date": "2025-05-30",
+    "boosters": 1,
+    "contents": "Jedes Boosterpack enthält 10 zufällig ausgewählte Pokémon-Karten aus der Erweiterung Ewige Rivalen, darunter 3 holografische Karten und mindestens 1 seltene Sammelkarte. Die Illustrationen auf den Packs zeigen Giovanni & Mewtu, Klarin & Ho-Oh, Cynthia & Knackrack sowie zahlreiche Pokémon und Mitglieder von Team Rocket.",
+    "promos": [],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-ewige-rivalen-kaufen-alle-produkte-in-der-uebersicht/"
+   },
+   {
+    "name": "Top-Trainer-Box",
+    "type": "Top-Trainer-Box",
+    "date": "2025-05-30",
+    "boosters": 9,
+    "contents": "9 Boosterpacks der Pokémon-Sammelkartenspiel-Erweiterung Karmesin & Purpur – Ewige Rivalen; 1 holografische Vollbild-Promokarte mit Team Rockets Woingenau; 65 Kartenhüllen mit Giovanni und Mewtu; 45 Energiekarten des Pokémon-Sammelkartenspiels; 1 Spielanleitung für die Erweiterung Karmesin & Purpur – Ewige Rivalen; 6 Schadensmarken-Würfel; 1 bei Wettbewerben zulässigen Münzwurf-Würfel; 2 Kunststoffmarken für Spezielle Zustände; 1 Sammelbox zum Aufbewahren sämtlicher Artikel mit 4 Trennstegen zum Organisieren; 1 Code-Karte für Pokémon-Sammelkartenspiel-Live",
+    "promos": [
+     "svp-203"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Karmesin-Purpur-10-Ewige-Rivalen-Set-Erweiterung-enthuellt-vorgestellt-2025-TCG-Sammelkartenspiel-1-768x576.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-ewige-rivalen-kaufen-alle-produkte-in-der-uebersicht/",
+    "amazon": "https://www.amazon.de/dp/B0F4KCJYLC"
+   },
+   {
+    "name": "Booster-Blister",
+    "type": "Blister",
+    "date": "2025-05-30",
+    "boosters": 3,
+    "contents": "Die Booster-Blister der neuen Erweiterung enthalten drei Boosterpacks und eine holografische Promokarte von Kagama oder Zebritz.",
+    "promos": [
+     "svp-201"
+    ],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Ewige-Rivalen-Destined-Rivals-Booster-3-Pack-Blister-kaufen-Produktuebersicht-768x640.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-ewige-rivalen-kaufen-alle-produkte-in-der-uebersicht/",
+    "amazon": "https://www.amazon.de/dp/B0F4K7WJ4S"
+   },
+   {
+    "name": "Booster-Display",
+    "type": "Display",
+    "date": "2025-05-30",
+    "boosters": 0,
+    "contents": "Das Booster-Display mit 18 oder 36 Packs eignet sich hervorragend, um die eigene Kartensammlung mit zahlreichen begehrten Sammelkarten aus Ewige Rivalen zu erweitern.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Ewige-Rivalen-Destined-Rivals-Booster-Display-Box-kaufen-Produktuebersicht-768x640.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-ewige-rivalen-kaufen-alle-produkte-in-der-uebersicht/",
+    "amazon": "https://www.amazon.de/dp/B0F677GG6G"
+   },
+   {
+    "name": "Boosterbundle",
+    "type": "Boosterbundle",
+    "date": "2025-05-30",
+    "boosters": 6,
+    "contents": "Mit 6 Boosterpacks ist das Boosterbundle aus Ewige Rivalen ideal für alle Trainer, egal ob neu oder erfahren, die in die neue Erweiterung einsteigen möchten.",
+    "promos": [],
+    "img": "https://pokezentrum.de/wp-content/uploads/Pokemon-Ewige-Rivalen-Destined-Rivals-Booster-Bundle-kaufen-Produktuebersicht-768x640.jpg",
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-ewige-rivalen-kaufen-alle-produkte-in-der-uebersicht/",
+    "amazon": "https://www.amazon.de/dp/B0F8BMZQXX"
+   },
+   {
+    "name": "Build & Battle-Box",
+    "type": "Build & Battle-Box",
+    "date": "2025-05-30",
+    "boosters": 4,
+    "contents": "Die Build & Battle Box ist bereits zwei Wochen vor dem offiziellen Erscheinungsdatum von Ewige Rivalen bei ausgewählten Fachhändlern erhältlich. Fans haben so die Möglichkeit, spannende Matches zu bestreiten und die neueste Erweiterung schon vor der offiziellen Veröffentlichung zu erleben. In jeder Build & Battle Box findest du vier Boosterpacks aus Karmesin & Purpur – Ewige Rivalen sowie ein spielbereites 40-Karten-Deck mit Schlüsselkarten aus neuen und früheren Erweiterungen. Zusätzlich enthält jede Box eine von vier einzigartigen holografischen Promokarten, die dein Prerelease-Deck aufwerten.",
+    "promos": [],
+    "img": null,
+    "src": "https://pokezentrum.de/pokemon-karten-news/pokemon-ewige-rivalen-kaufen-alle-produkte-in-der-uebersicht/"
+   }
   ]
  }
 }

@@ -62,6 +62,10 @@ export type Product = {
   img?: string
   imgNote?: string
   src?: string
+  /** unverbindliche Preisempfehlung in Euro, nur wenn eine Quelle sie nennt */
+  uvp?: number
+  /** Amazon-Produktseite (ohne Partner-Kennung); dort ggf. „Einladung anfordern“ */
+  amazon?: string
 }
 export type ProductData = { upd: string; credit: string; sets: Record<string, Product[]> }
 export const getProducts = () => load<ProductData>('produkte.json').catch(() => ({ upd: '', credit: '', sets: {} }) as ProductData)

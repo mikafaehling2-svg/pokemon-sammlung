@@ -2435,3 +2435,19 @@ a.exp-set-name:hover {
 .product-promo:hover .card-img {
   outline: 2px solid var(--accent);
 }
+.product-uvp {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.product-promo.unknown {
+  width: auto;
+  color: var(--muted);
+  align-self: center;
+}

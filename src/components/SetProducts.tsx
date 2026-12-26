@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCollection } from '../lib/collection'
-import { formatDate, getCardsByIds, type Card, type Product } from '../lib/data'
+import { euro, formatDate, getCardsByIds, type Card, type Product } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import { CardImage } from './CardImage'
 
@@ -24,8 +24,8 @@ function ProductImage({ p }: { p: Product }) {
 export function SetProducts({ products, credit }: { products: Product[]; credit: string }) {
   const ids = [...new Set(products.flatMap((p) => [...p.promos, ...(p.cards ?? [])]))]
   const { data: cards } = useAsync(() => getCardsByIds(ids), [ids.join(',')])
-  const withBoosters = products.filter((p) => p.boosters > 0)
-  const others = products.filter((p) => p.boosters === 0)
+  const withBoosters = products.filter((p) => p.type !== 'Kampfdeck')
+  const others = products.filter((p) => p.type === 'Kampfdeck')
   const list = (ps: Product[]) => (
     <div className="product-grid">
       {ps.map((p) => {
@@ -40,12 +40,19 @@ export function SetProducts({ products, credit }: { products: Product[]; credit:
                 {p.date ? `Erschienen ${formatDate(p.date)}` : 'Datum (deutsch) noch offen'}
                 {p.boosters > 0 ? ` · ${p.boosters} ${p.boosters === 1 ? 'Booster' : 'Booster'}` : ''}
               </p>
+              {p.uvp != null && <p className="product-uvp">UVP {euro(p.uvp)}</p>}
               <p className="small">{p.contents}</p>
               {p.imgNote && <p className="muted small">{p.imgNote}</p>}
               {extra.length > 0 && (
                 <div className="product-promos">
                   {extra.map((id) => {
                     const c = cards?.get(id)
+                    if (cards && !c)
+                      return (
+                        <span key={id} className="product-promo unknown small" title="Noch nicht im Katalog">
+                          {id.toUpperCase().replace('-', ' ')} (noch nicht im Katalog)
+                        </span>
+                      )
                     return (
                       <Link key={id} to={`/karte/${encodeURIComponent(id)}`} className="product-promo" title={c?.card.name}>
                         {c ? <CardImage card={c.card} /> : <span className="card-tile skeleton" />}
@@ -53,6 +60,14 @@ export function SetProducts({ products, credit }: { products: Product[]; credit:
                       </Link>
                     )
                   })}
+                </div>
+              )}
+              {p.amazon && (
+                <div className="product-links">
+                  <a className="btn small" href={p.amazon} target="_blank" rel="noopener noreferrer">
+                    Bei Amazon
+                  </a>
+                  <span className="muted small">oft nur auf Einladung: dort „Einladung anfordern“</span>
                 </div>
               )}
             </div>
@@ -64,12 +79,12 @@ export function SetProducts({ products, credit }: { products: Product[]; credit:
   return (
     <>
       <p className="muted small">
-        {withBoosters.length} Produkte mit Boostern{others.length ? `, ${others.length} ohne Booster` : ''}. {credit}
+        {products.length} Produkte. {credit}
       </p>
       {list(withBoosters)}
       {others.length > 0 && (
         <>
-          <h2 className="exp-h">Ohne Booster</h2>
+          <h2 className="exp-h">Kampfdecks (ohne Booster)</h2>
           {list(others)}
         </>
       )}
@@ -93,6 +108,7 @@ export function SetPromos({ products }: { products: Product[] }) {
       <div className="card-grid">
         {ids.map((id) => {
           const c = cards?.get(id)
+          if (cards && !c) return null
           const card: Card = c?.card ?? { id, n: id.split('-').pop() ?? '', name: id }
           return (
             <Link key={id} to={`/karte/${encodeURIComponent(id)}`} className={`card-tile ${items.length && !have.has(id) ? 'missing' : ''}`}>
