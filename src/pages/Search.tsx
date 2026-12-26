@@ -5,6 +5,9 @@ import { useAsync } from '../lib/useAsync'
 import { CardGrid } from '../components/CardGrid'
 import { IconCamera, IconSearch } from '../components/Icons'
 import { Scanner } from '../components/Scanner'
+import { BulkAddDialog, PickGrid, undoAdd, type Pick } from '../components/SearchPick'
+import { useAuth } from '../lib/auth'
+import type { CollectionItem } from '../lib/collection'
 
 const MAX = 150
 
@@ -52,6 +55,7 @@ export function Search() {
   const [params, setParams] = useSearchParams()
   const [q, setQ] = useState(params.get('q') ?? '')
   const [scan, setScan] = useState(params.get('scan') === '1')
+  const { session } = useAuth()
   const { data } = useAsync(async () => {
     const [index, sets] = await Promise.all([getSearchIndex(), getSets()])
     return { index, sets, setById: new Map(sets.map((s) => [s.id, s])) }
@@ -93,12 +97,18 @@ export function Search() {
           {results.length === 0 ? 'Keine Karte gefunden.' : `${results.length.toLocaleString('de-DE')} Treffer${results.length > MAX ? `, die ersten ${MAX} werden gezeigt` : ''}`}
         </p>
       )}
-      {data && <SearchResults cards={shown} setById={data.setById} />}
+      {data && <SearchResults cards={shown} setById={data.setById} canPick={!!session} />}
     </div>
   )
 }
 
-function SearchResults({ cards, setById }: { cards: Card[]; setById: Map<string, SetInfo> }) {
+function SearchResults({ cards, setById, canPick }: { cards: Card[]; setById: Map<string, SetInfo>; canPick: boolean }) {
+  // Mehrfachauswahl: mehrere Treffer auf einmal in die Sammlung
+  const [picking, setPicking] = useState(false)
+  const [picks, setPicks] = useState<Map<string, Pick>>(new Map())
+  const [dialog, setDialog] = useState(false)
+  const [toast, setToast] = useState<CollectionItem[] | null>(null)
+  const [known, setKnown] = useState<Map<string, Card>>(new Map())
   // Bildpfade stehen nicht im Suchindex; sie kommen aus den (gecachten) Set-Dateien der Treffer.
   const setIds = useMemo(() => [...new Set(cards.map((c) => c.id.slice(0, c.id.lastIndexOf('-'))))], [cards])
   const { data: imgs } = useAsync(async () => {
@@ -110,19 +120,90 @@ function SearchResults({ cards, setById }: { cards: Card[]; setById: Map<string,
     )
     return map
   }, [setIds.join(',')])
+  const setLabel = (c: Card) => {
+    const s = setById.get(c.id.slice(0, c.id.lastIndexOf('-')))
+    return s ? s.abbr || s.name : undefined
+  }
   // Erst zeigen, wenn die Bildpfade zu genau diesen Treffern geladen sind (sonst fehlen Bilder beim Tippen).
   const ready = imgs && cards.every((c) => imgs.has(c.id))
-  if (!ready) {
-    return <div className="card-grid">{cards.slice(0, 12).map((c) => <div key={c.id} className="card-tile skeleton" />)}</div>
+  const withImg = ready ? cards.map((c) => ({ ...c, img: imgs.get(c.id) })) : []
+  const total = [...picks.values()].reduce((a, p) => a + p.qty, 0)
+  // Ausgewählte Karten merken, auch wenn sie bei einer neuen Suche aus der Liste fallen
+  const updatePicks = (m: Map<string, Pick>) => {
+    const k = new Map(known)
+    for (const c of withImg) if (m.has(c.id)) k.set(c.id, c)
+    setKnown(k)
+    setPicks(m)
   }
-  const withImg = cards.map((c) => ({ ...c, img: imgs.get(c.id) }))
+  const stop = () => {
+    setPicking(false)
+    setPicks(new Map())
+  }
+
   return (
-    <CardGrid
-      cards={withImg}
-      setLabel={(c) => {
-        const s = setById.get(c.id.slice(0, c.id.lastIndexOf('-')))
-        return s ? s.abbr || s.name : undefined
-      }}
-    />
+    <>
+      {canPick && cards.length > 0 && (
+        <div className="filter-row pick-toggle">
+          {picking ? (
+            <>
+              <span className="muted small">Tippe Karten an. Nochmal tippen erhöht die Anzahl.</span>
+              <button className="btn small" onClick={stop}>
+                Fertig
+              </button>
+            </>
+          ) : (
+            <button className="btn small" onClick={() => setPicking(true)}>
+              Mehrere auswählen
+            </button>
+          )}
+        </div>
+      )}
+      {!ready ? (
+        <div className="card-grid">{cards.slice(0, 12).map((c) => <div key={c.id} className="card-tile skeleton" />)}</div>
+      ) : picking ? (
+        <PickGrid cards={withImg} picks={picks} setPicks={updatePicks} setLabel={setLabel} />
+      ) : (
+        <CardGrid cards={withImg} setLabel={setLabel} />
+      )}
+      {picking && picks.size > 0 && (
+        <div className="pick-bar sticky-pick">
+          <span className="small">{total === 1 ? '1 Karte ausgewählt' : `${total} Karten ausgewählt`}</span>
+          <button className="btn small" onClick={() => setPicks(new Map())}>
+            Auswahl leeren
+          </button>
+          <button className="btn primary small" onClick={() => setDialog(true)}>
+            {total === 1 ? '1 Karte hinzufügen' : `${total} Karten hinzufügen`}
+          </button>
+        </div>
+      )}
+      {dialog && (
+        <BulkAddDialog
+          picks={picks}
+          cards={known}
+          onClose={() => setDialog(false)}
+          onDone={(added) => {
+            setDialog(false)
+            stop()
+            setToast(added)
+            setTimeout(() => setToast((t) => (t === added ? null : t)), 8000)
+          }}
+        />
+      )}
+      {toast && (
+        <div className="toast" role="status">
+          <span>{toast.length === 1 ? '1 Eintrag hinzugefügt' : `${toast.length} Einträge hinzugefügt`}</span>
+          <button
+            className="btn small"
+            onClick={() => {
+              const t = toast
+              setToast(null)
+              void undoAdd(t)
+            }}
+          >
+            Rückgängig
+          </button>
+        </div>
+      )}
+    </>
   )
 }

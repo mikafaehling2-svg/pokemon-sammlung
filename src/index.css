@@ -2257,3 +2257,112 @@ a.exp-set-name:hover {
 .exp-dlg-h {
   margin-bottom: 14px;
 }
+
+/* ---------- Suche: mehrere Karten auswählen ---------- */
+.pick-toggle {
+  margin-bottom: 10px;
+}
+.pick-hit {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.card-tile.picking .pick-mark {
+  width: auto;
+  min-width: 26px;
+  padding: 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.badge.have {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: rgba(11, 13, 23, 0.82);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  color: #4ade80;
+}
+.pick-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.pick-ctrl button,
+.pick-var {
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+}
+.pick-ctrl button {
+  width: 30px;
+  flex: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pick-ctrl button:hover {
+  border-color: var(--accent);
+}
+.pick-var {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px;
+  color-scheme: dark;
+}
+.pick-var.single {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.sticky-pick {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+  margin-top: 14px;
+  background: #1c2040;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 820px) {
+  .sticky-pick {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+.bulk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+  margin: 10px 0 16px;
+}
+.bulk-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.bulk-thumb {
+  width: 34px;
+}
+.bulk-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

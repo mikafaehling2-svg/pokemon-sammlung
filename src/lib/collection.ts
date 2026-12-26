@@ -129,6 +129,19 @@ export async function addItem(item: NewCollectionItem) {
   return data as CollectionItem
 }
 
+/** Mehrere neue Einträge auf einmal (Mehrfachauswahl in der Suche) */
+export async function addItems(rows: NewCollectionItem[]) {
+  if (!rows.length) return [] as CollectionItem[]
+  let { data, error } = await supabase.from('collection_items').insert(rows).select()
+  if (error && missingFlag(error.message)) {
+    ;({ data, error } = await supabase.from('collection_items').insert(rows.map(withoutFriendsFlag)).select())
+  }
+  if (error) fail(error.message)
+  const added = (data as CollectionItem[]) ?? []
+  set({ items: [...added, ...state.items] })
+  return added
+}
+
 export async function updateItem(id: string, patch: Partial<NewCollectionItem>) {
   let { data, error } = await supabase.from('collection_items').update(patch).eq('id', id).select().single()
   if (error && missingFlag(error.message)) {
