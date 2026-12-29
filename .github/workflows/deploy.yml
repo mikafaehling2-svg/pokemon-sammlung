@@ -38,6 +38,8 @@ jobs:
             echo "Preise der veröffentlichten Version übernommen."
           else
             python3 -I scripts/snapshot_prices.py public/data public/data/prices.json
+            # Richtige Cardmarket-Links für neu dazugekommene unsichere Karten
+            python3 -I scripts/fix_cardmarket.py public/data public/data/prices.json || true
           fi
       - name: Preisverlauf der beobachteten Karten speichern
         if: github.event_name != 'push'

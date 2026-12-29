@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import {
   cardImageFull,
   cardmarketLink,
+  isAmbiguous,
   euro,
   getCardDetail,
   getSet,
@@ -190,11 +191,16 @@ export function CardPage() {
               <p className="muted">Lade Preise …</p>
             ) : cm ? (
               <PriceTable cm={cm} />
+            ) : isAmbiguous(cardId) ? (
+              <p className="muted">
+                Für diese Karte ist der Preis unsicher: Unsere Preisquelle ordnet sie derselben Cardmarket-Seite zu wie eine andere Karte. Schau den Preis über den Knopf nach und trag
+                ihn bei Bedarf als „Eigener NM-Preis“ ein.
+              </p>
             ) : (
               <p className="muted">Für diese Karte gibt es keine Cardmarket-Preise.</p>
             )}
             {card && (
-              <a className="btn primary" href={cardmarketLink(cm?.idProduct, card.en ?? card.name)} target="_blank" rel="noreferrer">
+              <a className="btn primary" href={cardmarketLink(cm?.idProduct, card.en ?? card.name, cardId)} target="_blank" rel="noreferrer">
                 Bei Cardmarket ansehen (Near Mint) <IconExternal />
               </a>
             )}

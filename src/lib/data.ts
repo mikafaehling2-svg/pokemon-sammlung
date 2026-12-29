@@ -182,6 +182,13 @@ async function fetchDetail(cardId: string, lang: 'de' | 'en'): Promise<CardDetai
 
 /** Kartendetails; fehlen deutsche Preise (z. B. neue Promos), die englischen Cardmarket-Preise nehmen – gleiche Cardmarket-Seite. */
 export async function getCardDetail(cardId: string, lang: 'de' | 'en'): Promise<CardDetail | null> {
+  await cardmarketReady
+  const d = await getCardDetailRaw(cardId, lang)
+  if (d && ambiguous.has(cardId) && d.pricing?.cardmarket) return { ...d, pricing: { ...d.pricing, cardmarket: undefined } }
+  return d
+}
+
+async function getCardDetailRaw(cardId: string, lang: 'de' | 'en'): Promise<CardDetail | null> {
   const d = await fetchDetail(cardId, lang)
   if (lang === 'de' && !d?.pricing?.cardmarket) {
     const en = await fetchDetail(cardId, 'en')
@@ -191,7 +198,19 @@ export async function getCardDetail(cardId: string, lang: 'de' | 'en'): Promise<
 }
 
 /** Link zur Karte bei Cardmarket, gefiltert auf Near Mint (minCondition=2). */
-export function cardmarketLink(idProduct: number | undefined, name: string) {
+// Karten, bei denen TCGdex dieselbe Cardmarket-Seite mehreren Karten zuordnet (siehe scripts/fix_cardmarket.py)
+let cmLinks: Record<string, string> = {}
+let ambiguous = new Set<string>()
+export const cardmarketReady = Promise.all([
+  load<Record<string, string>>('cm_links.json').then((l) => (cmLinks = l)).catch(() => {}),
+  load<Prices>('prices.json').then((p) => (ambiguous = new Set(p.amb ?? []))).catch(() => {}),
+])
+/** Preis von TCGdex für diese Karte unsicher (gleiche Cardmarket-Seite wie eine andere Karte) */
+export const isAmbiguous = (cardId: string) => ambiguous.has(cardId)
+
+export function cardmarketLink(idProduct: number | undefined, name: string, cardId?: string) {
+  if (cardId && cmLinks[cardId]) return cmLinks[cardId]
+  if (cardId && ambiguous.has(cardId)) return `https://www.cardmarket.com/de/Pokemon/Products/Search?searchString=${encodeURIComponent(name)}`
   if (idProduct) return `https://www.cardmarket.com/de/Pokemon/Products?idProduct=${idProduct}&minCondition=2`
   return `https://www.cardmarket.com/de/Pokemon/Products/Search?searchString=${encodeURIComponent(name)}`
 }
@@ -235,7 +254,7 @@ export async function getCardsByIds(ids: string[]) {
 
 /** [trend, ab, avg30, trend_rev, ab_rev, avg30_rev, idProduct] */
 export type PriceRow = [number | null, number | null, number | null, number | null, number | null, number | null, number | null]
-export type Prices = { upd: string; p: Record<string, PriceRow> }
+export type Prices = { upd: string; p: Record<string, PriceRow>; amb?: string[] }
 
 export function getPrices(): Promise<Prices> {
   return load<Prices>('prices.json').catch(() => ({ upd: '', p: {} }))

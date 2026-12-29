@@ -71,7 +71,7 @@ export function CollectionDetail({ item, card, set, row, onEdit, onClose, onFold
                   In Ordner
                 </button>
               )}
-              <a className="btn small" href={cardmarketLink(row?.[6] ?? undefined, card.en ?? card.name)} target="_blank" rel="noreferrer">
+              <a className="btn small" href={cardmarketLink(row?.[6] ?? undefined, card.en ?? card.name, card.id)} target="_blank" rel="noreferrer">
                 Cardmarket <IconExternal />
               </a>
               {!confirm ? (
